@@ -1,0 +1,1 @@
+{"runtime":"llama.cpp b12939 Vulkan Windows x64","context":4096,"slots":1,"checkpoint":"Qwen3VL-4B-Instruct-Q4_K_M.gguf","prompt":"Say hello in Bengali.","response":"স্বাগতম!","prompt_tokens":14,"prompt_ms":1150.045,"generated_tokens":9,"generation_ms":504.878,"tokens_per_second":15.8454,"sample_count":1,"scope":"single standalone text request"}

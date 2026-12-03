@@ -1,0 +1,25 @@
+{
+  "name": "stella",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test src/domain.test.js src/rhea/domain.test.js",
+    "dev:all": "node scripts/dev.mjs",
+    "test:engine": ".venv/Scripts/python.exe -m pytest backend/tests -q"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "onnxruntime-web": "^1.31.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^9.0.1",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

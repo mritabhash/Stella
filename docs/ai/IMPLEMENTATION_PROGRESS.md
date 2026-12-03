@@ -1,0 +1,11 @@
+# Local chat integration
+
+The chat workspace, extracted 32-pose sprite library, local image and voice endpoints, and result-driven character states are integrated. Browser acceptance captures live under output/chat. The 30 backend tests, 6 frontend tests and production build passed during integration. Local Whisper transcribed the synthetic spoken phrase “Please show me my birth chart.” Qwen described the supplied greeting sprite through the app proxy. In Chromium the palm pipeline produced an overlay on the upstream example1 input and returned an explicit no-lines result on a separate input. See the root handover for remaining acceptance work.
+
+Birth-chart and Vimshottari requests now use the natal engine. Explicit date, local time and one supported city are required. Consecutive clarification turns can supply missing fields. A combined chart and Dasha request shares one calculation. Chat also handles explicit definitions of tithi, nakshatra, yoga and karana in English and Bengali using the IMD Rashtriya Panchanga explanation. These paths use narrow phrase matching. Open-ended paraphrases, complex mixed intents and saved profile resolution still require work.
+
+Run `scripts/start_ai_services.ps1` and `npm run dev:all` from the project directory. Stella chat sends its last eight messages to a local adapter on port 8100 through Vite. Free conversation streams from the existing Qwen checkpoint via authenticated llama.cpp on port 8099. The Stop control cancels the browser request. All listeners bind to loopback.
+
+Daily Panjika requests matching the supported terminology use the existing day engine and format its four limbs directly. The adapter accepts one explicit ISO date or today and one of four city presets. Other personal calculations and compound intents need further routing and validation. Free conversation currently relies on prompt instructions and requires an output verification layer before beta use.
+
+Verification through the running frontend proxy returned Bengali text and the four sunrise limbs for Kolkata on 2026-12-03. The Bengali greeting repeated itself and needs human language review. Frontend build, six existing JS tests and 26 backend tests passed. Full browser, voice, multimodal, private-beta identity and load validation remain pending.

@@ -1,0 +1,68 @@
+.stella-book.panjika{background:#30201f;color:#f3d3a3;min-height:100vh;height:auto;overflow:visible}
+.panjika-page{max-width:1200px;margin:auto;padding:180px 48px 70px;font-family:Georgia,serif}
+.panjika-heading{display:flex;align-items:center;justify-content:space-between;gap:36px;margin-bottom:44px}
+.panjika-eyebrow{font:12px/1.6 Arial,sans-serif;letter-spacing:.17em;color:inherit}
+.panjika-heading h1{font:clamp(40px,5.4vw,72px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:20px 0}
+.panjika-heading p:not(.panjika-eyebrow){font-size:18px;line-height:1.65;color:#e2be97}
+.panjika-sun{flex:none;width:230px;height:260px;background:url('/art/stella-collage/symbols.png') 0 50%/400% 100%;transform:rotate(-6deg);filter:drop-shadow(7px 14px 8px #160d0d66)}
+.panjika-controls{display:flex;align-items:end;gap:20px;flex-wrap:wrap;border-top:1px solid #a17b5d;padding:25px 0 30px}
+.panjika-page label{display:grid;gap:9px;font:13px Arial,sans-serif;flex:1;min-width:180px}
+.panjika-page input,.panjika-page select{width:100%;min-height:48px;border:1px solid #ac8866;border-radius:0;background:#f5dfb8;color:#35201d;padding:12px;font:16px Arial,sans-serif;color-scheme:light}
+.panjika-page button{min-height:44px;cursor:pointer;font:15px Arial,sans-serif;transition:transform .2s,background .2s}
+.panjika-page button:hover{transform:translateY(-2px)}
+.panjika-page button:active{transform:translateY(1px)}
+.panjika-page button:disabled{opacity:.5;cursor:wait;transform:none}
+.panjika-page :is(button,input,select,summary,a):focus-visible{outline:3px solid #ca6d38;outline-offset:4px}
+.panjika-primary{display:flex;align-items:center;justify-content:center;gap:32px;padding:14px 24px;background:#c9703b;border:1px solid #e9a56d;color:#23100c;font-weight:bold!important;min-height:48px!important}
+.panjika-custom{display:flex;gap:16px;flex-wrap:wrap;flex-basis:100%}.panjika-custom p{width:100%;margin:0;font-size:14px}
+.panjika-sheet{background:#f0d9b1;color:#3e271f;padding:36px 40px;border-top:6px double #a65c36;box-shadow:0 15px 30px #150d0b33}
+.panjika-page .panjika-day{display:flex;justify-content:space-between;align-items:center;gap:20px;height:auto;min-height:0;position:static;padding:0 0 28px;border-bottom:1px solid #b48e67}
+.panjika-day p{display:flex;align-items:center;gap:6px;font:12px/1.6 Arial,sans-serif;margin:0 0 8px;flex-wrap:wrap}
+.panjika-day h2{font:30px/1.2 Georgia,serif;margin:10px 0}
+.panjika-day>div>span{font:13px Arial,sans-serif}
+.panjika-paging{display:flex;gap:6px;flex:none}.panjika-paging button{background:transparent;border:1px solid #aa825d;color:#3e271f;padding:10px;display:grid;place-items:center}
+.panjika-events{display:grid;grid-template-columns:repeat(4,1fr);padding:28px 0;gap:20px;border-bottom:1px solid #b48e67}
+.panjika-events>div{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center}
+.panjika-events span{font:13px Arial,sans-serif}.panjika-events strong{grid-column:2;font:20px/1.25 Georgia,serif}
+.panjika-reference{font:13px/1.6 Arial,sans-serif;margin:27px 0 16px}
+.panjika-limbs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #ae865e}
+.panjika-limbs button{text-align:left;background:transparent;color:#3e271f;border:0;border-right:1px solid #ae865e;padding:20px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panjika-limbs button:last-child{border-right:0}.panjika-limbs button[aria-pressed=true]{background:#61372c;color:#ffe3af}
+.panjika-limbs button>span:first-child{font:24px Georgia,serif}.panjika-limbs small{text-transform:uppercase;letter-spacing:.13em;font-size:10px}.panjika-limbs strong{font:22px/1.2 Georgia,serif;min-height:54px}.panjika-limb-link{display:flex;gap:7px;align-items:center;font-size:11px}
+.panjika-detail{display:grid;grid-template-columns:1fr 1fr;gap:50px;padding:38px 0;border-bottom:1px solid #b48e67}
+.panjika-detail h3{font:29px/1.15 Georgia,serif;margin:10px 0 20px}.panjika-detail p{font-size:16px;line-height:1.65}.panjika-detail small{font:12px/1.7 Arial,sans-serif;display:block}
+.panjika-track{height:16px;display:flex;gap:3px;margin-top:8px}.panjika-track span{background:#7c432c;min-width:1px}.panjika-track-label{display:flex;justify-content:space-between;font:11px Arial,sans-serif;margin-top:9px}.panjika-timeline ol{list-style:none;margin:25px 0 0;padding:0}.panjika-timeline li{padding:16px 0;border-bottom:1px dashed #b48e67;display:flex;flex-direction:column;gap:8px}.panjika-timeline li strong{font:21px Georgia,serif}.panjika-timeline li span{font:13px/1.6 Arial,sans-serif}
+.panjika-method{margin:24px 0;font:14px/1.8 Arial,sans-serif}.panjika-method summary{cursor:pointer;padding:8px 0;font-weight:bold}.panjika-method a{color:#6b3326;text-decoration:underline}.panjika-method code{word-break:break-all;font-size:11px}
+.panjika-scope{border-top:1px solid #b48e67;padding-top:20px}.panjika-scope h3{font:22px Georgia,serif}.panjika-scope p{font:12px/1.8 Arial,sans-serif;max-width:78ch}
+.panjika-notice,.panjika-error{padding:20px 0;font:16px/1.7 Arial,sans-serif}.panjika-error button{padding:10px 20px;border:1px solid #ad8861;background:#f0d9b1;color:#3e271f}
+@media(max-width:800px){.panjika-page{padding:150px 24px 40px}.panjika-sun{width:160px;height:185px}.panjika-sheet{padding:28px 24px}.panjika-day{align-items:start;flex-direction:column}.panjika-events{grid-template-columns:repeat(2,1fr)}.panjika-limbs{grid-template-columns:repeat(2,1fr)}.panjika-limbs button:nth-child(2){border-right:0}.panjika-limbs button:nth-child(-n+2){border-bottom:1px solid #ae865e}.panjika-detail{gap:25px}}
+@media(max-width:520px){.panjika-page{padding:145px 16px 32px}.panjika-heading{gap:10px;position:relative}.panjika-heading>div:first-child{position:relative;z-index:1}.panjika-heading h1{font-size:42px}.panjika-heading p:not(.panjika-eyebrow){font-size:16px}.panjika-sun{width:95px;height:110px;position:absolute;right:0;top:-12px;opacity:.35}.panjika-eyebrow{font-size:10px}.panjika-controls{gap:16px}.panjika-page label{min-width:120px}.panjika-primary{width:100%}.panjika-sheet{padding:24px 16px}.panjika-day h2{font-size:26px}.panjika-events{gap:18px 10px}.panjika-events strong{font-size:18px}.panjika-limbs button{padding:16px 12px}.panjika-limbs strong{font-size:20px}.panjika-detail{grid-template-columns:1fr;gap:15px}}
+@media(prefers-reduced-motion:reduce){.panjika-page button{transition:none}}
+/* Reference-led almanac cover: independent room, objects, paper and live controls. */
+.stella-book.panjika{background:#310e0c}
+.stella-book.panjika .book-nav{height:90px;padding:0 5%;align-items:center;gap:12%;background:#310e0ce8;border-bottom:1px solid #ba895a66}
+.stella-book.panjika .book-wordmark{min-width:20%;font-size:66px;letter-spacing:-3px;padding:8px 20px;background:#651e13}
+.stella-book.panjika .paper-nav{background:none;filter:none;min-height:80px;padding:0;color:#f3d3a3}
+.stella-book.panjika .paper-nav button{color:#f3d3a3;flex-direction:row;gap:12px;font:italic 23px Georgia,serif;min-height:60px}
+.stella-book.panjika .paper-nav button:nth-child(4){border-bottom:2px solid #e3b871}
+.panjika-page{max-width:none;padding:90px 0 70px;display:block!important;margin:0!important;overflow:hidden}
+.panjika-cover{position:relative;min-height:calc(100svh - 90px);isolation:isolate;background:radial-gradient(ellipse at 65% 25%,#5b201644,transparent 70%),#310e0c}
+.panjika-window{position:absolute;left:0;top:0;bottom:190px;width:31%;overflow:hidden;z-index:-1;mask-image:linear-gradient(to right,#000 88%,transparent)}
+.panjika-window>img:first-child{width:240%;max-width:none;height:120%;object-fit:cover;object-position:left;transform:translate3d(-12%,calc(var(--travel,0px) * .12),0);filter:brightness(.8)}
+.panjika-window .panjika-objects{position:absolute;bottom:-4%;left:-65%;width:180%;max-width:none;height:65%;object-fit:contain;transform:translateY(calc(var(--travel,0px) * -.06));filter:drop-shadow(0 12px 14px #090302)}
+.panjika-window-glow{position:absolute;left:30%;bottom:10%;width:100px;height:150px;background:radial-gradient(ellipse,#ffb63255,transparent 70%);animation:panjika-glow 4s ease-in-out infinite alternate}
+.panjika-cover-content{margin-left:32%;padding:46px 4% 40px 1%;min-height:calc(100svh - 280px)}
+.panjika-heading{gap:20px;margin-bottom:38px}.panjika-heading h1{font-size:clamp(44px,4.6vw,78px);font-weight:400;line-height:1.06}.panjika-heading p:not(.panjika-eyebrow){font-size:clamp(16px,1.45vw,23px);color:#f4d4a1}.panjika-heading .panjika-eyebrow{font:16px Georgia,serif;letter-spacing:.14em}
+.panjika-sun{width:clamp(130px,16vw,260px);height:clamp(155px,19vw,310px);transform:translateY(calc(var(--travel,0px) * -.08)) rotate(-9deg);transition:filter .3s;filter:drop-shadow(12px 20px 10px #170603)}
+.panjika-controls{border-top:1px solid #bf9158;gap:22px;padding:30px 0 0;align-items:end}.panjika-controls label{min-width:130px;font:16px Georgia,serif}.panjika-controls input,.panjika-controls select{background:#f6d8a6 url('/art/stella-collage/paper.png') center/cover;border:1px solid #b58550;border-radius:5px;min-height:54px;font:18px Georgia,serif}.panjika-controls .panjika-primary{background:url('/art/stella-collage/paper.png') center/100% 100%;border:none;color:#38180e;font:italic 22px Georgia,serif!important;min-height:60px!important;padding:14px 25px;gap:15px}
+.panjika-chapters{display:grid;grid-template-columns:repeat(8,1fr);padding:34px 8% 70px;border-top:1px solid #bd8d53;gap:0;position:relative;z-index:2}
+.panjika-chapters button{display:flex;flex-direction:column;align-items:center;gap:15px;padding:0 14px;color:#f4d4a1;border-right:1px solid #a9774b;background:none;font:italic 21px/1.25 Georgia,serif;min-height:105px}.panjika-chapters button:last-child{border:0}.panjika-chapters svg{width:33px;height:33px;stroke-width:1.3;color:#e6b35d}.panjika-chapters button:hover,.panjika-chapters button[aria-pressed=true]{color:#fff0cc;text-shadow:0 0 14px #fbc97377}
+.panjika-paper-edge{position:absolute;bottom:-35px;left:-3%;width:106%;height:65px;background:url('/art/stella-collage/paper.png') center/100% 100%;transform:rotate(-2deg);opacity:.75;pointer-events:none}
+.panjika-page>.panjika-sheet,.panjika-page>.panjika-section-note,.panjika-page>div[aria-live]{max-width:1120px;margin:60px auto 0;width:calc(100% - 64px)}
+.panjika-section-note{position:relative;padding:35px;background:#f0d9b1;color:#3e271f;border-top:5px double #a46d3b}.panjika-section-note>button:first-child{position:absolute;right:15px;top:15px}.panjika-section-note h2{font:34px Georgia,serif;margin:15px 0}.panjika-section-note p{line-height:1.7;max-width:65ch}.panjika-section-note>button:last-child{display:flex;align-items:center;gap:12px;margin-top:20px;text-decoration:underline}
+@keyframes panjika-glow{to{opacity:.45;transform:scale(.92)}}
+@media(min-width:1500px){.panjika-cover-content{padding-top:65px}.panjika-heading{margin-bottom:50px}}
+@media(max-width:1050px){.panjika-cover-content{margin-left:25%;padding-right:4%}.panjika-window{width:27%}.panjika-chapters{padding:30px 3% 65px}.panjika-chapters button{font-size:17px;padding:0 10px}.stella-book.panjika .paper-nav button{font-size:19px;gap:7px}.stella-book.panjika .book-nav{gap:4%}.panjika-controls{gap:14px}.panjika-heading h1{font-size:48px}.panjika-sun{width:125px;height:155px}}
+@media(max-width:700px){.stella-book.panjika .book-nav{height:105px;padding:6px 3%;gap:8px}.stella-book.panjika .book-wordmark{font-size:43px;min-width:80px;padding:10px 5px}.stella-book.panjika .paper-nav{gap:0;min-height:75px}.stella-book.panjika .paper-nav button{flex-direction:column;font-size:14px;min-width:43px;padding:7px 4px;gap:6px}.stella-book.panjika .paper-nav button svg{width:21px;height:21px}.stella-book.panjika .paper-nav .book-settings{min-width:32px;width:32px}.panjika-page{padding-top:105px}.panjika-cover-content{margin:0;padding:40px 24px 30px;background:linear-gradient(90deg,#310e0cbf,#310e0cf0)}.panjika-window{width:65%;bottom:0;opacity:.5}.panjika-heading h1{font-size:45px}.panjika-heading .panjika-eyebrow{font-size:12px}.panjika-heading{min-height:210px}.panjika-sun{position:relative;right:auto;top:auto;width:100px;height:130px;opacity:1}.panjika-chapters{grid-template-columns:repeat(4,1fr);gap:25px 0;padding:30px 12px 65px;background:#310e0ce6}.panjika-chapters button{font-size:16px;padding:0 8px;min-height:96px}.panjika-chapters button:nth-child(4){border:0}.panjika-controls label{min-width:120px}.panjika-controls .panjika-primary{width:auto;flex:1}.panjika-page>.panjika-sheet,.panjika-page>.panjika-section-note,.panjika-page>div[aria-live]{width:calc(100% - 28px);margin-top:35px}.panjika-heading p:not(.panjika-eyebrow){font-size:16px}}
+@media(max-width:400px){.panjika-heading h1{font-size:39px}.panjika-sun{width:66px;height:92px}.panjika-cover-content{padding:32px 16px}.panjika-chapters button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.panjika-window>img:first-child,.panjika-window .panjika-objects,.panjika-sun{transform:none}.panjika-window-glow{animation:none}}

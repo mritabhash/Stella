@@ -1,0 +1,488 @@
+{
+  "character": "stella",
+  "version": 1,
+  "source": "User-supplied approved chibi expression sheet",
+  "source_sha256": "83d3bdb6356db44bc4146d2dcfbbdc4d56cedf88123c7da28fbb826b94fe3057",
+  "states": {
+    "idle": {
+      "url": "/art/chibi/idle.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "idle",
+      "bytes": 6442
+    },
+    "greeting": {
+      "url": "/art/chibi/greeting.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "greeting",
+      "bytes": 7368
+    },
+    "listening": {
+      "url": "/art/chibi/listening.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "listening",
+      "bytes": 7002
+    },
+    "thinking": {
+      "url": "/art/chibi/thinking.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "thinking",
+      "bytes": 7172
+    },
+    "processing": {
+      "url": "/art/chibi/processing.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "processing",
+      "bytes": 7284
+    },
+    "reading": {
+      "url": "/art/chibi/reading.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "reading",
+      "bytes": 6212
+    },
+    "calculating": {
+      "url": "/art/chibi/calculating.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "calculating",
+      "bytes": 9088
+    },
+    "retrieving_knowledge": {
+      "url": "/art/chibi/retrieving_knowledge.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "retrieving knowledge",
+      "bytes": 6606
+    },
+    "explaining": {
+      "url": "/art/chibi/explaining.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "explaining",
+      "bytes": 7246
+    },
+    "showing_chart": {
+      "url": "/art/chibi/showing_chart.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "showing chart",
+      "bytes": 7680
+    },
+    "panjika": {
+      "url": "/art/chibi/panjika.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "panjika",
+      "bytes": 6844
+    },
+    "muhurta": {
+      "url": "/art/chibi/muhurta.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "muhurta",
+      "bytes": 6904
+    },
+    "palm_analysis": {
+      "url": "/art/chibi/palm_analysis.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "palm analysis",
+      "bytes": 7410
+    },
+    "tarot_reading": {
+      "url": "/art/chibi/tarot_reading.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "tarot reading",
+      "bytes": 7748
+    },
+    "writing_notes": {
+      "url": "/art/chibi/writing_notes.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "writing notes",
+      "bytes": 7392
+    },
+    "generating_report": {
+      "url": "/art/chibi/generating_report.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "generating report",
+      "bytes": 7028
+    },
+    "speaking": {
+      "url": "/art/chibi/speaking.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "speaking",
+      "bytes": 7360
+    },
+    "laughing": {
+      "url": "/art/chibi/laughing.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "laughing",
+      "bytes": 6862
+    },
+    "delighted": {
+      "url": "/art/chibi/delighted.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "delighted",
+      "bytes": 7126
+    },
+    "surprised": {
+      "url": "/art/chibi/surprised.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "surprised",
+      "bytes": 6838
+    },
+    "concerned": {
+      "url": "/art/chibi/concerned.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "concerned",
+      "bytes": 6792
+    },
+    "reassuring": {
+      "url": "/art/chibi/reassuring.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "reassuring",
+      "bytes": 6320
+    },
+    "empathising": {
+      "url": "/art/chibi/empathising.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "empathising",
+      "bytes": 6486
+    },
+    "giving_advice": {
+      "url": "/art/chibi/giving_advice.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "giving advice",
+      "bytes": 7426
+    },
+    "celebrating": {
+      "url": "/art/chibi/celebrating.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "celebrating",
+      "bytes": 7890
+    },
+    "festival_ritual": {
+      "url": "/art/chibi/festival_ritual.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "festival ritual",
+      "bytes": 6750
+    },
+    "travel_direction": {
+      "url": "/art/chibi/travel_direction.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "travel direction",
+      "bytes": 6860
+    },
+    "weather_timing": {
+      "url": "/art/chibi/weather_timing.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "weather timing",
+      "bytes": 6664
+    },
+    "remembering": {
+      "url": "/art/chibi/remembering.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "remembering",
+      "bytes": 7372
+    },
+    "typing": {
+      "url": "/art/chibi/typing.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "typing",
+      "bytes": 6166
+    },
+    "voice_mode": {
+      "url": "/art/chibi/voice_mode.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "voice mode",
+      "bytes": 7776
+    },
+    "goodbye": {
+      "url": "/art/chibi/goodbye.webp",
+      "width": 174,
+      "height": 124,
+      "anchor": [
+        0.5,
+        0.9758064516129032
+      ],
+      "animation": "pose-crossfade",
+      "frames": 1,
+      "transition_ms": 180,
+      "fallback": "idle",
+      "description": "goodbye",
+      "bytes": 7934
+    }
+  }
+}

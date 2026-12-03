@@ -1,0 +1,15 @@
+{
+  "commit": "2358368d54d72926b3b201c2567c024109d0c074",
+  "files": [
+    {
+      "file": "sepl_18.se1",
+      "url": "https://raw.githubusercontent.com/aloistr/swisseph/2358368d54d72926b3b201c2567c024109d0c074/ephe/sepl_18.se1",
+      "sha256": "9f057b316b1890a7f9340d0bf92db96edbab4939dbcc54762b62f6a70a059eb0"
+    },
+    {
+      "file": "semo_18.se1",
+      "url": "https://raw.githubusercontent.com/aloistr/swisseph/2358368d54d72926b3b201c2567c024109d0c074/ephe/semo_18.se1",
+      "sha256": "1ca07bd67c24374d77226180c20a4f9996cba013697894810518e7eb582ca4f7"
+    }
+  ]
+}

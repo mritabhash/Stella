@@ -1,0 +1,15 @@
+node_modules/
+dist/
+tmp/
+.env
+.env.*
+.venv/
+.runtime/
+__pycache__/
+.pytest_cache/
+.ai-venv/
+models/
+ai/training/checkpoints/
+ai/training/datasets/
+ai/training/evaluation/
+ai/runtime/

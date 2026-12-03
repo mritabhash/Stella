@@ -1,0 +1,20 @@
+{
+  "manifest_version": "0.2",
+  "current_runtime": {"name":"llama.cpp b12939 Vulkan","checkpoint_state":"loaded_text_generation_verified","vision_projector":"configured_image_request_pending","chat_port":8100,"model_port":8099,"benchmark":"docs/ai/baseline-local.json","supersedes":"initial downloaded_not_loaded status below"},
+  "updated": "2026-12-03",
+  "platform": {"os": "Windows", "gpu": "NVIDIA GeForce RTX 5060", "vram_mib": 8151, "driver": "616.64", "ram_detected_gib": 16},
+  "environments": {"app": {"path": ".venv", "python": "3.11.16", "preserved": true}, "ai": {"path": ".ai-venv", "python": "3.11.16", "torch": "2.11.0+cu128", "cuda": "12.8"}},
+  "models": {
+    "qwen3_vl_4b_instruct": {"repository": "Qwen/Qwen3-VL-4B-Instruct-GGUF", "revision": "1cd86afb9a95c410a6038ab3b40d8b578c892266", "quantization": "Q4_K_M", "status": "downloaded_not_loaded", "files": {"model": {"path": "models/qwen3-vl-4b-instruct-gguf/Qwen3VL-4B-Instruct-Q4_K_M.gguf", "bytes": 2497281664}, "vision_projector": {"path": "models/qwen3-vl-4b-instruct-gguf/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf", "bytes": 453974304}}, "license": "see upstream model card"},
+    "qwen3_4b": {"repository": "Qwen/Qwen3-4B", "status": "configured_not_downloaded"},
+    "faster_whisper_small": {"repository": "Systran/faster-whisper-small", "status": "tested", "device": "cpu", "compute_type": "int8", "smoke": "synthetic silence transcribed"},
+    "embedding": {"repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2", "status": "tested", "dimension": 384, "device": "cpu"},
+    "indicf5": {"repository": "ai4bharat/IndicF5", "license": "MIT", "status": "configured_not_downloaded"},
+    "qwen3_tts": {"repository": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice", "status": "configured_not_downloaded"}
+  },
+  "components": {"pipecat": "installed", "silero_vad": "installed", "onnxruntime": "tested", "onnxruntime_web": "installed in npm", "palm_line_reader": {"license": "MIT", "status": "tested_cpu"}, "qdrant": "tested_in_memory", "ffmpeg": "installed_user_scope_path_refresh_needed"},
+  "existing_engines": ["backend/engine.py", "backend/natal.py", "backend/dasha.py", "PySwissEph", "backend/ephe"],
+  "regression": {"frontend_tests": "6 passed", "vite_build": "passed", "backend_tests": "26 passed"},
+  "unresolved": ["Windows llama.cpp runtime for multimodal GGUF", "IndicF5 smoke test", "Qwen3-TTS smoke test", "production voice pipeline", "PaddleOCR/Tesseract and MediaPipe installation", "commercial Swiss Ephemeris licensing review"],
+  "security": {"public_ports_opened": false, "credentials_added": false, "large_files_committed": false}
+}
