@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field
 
 from .app import TOKEN, DayRequest, day
 from .chart_chat import birth_reply
+from .consultation import BirthProfile, ConsultationState, consult
 from .chat_quality import repetition_start, system_instruction
 from .panjika_glossary import glossary_reply
 
@@ -37,6 +38,8 @@ class Turn(BaseModel):
 
 
 class Chat(BaseModel):
+    profile: BirthProfile | None = None
+    consultation: ConsultationState | None = None
     image: str | None = Field(default=None,max_length=2800000)
     messages: list[Turn] = Field(min_length=1, max_length=8)
     language: Literal["en", "bn-IN", "bn-BD"] = "en"
@@ -74,6 +77,15 @@ async def chat(character: str, body: Chat, x_stella_token: str = Header(default=
     if body.messages[-1].role != "user":
         raise HTTPException(422)
     question = body.messages[-1].content
+    if body.profile is not None and not body.image:
+        resolved = consult(question, body.profile, body.consultation, body.language, x_stella_token, PLACES)
+        if resolved is not None:
+            answer, continuation = resolved
+            headers = {"Cache-Control": "no-store"}
+            if continuation is not None:
+                encoded = continuation.model_dump_json().encode("utf-8")
+                headers["X-Stella-Consultation"] = base64.urlsafe_b64encode(encoded).decode("ascii")
+            return StreamingResponse(iter([answer]), media_type="text/plain", headers=headers)
     image = None
     if body.image:
         try:

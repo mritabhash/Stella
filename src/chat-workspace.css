@@ -8,3 +8,5 @@
 .folio-chat .folio-paper:focus-within{border-color:#956f59}
 @media(forced-colors:active){.folio-chat .folio-paper:focus-within{outline:2px solid Highlight}}
 .app.chat>.toast{z-index:100;pointer-events:none}
+.folio-paper .consultation-profile{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font:13px/1.4 Georgia,serif;color:#704d41;margin-bottom:8px}
+.folio-paper .consultation-profile select{max-width:100%;background:transparent;border:1px solid #cab8a3;border-radius:5px;padding:3px 7px;color:inherit}
