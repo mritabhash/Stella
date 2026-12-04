@@ -13,3 +13,14 @@
 | B01 | Accounts, storage, operations and capacity | F02 | Not started | Two-account isolation, restoration and 1/3/5/10 concurrent sessions | Loopback development only |
 | E01 | Held-out benchmarks and optional training | F04 | Baseline and regression runs recorded | 24 live multilingual prompts and a human review rubric | Native speaker review pending |
 | R01 | Commercial and beta release | B01, K01, E01 | Blocked | Licensing clearance and signed-off beta checks | Rights and capacity unresolved |
+
+## First parallel assignments
+
+| Task | Owner | Scope | Acceptance |
+|---|---|---|---|
+| P1-VERIFY-001 | Astra | Grounding verifier | Conflicting dates, positions and invented citations are withheld in multilingual fixtures |
+| P2-RAG-001 | Claude, after login | Retrieval and source metadata | One licensed passage resolves by citation and is inaccessible to an unauthorised character |
+| P1-LANG-001 | Luna | Evaluation fixtures | New held-out Bengali and Banglish cases, independent human scores tracked separately |
+| P1-PLACE-001 | Local implementation complete | Direct conversational birthplace | Tokyo, Cambridge disambiguation and invalid qualifier tests pass |
+| INTL-001 | Unassigned | Independent international astrologers | Separate language, methods, tool permissions, voice and memory per character |
+| MOBILE-001 | Unassigned | Android and iOS readiness | Physical-device keyboard, microphone permissions, uploads, reduced motion and safe-area checks |

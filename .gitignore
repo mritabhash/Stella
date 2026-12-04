@@ -13,3 +13,13 @@ ai/training/checkpoints/
 ai/training/datasets/
 ai/training/evaluation/
 ai/runtime/
+
+# Private runtime material
+*.gguf
+*.safetensors
+*.sqlite*
+*.db
+*.pem
+uploads/
+recordings/
+!.env.example

@@ -6,6 +6,7 @@ from fastapi import HTTPException
 from pydantic import ValidationError
 
 from .app import BirthRequest, natal
+from .places import search
 
 CHART = re.compile(r"birth\s*chart|natal|ascendant|janma\s*(?:kundali|chok)|jonmo\s*chok|জন্মছক|জন্মকুণ্ডলী|লগ্ন", re.I)
 DASHA = re.compile(r"dasha|dosha period|দশা", re.I)
@@ -13,6 +14,28 @@ DATE = re.compile(r"(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)")
 CLOCK = re.compile(r"(?<!\d)(\d{1,2}):(\d{2})(?:\s*(am|pm)\b)?", re.I)
 DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 PROMPTS = ("For this birth calculation, please provide ", "এই জন্মগণনার জন্য দিন ")
+
+
+PLACE_MARKER = re.compile(r"(?:\bborn in\s+|\bbirthplace\s*[:=]\s*|জন্মস্থান\s*[:=]\s*)(.+)", re.I)
+
+
+def place_query(text):
+    match = PLACE_MARKER.search(text)
+    if match:
+        value = re.split(r"\s+(?:on|at)\s+|\s+\d|[;!?।]", match[1], maxsplit=1, flags=re.I)[0]
+        return value.strip(" ,.")
+
+
+def place_choices(query):
+    if not query or len(query)>150:
+        return []
+    matches = [p for p in search(query) if p["exact"]]
+    if "," in query:
+        canonical = query.split(",",1)[0].strip().casefold()
+        named = [p for p in matches if p["name"].casefold()==canonical]
+        if named:
+            return named
+    return matches
 
 
 def birth_reply(turns, language, places, token, events=None):
@@ -23,16 +46,36 @@ def birth_reply(turns, language, places, token, events=None):
     first = turns[start].content
     if not (CHART.search(first) or DASHA.search(first)):
         return None
-    latest = turns[-1].content
-    if start < len(turns)-1 and not (DATE.search(latest) or CLOCK.search(latest) or any(re.search(p[0], latest, re.I) for p in places.values())):
-        return None
-    message = " ".join(t.content for t in turns[start:] if t.role == "user").translate(DIGITS)
+    inputs = [t.content.translate(DIGITS) for t in turns[start:] if t.role=="user"]
+    latest = inputs[-1]
+    message = " ".join(inputs)
     bn = language != "en" or bool(re.search("[অ-হ]", message))
+    query = None
+    for index, text in enumerate(inputs):
+        marked = place_query(text)
+        if marked:
+            query = marked
+        elif index and not DATE.search(text) and not CLOCK.search(text):
+            if place_choices(text):
+                query = text
+            elif index==len(inputs)-1:
+                return None
     dates = DATE.findall(message)
     clocks = CLOCK.findall(message)
     cities = [city for city,p in places.items() if re.search(p[0],message,re.I)]
+    if query:
+        choices = place_choices(query)
+        if len(choices)!=1:
+            prompt = "জন্মস্থান (শহর, অঞ্চল, দেশ)" if bn else "birthplace (city, region, country)"
+            labels = [", ".join(filter(None,(p["name"],p["region"],p["country"]))) for p in choices[:5]]
+            return PROMPTS[int(bn)] + prompt + "." + ("\n" + "\n".join(labels) if labels else "")
+        location = choices[0]
+        cities = [location["name"]]
+        lat, lon, zone = location["lat"], location["lon"], location["zone"]
+    elif len(cities)==1:
+        _, lat, lon, zone = places[cities[0]]
     fields = (("জন্মতারিখ", "birth date (YYYY-MM-DD)", dates), ("জন্মসময়", "birth time (HH:MM)", clocks),
-              ("জন্মস্থান", "birthplace (Kolkata, Dhaka, London or Sydney)", cities))
+              ("জন্মস্থান", "birthplace (city, region or country)", cities))
     missing = [b if bn else e for b,e,values in fields if len(values)!=1]
     if missing:
         return PROMPTS[int(bn)] + ", ".join(missing) + "."
@@ -44,7 +87,6 @@ def birth_reply(turns, language, places, token, events=None):
         return "Please check the birth time."
     if suffix:
         hour = hour % 12 + 12 * (suffix.lower() == "pm")
-    _, lat, lon, zone = places[cities[0]]
     try:
         req = BirthRequest(date=dates[0], time=f"{hour:02}:{m}", latitude=lat, longitude=lon, timezone=zone)
         chart = natal("stella", req, token)
