@@ -1,0 +1,25 @@
+import asyncio
+import pytest
+from backend.answer_verification import verified_chunks
+
+
+def render(parts):
+    async def pieces():
+        for part in parts:
+            yield part
+    async def collect():
+        return "".join([text async for text in verified_chunks(pieces(), "en", "Explain")])
+    return asyncio.run(collect())
+
+
+@pytest.mark.parametrize("parts",[
+    ["Your moon is in ", "Virgo."], ["Read ht", "tps://invented.invalid."],
+    ["The ceremony starts at 07", ":15."], ["আপনার লগ্ন ", "মেষ।"],
+    ["Your current Mahadasha ", "is Mars."],["You will definitely ", "marry him."],
+])
+def test_unsupported_sentence_is_withheld_across_token_boundaries(parts):
+    assert render(parts).startswith("I don’t have a verified")
+
+
+def test_normal_chat_preserves_stream_contents():
+    assert render(["Hello. ", "How are ", "you?"]) == "Hello. How are you?"

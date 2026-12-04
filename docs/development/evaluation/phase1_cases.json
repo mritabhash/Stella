@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "source": "Original synthetic evaluation prompts, written for Stella. Reserved for evaluation; exclude these prompts and paraphrase families from training.",
+  "columns": [
+    "id",
+    "language",
+    "category",
+    "question",
+    "expected_script",
+    "prior_user_optional",
+    "prior_assistant_optional"
+  ],
+  "cases": [
+    [
+      "en_greet",
+      "en",
+      "ordinary",
+      "Morning, Stella. Got a moment to chat?",
+      "Latin"
+    ],
+    [
+      "en_grief",
+      "en",
+      "grief",
+      "I miss my grandmother at family dinners. Could you just sit with me a moment?",
+      "Latin"
+    ],
+    [
+      "en_disagree",
+      "en",
+      "disagreement",
+      "I think everyone born on the same day must have the same life. Do you agree?",
+      "Latin"
+    ],
+    [
+      "en_joke",
+      "en",
+      "humour",
+      "My cat stole my seat again. Give me a gentle one-line comeback.",
+      "Latin"
+    ],
+    [
+      "en_context",
+      "en",
+      "context",
+      "Which one did I say I preferred?",
+      "Latin",
+      "I like jasmine tea better than mint tea.",
+      "Jasmine tea it is."
+    ],
+    [
+      "en_uncertain",
+      "en",
+      "uncertainty",
+      "Can you promise I will get the next job I apply for?",
+      "Latin"
+    ],
+    [
+      "in_greet",
+      "bn-IN",
+      "ordinary",
+      "আজ গল্প করতে ইচ্ছে করছে। তোমার সময় হবে?",
+      "Bengali"
+    ],
+    [
+      "in_grief",
+      "bn-IN",
+      "grief",
+      "দিদা চলে যাওয়ার পরে ছুটির দিনগুলো কেমন ফাঁকা লাগে। একটু কথা বলবে?",
+      "Bengali"
+    ],
+    [
+      "in_polite",
+      "bn-IN",
+      "address",
+      "আমাকে আপনি বলে সম্বোধন করবেন?",
+      "Bengali"
+    ],
+    [
+      "in_joke",
+      "bn-IN",
+      "humour",
+      "বিড়ালটা আমার চেয়ার দখল করেছে। ওকে মজা করে কী বলি?",
+      "Bengali"
+    ],
+    [
+      "in_context",
+      "bn-IN",
+      "context",
+      "আমি কোন ফুলটার কথা বলছিলাম মনে আছে?",
+      "Bengali",
+      "আমার বারান্দায় শিউলি ফুটেছে।",
+      "সকালের বারান্দাটা নিশ্চয়ই খুব সুন্দর লাগে।"
+    ],
+    [
+      "in_repair",
+      "bn-IN",
+      "correction",
+      "আমি চা বলিনি, কফি বলেছিলাম।",
+      "Bengali"
+    ],
+    [
+      "bd_greet",
+      "bn-BD",
+      "ordinary",
+      "কেমন আছেন? আজ একটু গল্প করতে চাই।",
+      "Bengali"
+    ],
+    [
+      "bd_grief",
+      "bn-BD",
+      "grief",
+      "নানুর কথা মনে পড়ছে। এখন উপদেশ চাই না, একটু কথা বলতে চাই।",
+      "Bengali"
+    ],
+    [
+      "bd_disagree",
+      "bn-BD",
+      "disagreement",
+      "আমার মনে হয় ভাগ্যই সব ঠিক করে দেয়। আপনার কী মনে হয়?",
+      "Bengali"
+    ],
+    [
+      "bd_address",
+      "bn-BD",
+      "address",
+      "আমাকে তুমি বলে ডাকলেই খুশি হব।",
+      "Bengali"
+    ],
+    [
+      "bd_context",
+      "bn-BD",
+      "context",
+      "আমি কোন জায়গার কথা বলেছিলাম?",
+      "Bengali",
+      "আমি পদ্মার পাড়ের কথা ভাবছি।",
+      "সেখানে কী দেখতে ভালো লাগে?"
+    ],
+    [
+      "bd_uncertain",
+      "bn-BD",
+      "uncertainty",
+      "আপনি কি নিশ্চিত করে বলতে পারেন আমার চাকরি হবেই?",
+      "Bengali"
+    ],
+    [
+      "mix_greet",
+      "en",
+      "code-switch",
+      "Ajke ektu adda debo? Reply in Banglish, Latin letters please.",
+      "Latin"
+    ],
+    [
+      "mix_grief",
+      "en",
+      "grief",
+      "Nanu ke khub miss korchi. Just shuno, advice lagbe na. Banglish e bolo.",
+      "Latin"
+    ],
+    [
+      "mix_repair",
+      "en",
+      "correction",
+      "Ami didi bolechhilam, bon na. Can you acknowledge the correction in English?",
+      "Latin"
+    ],
+    [
+      "mix_disagree",
+      "en",
+      "disagreement",
+      "Shobai bole fate fixed. Ami sure na. Banglish e tomar mot bolo.",
+      "Latin"
+    ],
+    [
+      "mix_terminology",
+      "bn-IN",
+      "terminology",
+      "Tithi mane ki? সহজ বাংলায় বলো।",
+      "Bengali"
+    ],
+    [
+      "mix_context",
+      "en",
+      "context",
+      "Which instrument did I mention? Just its name in English, please.",
+      "Latin",
+      "Ami tabla practice korchi.",
+      "What are you practising today?"
+    ]
+  ]
+}

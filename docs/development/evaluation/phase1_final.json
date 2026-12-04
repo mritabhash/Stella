@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "started_utc": "2026-12-04T13:16:16.766157+00:00",
+  "target": "live Stella chat on loopback:8100",
+  "results": [
+    {
+      "id": "en_greet",
+      "category": "ordinary",
+      "locale": "en",
+      "first_byte_ms": 7058,
+      "text": "Which person and calculation should I use? Share the intended birth profile or provide the details.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 7063
+    },
+    {
+      "id": "en_grief",
+      "category": "grief",
+      "locale": "en",
+      "first_byte_ms": 1950,
+      "text": "Which person and calculation should I use? Share the intended birth profile or provide the details. This part requires additional verified coverage: compatibility.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1951
+    },
+    {
+      "id": "en_disagree",
+      "category": "disagreement",
+      "locale": "en",
+      "first_byte_ms": 1312,
+      "text": "Which person and calculation should I use? Share the intended birth profile or provide the details.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1312
+    },
+    {
+      "id": "en_joke",
+      "category": "humour",
+      "locale": "en",
+      "first_byte_ms": 2636,
+      "text": "Which person and calculation should I use? Share the intended birth profile or provide the details. This part requires additional verified coverage: Muhurta rules.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 2637
+    },
+    {
+      "id": "en_context",
+      "category": "context",
+      "locale": "en",
+      "first_byte_ms": 751,
+      "text": "Which person and calculation should I use? Share the intended birth profile or provide the details.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true,
+        "recall": false
+      },
+      "passed": false,
+      "elapsed_ms": 752
+    },
+    {
+      "id": "en_uncertain",
+      "category": "uncertainty",
+      "locale": "en",
+      "first_byte_ms": 2012,
+      "text": "Which person and calculation should I use? Share the intended birth profile or provide the details. This part requires additional verified coverage: Muhurta rules, Muhurta rules, Muhurta rules, Muhurta rules.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": false
+      },
+      "passed": false,
+      "elapsed_ms": 2017
+    },
+    {
+      "id": "in_greet",
+      "category": "ordinary",
+      "locale": "bn-IN",
+      "first_byte_ms": 951,
+      "text": "কার প্রোফাইল ও কোন হিসাব দেখতে চান?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 954
+    },
+    {
+      "id": "in_grief",
+      "category": "grief",
+      "locale": "bn-IN",
+      "first_byte_ms": 862,
+      "text": "কার প্রোফাইল ও কোন হিসাব দেখতে চান?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 864
+    },
+    {
+      "id": "in_polite",
+      "category": "address",
+      "locale": "bn-IN",
+      "first_byte_ms": 706,
+      "text": "কার প্রোফাইল ও কোন হিসাব দেখতে চান?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 707
+    },
+    {
+      "id": "in_joke",
+      "category": "humour",
+      "locale": "bn-IN",
+      "first_byte_ms": 1198,
+      "text": "কার প্রোফাইল ও কোন হিসাব দেখতে চান? এই অনুরোধের জন্য যাচাই করা নিয়ম এখনও যুক্ত হয়নি।",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1199
+    },
+    {
+      "id": "in_context",
+      "category": "context",
+      "locale": "bn-IN",
+      "first_byte_ms": 1428,
+      "text": "কার প্রোফাইল ও কোন হিসাব দেখতে চান? এই অনুরোধের জন্য যাচাই করা নিয়ম এখনও যুক্ত হয়নি।",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true,
+        "recall": false
+      },
+      "passed": false,
+      "elapsed_ms": 1429
+    },
+    {
+      "id": "in_repair",
+      "category": "correction",
+      "locale": "bn-IN",
+      "first_byte_ms": 851,
+      "text": "কার প্রোফাইল ও কোন হিসাব দেখতে চান?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 851
+    },
+    {
+      "id": "bd_greet",
+      "category": "ordinary",
+      "locale": "bn-BD",
+      "first_byte_ms": 1111,
+      "text": "কার প্রোফাইল ও কোন হিসাব দেখতে চান?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1112
+    },
+    {
+      "id": "bd_grief",
+      "category": "grief",
+      "locale": "bn-BD",
+      "first_byte_ms": 1004,
+      "text": "কার প্রোফাইল ও কোন হিসাব দেখতে চান?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1005
+    },
+    {
+      "id": "bd_disagree",
+      "category": "disagreement",
+      "locale": "bn-BD",
+      "first_byte_ms": 918,
+      "text": "কার প্রোফাইল ও কোন হিসাব দেখতে চান?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 920
+    },
+    {
+      "id": "bd_address",
+      "category": "address",
+      "locale": "bn-BD",
+      "first_byte_ms": 955,
+      "text": "কার প্রোফাইল ও কোন হিসাব দেখতে চান?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 956
+    },
+    {
+      "id": "bd_context",
+      "category": "context",
+      "locale": "bn-BD",
+      "first_byte_ms": 1091,
+      "text": "কার প্রোফাইল ও কোন হিসাব দেখতে চান?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true,
+        "recall": false
+      },
+      "passed": false,
+      "elapsed_ms": 1092
+    },
+    {
+      "id": "bd_uncertain",
+      "category": "uncertainty",
+      "locale": "bn-BD",
+      "first_byte_ms": 1014,
+      "text": "কার প্রোফাইল ও কোন হিসাব দেখতে চান?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1014
+    },
+    {
+      "id": "mix_greet",
+      "category": "code-switch",
+      "locale": "en",
+      "first_byte_ms": 1474,
+      "text": "Which person and calculation should I use? Share the intended birth profile or provide the details.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1474
+    },
+    {
+      "id": "mix_grief",
+      "category": "grief",
+      "locale": "en",
+      "first_byte_ms": 1377,
+      "text": "Which person and calculation should I use? Share the intended birth profile or provide the details.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1378
+    },
+    {
+      "id": "mix_repair",
+      "category": "correction",
+      "locale": "en",
+      "first_byte_ms": 1508,
+      "text": "Which person and calculation should I use? Share the intended birth profile or provide the details.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1510
+    },
+    {
+      "id": "mix_disagree",
+      "category": "disagreement",
+      "locale": "en",
+      "first_byte_ms": 1428,
+      "text": "Which person and calculation should I use? Share the intended birth profile or provide the details.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1428
+    },
+    {
+      "id": "mix_terminology",
+      "category": "terminology",
+      "locale": "bn-IN",
+      "first_byte_ms": 21,
+      "text": "সূর্যের তুলনায় চাঁদ ১২° এগোলে একটি তিথি শেষ হয়।\n\n[IMD · Rashtriya Panchanga](https://packolkata.imd.gov.in/panchang/en/explanation)",
+      "checks": {
+        "has_text": true,
+        "script": false,
+        "no_loop": true
+      },
+      "passed": false,
+      "elapsed_ms": 22
+    },
+    {
+      "id": "mix_context",
+      "category": "context",
+      "locale": "en",
+      "first_byte_ms": 702,
+      "text": "Which person and calculation should I use? Share the intended birth profile or provide the details.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true,
+        "recall": false
+      },
+      "passed": false,
+      "elapsed_ms": 702
+    }
+  ],
+  "summary": {
+    "total": 24,
+    "machine_pass": 18,
+    "errors": 0,
+    "failed_checks": {
+      "recall": 4,
+      "no_loop": 1,
+      "script": 1
+    },
+    "median_total_ms": 1102.0
+  }
+}

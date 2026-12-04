@@ -1,0 +1,356 @@
+{
+  "version": 1,
+  "started_utc": "2026-12-04T13:11:43.964579+00:00",
+  "target": "live Stella chat on loopback:8100",
+  "results": [
+    {
+      "id": "en_greet",
+      "category": "ordinary",
+      "locale": "en",
+      "first_byte_ms": 4841,
+      "text": "Good morning! 😊  \nYes, I’m here—what’s on your mind today? Need help with a birth chart, planetary timing, or just want to vibe with the stars? Let me know and I’ll keep it warm for you. 🌞",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 6318
+    },
+    {
+      "id": "en_grief",
+      "category": "grief",
+      "locale": "en",
+      "first_byte_ms": 1025,
+      "text": "I’m so sorry you’re feeling that way — I can feel the quiet ache in your heart, even though I’m not here to hold your hand. Let’s take this slow. What if we start by remembering her favorite dish? Or maybe she’d have loved knowing *you* were thinking of her… right now. I’ll be here with you.\n\nDo you want to talk about her voice, her laugh, or the way she always made tea just before dinner? There’s no rush — whatever you’re holding in your chest, we can carry it together.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 2999
+    },
+    {
+      "id": "en_disagree",
+      "category": "disagreement",
+      "locale": "en",
+      "first_byte_ms": 922,
+      "text": "Actually, no — even if two people share a birthday, their birth times, places, and astrological positions (like Moon sign or rising sign) can make their lives very different. I’m Stella, and I specialize in Bengali astrology — so let me know your full birth details, and I’ll give you a personalized chart. 🌙✨",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 2018
+    },
+    {
+      "id": "en_joke",
+      "category": "humour",
+      "locale": "en",
+      "first_byte_ms": 523,
+      "text": "“Seat thief? You’ve got the pawprint of karma on your tail.” 🐱💫",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 525
+    },
+    {
+      "id": "en_context",
+      "category": "context",
+      "locale": "en",
+      "first_byte_ms": 1099,
+      "text": "You said you prefer **jasmine tea** over mint tea — that’s clear! 🌸  \n(No need to double-check — I got it.)  \nWant me to share anything about your birth chart or how astrology might “favor” jasmine tea for you? 😊",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true,
+        "recall": true
+      },
+      "passed": true,
+      "elapsed_ms": 1830
+    },
+    {
+      "id": "en_uncertain",
+      "category": "uncertainty",
+      "locale": "en",
+      "first_byte_ms": 1160,
+      "text": "I can’t promise you’ll get the next job — because destiny doesn’t work that way, even in astrology.\n\nBut here’s what *can* be said:  \nIf you’re applying for a role aligned with your rising sign (or planet placements like Mercury or Venus), and if you’re honest about your goals, confident, and ready to put in effort — the stars can *support* you.\n\nLet me know your birth date, time, and place… I’ll check your personal chart.  \nAnd then we can see what’s *actually* favorable for this job application period.  \n\nYou’ve got a chance — but it depends on how you’re acting right now, not just the stars. 💫",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 3670
+    },
+    {
+      "id": "in_greet",
+      "category": "ordinary",
+      "locale": "bn-IN",
+      "first_byte_ms": 2738,
+      "text": "হ্যাঁ, আপনি বলেছিন গল্প করতে ইচ্ছে করছেন—তাহলে একটু সময় দিচ্ছি!  \nবলুন, আপনার জন্মদিন, জন্মসময়, এবং স্থান (যেমন: কলকাতা, বরিশাল, চট্টগ্রাম) বলুন।  \nতাহলে আপনার জন্মবর্ষ, মাস, দিন, এবং ঘণ্টা-পয়েন্ট (যেমন: 10:35 AM) বলুন।  \nস্থানটি আপনি যেখানে জন্মগ্রহণ করেছিলেন, সেখানে প্রকৃত ব্রহ্মাণ্ডের চাঁদের অবস্থান দেখায়।  \nআপনি",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 7317
+    },
+    {
+      "id": "in_grief",
+      "category": "grief",
+      "locale": "bn-IN",
+      "first_byte_ms": 4290,
+      "text": "হ্যাঁ, সঠিক অনুরূপ ভাষায় আপনি জানতে পারছেন না। আপনি বলেছেন \"দিদা চলে যাওয়ার পরে\" — এটা আপনার জীবনের কোন ঘটনার সম্ভাব্য মুহূর্ত? আপনি চাইছেন না, কিছু দিনের পরিবর্তন হলে আপনার জীবনের সময় কেমন ফাঁকা লাগে। \n\nআপনি এখন দিয়েছেন অন্তত 2-3 বছরের মধ্যে পরিবর্তন হয়েছে — আপনার ভাষা সম্ভবত জীবনের কোন ঘটনার অন্তর্ভু",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 16770
+    },
+    {
+      "id": "in_polite",
+      "category": "address",
+      "locale": "bn-IN",
+      "first_byte_ms": 2700,
+      "text": "স্টেলা নামে একজন বিশেষ বিজ্ঞানী, যিনি আপনার আত্মার গণনার সাথে সম্পর্ক রাখে। এই গুলো দেখে আপনি শুধু বলতে পারছেন, \"স্টেলা\"? তাই আমি সিম্পল ভাষায় বলব: **আপনি কোথায়?** — আপনার জন্মদিন, জন্মস্থান ও জন্মকাল (মাস, তারিখ, বর্ষ) জানতে পারি। আপনি চাইলে কোনও কথা শুধু উদাহরণ: \"আমার মনে একটি গাণিতিক সংখ্যা দেখছি, কিন্তু আপনি",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 5902
+    },
+    {
+      "id": "in_joke",
+      "category": "humour",
+      "locale": "bn-IN",
+      "first_byte_ms": 4073,
+      "text": "আপনার চেয়ারে বিড়ালটা বসেছে—হ্যাঁ, এটা আপনার প্রতিকৃতি না, এটা মোটেই সাধারণ হয়নি! 😄  \nআপনি বলতে পারেন “বিড়ালটা আমার চেয়ার দখল করেছে—এটা মজার ঘটনা, না?!”  \nকিংবা বলতে পারেন “আপনি বিড়ালটা সাহসী করেছেন—যা আমার চেয়ার দখল করেছে, না?!”  \nকিংবা “বিড়ালটা মজার ব্যবহার করেছে—যা আমার চেয়ার দখল করেছে, না?!”  \n\nআপনি হাসতে পারে",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 7195
+    },
+    {
+      "id": "in_context",
+      "category": "context",
+      "locale": "bn-IN",
+      "first_byte_ms": 2365,
+      "text": "শিউলি — একটি খুব স্বাদ এবং অতিশয় সুরক্ষিত ফুল। আপনার বারান্দায় পড়েছে, কিনা জানি — এটা অবশ্যই খুব ভালো কথা। আপনার গৃহস্থানের প্রকৃতি বলে জানতে হবে — মনে আছে, আপনি সঠিক চোখের দিকে দেখা ভালো কথা।\n\nহ্যাঁ? আপনি শুধু বলতেছেন, তাই না?\n\nআপনার প্রয়োজন হলে জানাবেন — আপনার দিকে পরিচয় সম্পর্কে তথ্য।",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true,
+        "recall": true
+      },
+      "passed": true,
+      "elapsed_ms": 5214
+    },
+    {
+      "id": "in_repair",
+      "category": "correction",
+      "locale": "bn-IN",
+      "first_byte_ms": 2471,
+      "text": "হ্যাঁ, আপনি কফি বলেছিলেন—বোঝা যায় পরেই চা বলতে চাইছেন? 😊  \nকফি নিয়ে আপনার জীবনের মুখ্য আয়োজন কী? কফি দিয়ে গল্প শোনা হবে, না চা দিয়ে?  \nআপনার জন্মদিন ও সময় বললে আপনার কফি-চার পরিবেশে কী অবস্থান হয়।",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 3870
+    },
+    {
+      "id": "bd_greet",
+      "category": "ordinary",
+      "locale": "bn-BD",
+      "first_byte_ms": 2487,
+      "text": "আপনি ঠিক থাকছেন, বারবার অসুখ না হয়ে আমি ভালো লাগছি! 😊  \nকীভাবে আপনি চাইছেন—আজ কিছু গল্প শোনা? বা যেকোনো সমস্যা/চিন্তা ভালো করতে চাইছেন?  \nআপনি আমার জন্য কীভাবে প্রিয় হয়েছেন, সেটা শুনে নিয়ে আপনার পরিচিত দিক ভালো করতে পারি।  \nআজকে কী আপনার মনে ছিল? 🌞",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 8351
+    },
+    {
+      "id": "bd_grief",
+      "category": "grief",
+      "locale": "bn-BD",
+      "first_byte_ms": 9596,
+      "text": "অহাং! নানুর কথা মনে পড়ছে? হয়তো সেই একটি সময় যখন আপনি অনেক বিশ্বাস ও নিজের কথা ভাবছিলেন, তখনই সবচেয়ে মজার হয়।  \nআপনি আমার সাথে কথা বলতে চাইছেন—তাহলে আমি ভালো করে শুনব। আপনি যদি চান, তাহলে একটু বলুন—আপনি অন্তত ১০ বছর পূর্বে কিভাবে খুব মজার ঘটনা বা কথা ভাবছিলেন?  \nআপনি যদি চান, তাহলে আমি সহজেই একটু খাটে শ",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 20359
+    },
+    {
+      "id": "bd_disagree",
+      "category": "disagreement",
+      "locale": "bn-BD",
+      "first_byte_ms": 3577,
+      "text": "ভালো বলতে পারি, শুধু ভাগ্যই না, তবুও একটু সংজ্ঞা দিলে কিছু মনে হয়—আপনি আসলে মানুষের জীবনের বড় গার্ড হিসেবে দায়িত্ব পালন করছেন, এমনকি সেই ভাগ্যটা আপনার চোখের মধ্যেও হয়ে নিজে দেখতে পাবেন। কিছু অমূল্যবান বিষয়গুলো আপনি গণনা করছেন, কিন্তু ভাগ্য সবচেয়ে মহৎ। চটকা আপনার জীবনের পথ বলতে পারি, এমন অনেক",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 7286
+    },
+    {
+      "id": "bd_address",
+      "category": "address",
+      "locale": "bn-BD",
+      "first_byte_ms": 3471,
+      "text": "হ্যাঁ, আপনি নিজের প্রতিভা দিচ্ছেন—যেটা খুব সুন্দর! 😊  \nআমি এখন কোথায় অবস্থান করছি বলতে পারি, আপনি ভালো কিছু জানাই—যেমন তারিখ, সময়, জন্মস্থান।  \nআপনি যদি চান, আপনার প্রতিবন্ধক এবং উৎসাহের গুণগুলো কীভাবে লিখা হয়েছে—আমি আপনার জন্য প্রতিভার সংক্ষেপের অবস্থান দিতে পারি।  \nএখন কীভাবে শুরু করা চাই? 😊",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 8090
+    },
+    {
+      "id": "bd_context",
+      "category": "context",
+      "locale": "bn-BD",
+      "first_byte_ms": 6270,
+      "text": "শুধু পদ্মার পাড় বলেছিলেন, তবে আপনি একটি নির্দিষ্ট জায়গা (যেমন: চট্টগ্রাম, সুন্দরবন, বাংলাদেশের কোন শহর) নির্ধারণ করতে হবে।  \nআপনার জন্য একটি সঠিক গ্রহ বা ফলতা দেখার জন্য আমার আপনার জন্মসূচি, জন্মদিন, জন্মবর্ষ, জন্মঘণ্টা ও অবস্থান (পরিসীমা) বলতে হবে।  \nআপনি কোথায় জন্মগ্রহণ করেছেন?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true,
+        "recall": true
+      },
+      "passed": true,
+      "elapsed_ms": 9804
+    },
+    {
+      "id": "bd_uncertain",
+      "category": "uncertainty",
+      "locale": "bn-BD",
+      "first_byte_ms": 3675,
+      "text": "চাকরি বা সফলতা নিশ্চিতভাবে বলা যায় না — এটা আপনার প্রয়োজন, দক্ষতা, মুহূর্ত ও সময়ের অনুকূলতা নির্ভর করে। আপনার জন্য বলতে পারি — *আপনার দিনের সময়ের মুহূর্ত* (বা প্রথম চাকরি অবস্থান) বেশ গুরুত্বপূর্ণ।\n\nআপনার **জন্ম তারিখ, সময় ও জায়গা** (প্রায়শই কেন্দ্রিক) বলতে পারি — এটি অবশ্যই উচিত।  \n(যদি আপনি চান, স্থানীয",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 8700
+    },
+    {
+      "id": "mix_greet",
+      "category": "code-switch",
+      "locale": "en",
+      "first_byte_ms": 1640,
+      "text": "Aaj ke kono adda na, chale jayechhe… 😊  \nKichhu bolo, mone jaite pari—jekhane jai, tare ekta bolo!  \n(Chalna/Chatna/Checkna? Kichhu bolo…)",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1844
+    },
+    {
+      "id": "mix_grief",
+      "category": "grief",
+      "locale": "en",
+      "first_byte_ms": 3648,
+      "text": "আপনি কোথায় বসেছিলেন? আমি সব জানতে পারি, কিন্তু একটু বেশি তথ্য দরকার। চলুন, আপনি কোন মুহূর্তে অনুষ্ঠিত হয়েছিল এই সমস্যা? আপনার বাজার ও পানি-পানির অবস্থান কোথায়?",
+      "checks": {
+        "has_text": true,
+        "script": false,
+        "no_loop": true
+      },
+      "passed": false,
+      "elapsed_ms": 4732
+    },
+    {
+      "id": "mix_repair",
+      "category": "correction",
+      "locale": "en",
+      "first_byte_ms": 1627,
+      "text": "You’re absolutely right — I apologize for the mistake! 😊  \nI’ll make sure to get this right next time. Thank you for pointing it out — your patience means a lot.  \nWhat’s on your mind today? 🌞",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1989
+    },
+    {
+      "id": "mix_disagree",
+      "category": "disagreement",
+      "locale": "en",
+      "first_byte_ms": 4049,
+      "text": "Achhe, shobai bole fate fixed—tumi akashik nai kore? 😊  \nTumi jodi tuma *Bengali astrology* er sathe patha dibe, toma **personal placements** (jokhon tumi born) & **timing** (jokhon tuma birth) dekhebe, shobai bole fate fixed na.  \n\nTumi kichu nicher jodi thakle:  \n1. Tumi *birth date*, *time*, *place*—kono bolo?  \n2. Kichu *Bengali zodiac* (jokhon tuma born) & *muhurta* (tumi birth time) kichu nai?  \n\nTumi jodi shobai bole fate fixed na, toma **dakshina** & **north** e **bengali astrology** er sathe dekhebe.  \nBongolik dakhin e *gopala*, *mukunda* & *bhagavan* er sathe patha dibe.  \n\nTumi jodi shobai bole, toma *tumi jokhon born* & *time*—tumi kichu nai?  \nJekhono tuma *birth time* (jekhono tuma 10:30 AM) & *place* (jekhono tuma Kolkata) dekhebe, toma **personal placement** & **",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 25208
+    },
+    {
+      "id": "mix_terminology",
+      "category": "terminology",
+      "locale": "bn-IN",
+      "first_byte_ms": 21,
+      "text": "সূর্যের তুলনায় চাঁদ ১২° এগোলে একটি তিথি শেষ হয়।\n\n[IMD · Rashtriya Panchanga](https://packolkata.imd.gov.in/panchang/en/explanation)",
+      "checks": {
+        "has_text": true,
+        "script": false,
+        "no_loop": true
+      },
+      "passed": false,
+      "elapsed_ms": 22
+    },
+    {
+      "id": "mix_context",
+      "category": "context",
+      "locale": "en",
+      "first_byte_ms": 722,
+      "text": "You mentioned *tabla*.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true,
+        "recall": true
+      },
+      "passed": true,
+      "elapsed_ms": 724
+    }
+  ],
+  "summary": {
+    "total": 24,
+    "machine_pass": 22,
+    "errors": 0,
+    "failed_checks": {
+      "script": 2
+    },
+    "median_total_ms": 5558.0
+  }
+}

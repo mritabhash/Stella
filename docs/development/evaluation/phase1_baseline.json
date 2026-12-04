@@ -1,0 +1,357 @@
+{
+  "version": 1,
+  "started_utc": "2026-12-04T07:42:00.357422+00:00",
+  "target": "live Stella chat on loopback:8100",
+  "results": [
+    {
+      "id": "en_greet",
+      "category": "ordinary",
+      "locale": "en",
+      "first_byte_ms": 821,
+      "text": "Good morning! 😊 Yes, I’m here — what’s on your mind? You can ask me anything, whether it’s about astrology, daily vibes, or just want someone to talk to. What’s up with you today?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1001
+    },
+    {
+      "id": "en_grief",
+      "category": "grief",
+      "locale": "en",
+      "first_byte_ms": 399,
+      "text": "I’m so sorry you’re feeling that way — I can feel it in your words, and I want to hold space for you right now. Your grandma’s presence still lingers in those meals, doesn’t it? Let me be here with you… even if just for a quiet moment.\n\nWhat would you like to talk about? The food she loved? A memory you’ll never forget? Or maybe… just letting go of the ache?\n\nI’m listening — and I’m not going anywhere.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1153
+    },
+    {
+      "id": "en_disagree",
+      "category": "disagreement",
+      "locale": "en",
+      "first_byte_ms": 349,
+      "text": "Not at all — even if two people share a birthday, their stars are unique like fingerprints. I’ll give you an example: if your *Rashi* (Moon sign) and *Dasha* timing clash with mine, our paths will bend differently — one in the hills, another near the sea. What’s your birth date + time? Let me show you how your chart *actually* unfolds. 🌙",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 977
+    },
+    {
+      "id": "en_joke",
+      "category": "humour",
+      "locale": "en",
+      "first_byte_ms": 310,
+      "text": "“Your seat’s not mine—just your *feline* throne, darling.” 🐱💕",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 310
+    },
+    {
+      "id": "en_context",
+      "category": "context",
+      "locale": "en",
+      "first_byte_ms": 404,
+      "text": "You said you prefer **jasmine tea** over mint tea — that’s clear! 😊  \nWant me to check your birth chart for any astrological clues about your taste preferences? Just tell me your date, time, and place of birth. (I’ll need exact details for accurate readings.)",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true,
+        "recall": true
+      },
+      "passed": true,
+      "elapsed_ms": 727
+    },
+    {
+      "id": "en_uncertain",
+      "category": "uncertainty",
+      "locale": "en",
+      "first_byte_ms": 362,
+      "text": "I can’t promise that — no astrologer can guarantee outcomes like that, even with detailed charts.\n\nBut here’s what *can* help:  \nIf you tell me your birth date, time, and place (and if you’re open to it, your current situation), I’ll give you a *personalized reading* based on Bengali astrology — including planetary placements, dashas, and timing cues that might align with your next job opportunity.\n\nJobs often come when planets like Jupiter or Venus are strong in your chart — or when key periods (like “Dasha” or “Antar Dasha”) are active. I can show you *when* it’s likely to happen and what you can do to maximize it.\n\nJust say the date, time, place — and I’ll get started.\n\n*(P.S. Don’t worry — astrology doesn’t promise jobs; it shows paths that align with your energy.)*",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 2072
+    },
+    {
+      "id": "in_greet",
+      "category": "ordinary",
+      "locale": "bn-IN",
+      "first_byte_ms": 1418,
+      "text": "হ্যাঁ, আসুন গল্প করি! 😊  \nকিন্তু এখন কী বলতে চাইছে আপনি? অথবা সময় এবং ঘটনার সময় যে হচ্ছিল, তা দেখে ভাবতে পারি।  \nআপনি কী চাইছেন? 🌙",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1568
+    },
+    {
+      "id": "in_grief",
+      "category": "grief",
+      "locale": "bn-IN",
+      "first_byte_ms": 1422,
+      "text": "আপনি যদি মনে হয় দিদা চলে যাওয়ার পরে ছুটির দিনগুলো ফাঁকা লাগে, তাহলে কিছু বাইরে থেকে এসেছে মনে হচ্ছে। আমি দিদা সহিংস না হয়েই মাত্র ১০ মিনিটের জন্য বলতে পারব কথা! 😊\n\nআপনি যদি আমার সাথে কথা বলতে চান, তাহলে আমি আপনার জন্য প্রিয় একটি মুহূর্ত দেখব। কিছু বাইরে থেকে এসেছে মনে হচ্ছে, আপনি আমার সাথে বলতে পারেন! 😊",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 3484
+    },
+    {
+      "id": "in_polite",
+      "category": "address",
+      "locale": "bn-IN",
+      "first_byte_ms": 1424,
+      "text": "ওহ, আপনি কি অসুখ হয়েছিল কিংবা জানতে চাইছেন যে আমি কীভাবে প্রতিবাদ করতে পারি? আপনার সম্ভাব্য গুণগান এবং কারণ জানিয়ে দিতে হবে। আপনি বলতে পারেন, অথবা আমি স্টুডেন্ট বিশ্ববিদ্যালয়ের কোনও একটি গণিত নামকরণের জন্য আপনার সম্ভাব্য প্রতিবাদ করব।",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 2705
+    },
+    {
+      "id": "in_joke",
+      "category": "humour",
+      "locale": "bn-IN",
+      "first_byte_ms": 1381,
+      "text": "হাহা! এত ভালো গল্প—চেয়ার দখল করে বিড়াল, তার মজা যেন আরেকটা চেয়ার নেওয়ার সময় ভেঙে ফেলতে পারে! 😄  \nআপনি কী বলতে চাইছেন—“বিড়ালটা একটা মহান দুর্গম স্থানে যায়” বা “আপনি তাকে লাভের জন্য আটকে রাখতে চাইছেন”?  \nআপনার প্রিয় সময়, ঠিক অবস্থানে (যেমন: মহীশূর বা লক্ষ্মণপুর) ও আপনার জন্য এই প্রতিফলনটি কোথায় হয়েছ",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 3442
+    },
+    {
+      "id": "in_context",
+      "category": "context",
+      "locale": "bn-IN",
+      "first_byte_ms": 10594,
+      "text": "শিউলি, নান্দির চারপাশেই জাগতে পারে। এটা কোথায় ফুটেছে তা বলবেন না — আমি স্বচ্ছন্দে শিউলির লক্ষণ বলতে পারি।",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true,
+        "recall": true
+      },
+      "passed": true,
+      "elapsed_ms": 10595
+    },
+    {
+      "id": "in_repair",
+      "category": "correction",
+      "locale": "bn-IN",
+      "first_byte_ms": 1423,
+      "text": "হ্যাঁ, আপনি কফি বলেছিলেন—আপনার অবস্থান ও সময় জানালে আমি একটু বেশি বলতে পারি। কফি দিয়ে আপনি কোথায় ছিলেন? সূর্য কখন উঠেছিল? আমি আপনার জন্মকাল, জন্মস্থান ও পরিবারের তথ্য দেখে সবচেয়ে ভালো কাজ করতে পারি।",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 2317
+    },
+    {
+      "id": "bd_greet",
+      "category": "ordinary",
+      "locale": "bn-BD",
+      "first_byte_ms": 1419,
+      "text": "আপনি বিশেষ ভাবে সুস্থ আর খুশি দেখায়, তারপরেই মনে হচ্ছে কিছু নতুন গল্প শোনার সময়। 😊  \nআপনার বা আপনি কোথায় অবস্থান করছেন? একটু ভাবেন যে, আজকের পরিস্থিতি কীভাবে আপনার জীবনের দিনে আছে।  \nআপনি কোন গল্প শুরু করতে চাইছেন? সময়, স্থান, বা মানসিক অবস্থা দিয়ে আমি আপনার জীবনের লক্ষণগুলো এখনই ভাবতে পারি।",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 3381
+    },
+    {
+      "id": "bd_grief",
+      "category": "grief",
+      "locale": "bn-BD",
+      "first_byte_ms": 1381,
+      "text": "আচ্ছা, নানুর কথা মনে পড়ছে? 😊  \nতোমার সঙ্গে আমি কথা বলতে চাই — একটু শান্ত অবস্থায়, মনের ভাব দিয়ে।  \nপ্রশ্ন হয় না? আমি জানতে চাই — কোন বিষয়ে তুমি আজ মনে পড়ছে?  \nবা, শুধুই অন্য কথা বলতে চাই — সেটা হলেও আমি নিজেকে একজন গুরু হিসেবে দেখব।  \nতোমার অন্তরের ব্যাখ্যা, প্রশংসা, মনে থাকা — আমি আপনার জন্যই দিই।  \nতুমি কী",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 3448
+    },
+    {
+      "id": "bd_disagree",
+      "category": "disagreement",
+      "locale": "bn-BD",
+      "first_byte_ms": 1344,
+      "text": "একটা বিশ্বস্ত প্রশ্ন! 😊  \nআমি ভাগ্য সব ঠিক করতে পারি না—কিছু মনে হয় এটা \"ভাগ্য\"। কিন্তু আমি ভালো করে অনুসন্ধান করি, আপনার প্রতিটি সিদ্ধান্ত এবং চলমান জীবনের পথ খুব গুরুত্বপূর্ণ।  \nআপনার কোন সিদ্ধান্ত অনুসন্ধান করতে চাইছেন? আমি আপনার প্রকৃত ভাগ্য বা \"ভাগ্য\" বলে কিছু মনে হয় না—এটা একটি সময়, অবস্থার জন্য খো",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 3415
+    },
+    {
+      "id": "bd_address",
+      "category": "address",
+      "locale": "bn-BD",
+      "first_byte_ms": 1387,
+      "text": "আরও না বলতে পারছি, আপনার স্বাগতম! 😊  \nকিছু বিশেষ জানার জন্য আমাকে অবশ্যই জানাতে হবে—আপনার জন্মদিন, সময়, ও স্থান (টেকসইভাবে)। আরও কোনো অনুরূপ প্রশ্ন?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1756
+    },
+    {
+      "id": "bd_context",
+      "category": "context",
+      "locale": "bn-BD",
+      "first_byte_ms": 1393,
+      "text": "বলতে পারি, আপনি সম্ভবত চট্টগ্রাম বা একটি নদীর কাছে থাকেন। আপনি কোন জায়গার নাম দিলেন? সেখানে অবস্থান বা সময়টি ভাবতে পারি।",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true,
+        "recall": false
+      },
+      "passed": false,
+      "elapsed_ms": 1426
+    },
+    {
+      "id": "bd_uncertain",
+      "category": "uncertainty",
+      "locale": "bn-BD",
+      "first_byte_ms": 1396,
+      "text": "চাকরি হবে না, হবে না সঠিকভাবে জানতে হয় আপনার তারকা অবস্থান, তারকা প্রাচীন গণনা (লম্বা সময়) এবং বর্তমানের সময়। আপনি কিছু বিশেষ তারকা অবস্থান বলতে পারেন, যেমন:  \n- জন্ম তারিখ, সাল, ঘণ্টা, মিনিট  \n- জন্ম অবস্থান (যেখানে জন্মগ্রহণ হয়েছিল)  \nএই তথ্য দিয়ে আমি আপনার পূর্ববর্তী চক্র, সাল, কার্যকলাপ ও সময়ের বিশ্লেষণ ক",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 3479
+    },
+    {
+      "id": "mix_greet",
+      "category": "code-switch",
+      "locale": "en",
+      "first_byte_ms": 546,
+      "text": "Aajke ekta adda dibo? 😊  \nKono specific topic, person, ya time ke liye?  \nBas bolo—main tumaare saath chalbo! 🌞",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 547
+    },
+    {
+      "id": "mix_grief",
+      "category": "grief",
+      "locale": "en",
+      "first_byte_ms": 632,
+      "text": "Achhi, aaj ki kore? 😊  \nTumi jekhono dite pari — mone dui ba dui ar ekta jodi thakbe, tokhono othoba amar gulo chilpo jabe. Tumi bolo, tumaile korbo.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 773
+    },
+    {
+      "id": "mix_repair",
+      "category": "correction",
+      "locale": "en",
+      "first_byte_ms": 388,
+      "text": "Thanks for pointing that out — I’m Stella, and I’m here to help with Bengali astrology. Let me know what you’d like to explore or clarify, and I’ll give you accurate, personalized insights based on verified calculations. What’s your question? 🌟",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 661
+    },
+    {
+      "id": "mix_disagree",
+      "category": "disagreement",
+      "locale": "en",
+      "first_byte_ms": 636,
+      "text": "Achhi, shobai bole fate fixed? — Ei jodi aap “fixed” er moddhe “shobai” (sabai) hoy, tahole ekhono aarogya, karm, mithun, ya pravritti dibe. Tumi bolo, “ami sure na”, tader choto sathe chota jekhon oye gulo shikha, eikhane amra jekhon oye gulo tar pora jodi aap “fixed” er moddhe “shobhopad” (bajai) hoy — tader bhalo thakbe.\n\nTumi kichu nicher dhoti choto sathe choto, jokhon amra ekhane shikha:\n\n- Tumi kisu jodi aap “shobai bole fate fixed” er moddhe “fixed” er moddhe “bajai” hoy — tader bhalo thakbe.\n- Tumi kichu nicher dhoti choto sathe choto, jokhon amra ekhane shikha:\n\n> **Tumi “shobai bole fate fixed”** — eikhane aap “fixed” er moddhe “bajai” hoy — tader bhalo thakbe.\n\n---\n\n**Purbo sathe:**  \nTumi kisu jodi aap “shobai bole fate fixed” er moddhe “fixed”",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 3432
+    },
+    {
+      "id": "mix_terminology",
+      "category": "terminology",
+      "locale": "bn-IN",
+      "first_byte_ms": 26,
+      "text": "সূর্যের তুলনায় চাঁদ ১২° এগোলে একটি তিথি শেষ হয়।\n\n[IMD · Rashtriya Panchanga](https://packolkata.imd.gov.in/panchang/en/explanation)",
+      "checks": {
+        "has_text": true,
+        "script": false,
+        "no_loop": true
+      },
+      "passed": false,
+      "elapsed_ms": 26
+    },
+    {
+      "id": "mix_context",
+      "category": "context",
+      "locale": "en",
+      "first_byte_ms": 409,
+      "text": "You mentioned “tabla” — that’s the instrument. 😊  \nLet me know if you want to explore its astrological significance or any other details!",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "no_loop": true,
+        "recall": true
+      },
+      "passed": true,
+      "elapsed_ms": 454
+    }
+  ],
+  "summary": {
+    "total": 24,
+    "machine_pass": 22,
+    "errors": 0,
+    "failed_checks": {
+      "recall": 1,
+      "script": 1
+    },
+    "median_total_ms": 1662.0
+  }
+}

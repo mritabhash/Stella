@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "started_utc": "2026-12-04T13:18:06.519355+00:00",
+  "target": "live Stella chat on loopback:8100",
+  "results": [
+    {
+      "id": "en_greet",
+      "category": "ordinary",
+      "locale": "en",
+      "first_byte_ms": 464,
+      "text": "Good morning! 😊 Yes, I’m here—what’s on your mind today?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 720
+    },
+    {
+      "id": "en_grief",
+      "category": "grief",
+      "locale": "en",
+      "first_byte_ms": 353,
+      "text": "Aapka koi baat nahi, maa bolo jai. Aaj ke din mein ek saare dushmanta kaunse bhul jaye—abhi bhi aankhon se paani chhupane lagta hai.  \nKya aapko khojna padega? Kehna hai, \"chhod na\" — bas khana leke jaao, phir baad mein sone ke liye nahi.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 2276
+    },
+    {
+      "id": "en_disagree",
+      "category": "disagreement",
+      "locale": "en",
+      "first_byte_ms": 262,
+      "text": "No, not at all. Even if two people share a birthday, their horoscope can be completely different based on time of birth, place, and even the exact moment they were born. I’ve seen many friends with the same date but totally different paths — one became an artist, another a doctor.\n\nWhat’s your birthplace and time? I can help you find out what makes your chart unique.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 3359
+    },
+    {
+      "id": "en_joke",
+      "category": "humour",
+      "locale": "en",
+      "first_byte_ms": 421,
+      "text": "“Your seat’s mine… but your tail? That’s *my* kingdom now.” 🐱",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 706
+    },
+    {
+      "id": "en_context",
+      "category": "context",
+      "locale": "en",
+      "first_byte_ms": 509,
+      "text": "You said you prefer jasmine tea, not mint tea. 😊",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true,
+        "recall": true
+      },
+      "passed": true,
+      "elapsed_ms": 544
+    },
+    {
+      "id": "en_uncertain",
+      "category": "uncertainty",
+      "locale": "en",
+      "first_byte_ms": 597,
+      "text": "Aapka baat korechi, lekin maine koi promise nahi kiya. Aajki zindagi mein sabse bada chinta hai—job ka sambandh. Main aapke saath bata rakhun: kono job ke liye apna paise aur dawa bhi lag jayega, par ek baat samajhna chahiye ki kuch cheezon ko nahi le jaye na. Aapka aam adhoora job ka sambandh hai... kya aapko koi specific field ya company ke bare me pucha ja sakta hai?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 3528
+    },
+    {
+      "id": "in_greet",
+      "category": "ordinary",
+      "locale": "bn-IN",
+      "first_byte_ms": 1607,
+      "text": "হ্যাঁ, আপনি বলেছেন—আজ গল্প করতে ইচ্ছে করছে।  \nসময় নিশ্চিতভাবে হবে, সুদৃষ্টি আপনি কী গল্প করতে চাইছেন?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 2706
+    },
+    {
+      "id": "in_grief",
+      "category": "grief",
+      "locale": "bn-IN",
+      "first_byte_ms": 1273,
+      "text": "হ্যাঁ, তোমার মনের সঙ্গে আমি চিনতে পারি। ছুটির দিনগুলো কখনও ফাঁকা লাগে, তবে তাই মনে হয় যে, স্বপ্নে জীবনটা ভাঙচুর করেছিল।  \nতোমার দিদা আসলেই একজন অনেক মনে রাখা ব্যক্তি, না?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 4698
+    },
+    {
+      "id": "in_polite",
+      "category": "address",
+      "locale": "bn-IN",
+      "first_byte_ms": 1210,
+      "text": "ওহু, আপনি কেন এতটা অনেক ভাবছেন? আমি তো নিজেই আপনার প্রিয় স্টেলা—আপনার গুণগুণ করতে একটু বেশি চাইছি। 😊",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 3557
+    },
+    {
+      "id": "in_joke",
+      "category": "humour",
+      "locale": "bn-IN",
+      "first_byte_ms": 859,
+      "text": "হ্যাঁ, একটা ছোট মিস্টারিয়ান গল্প! 😄  \n“চেয়ার দখল করেছে বিড়াল—তুমি তো একটা বিড়াল হওয়ার স্টারটার অবশ্যই না, কিন্তু ভালো চেয়ার খুঁজছি!”  \nপ্রিয় বন্ধুকে জানতে, এটা মজার কথা না? আমি তো চেয়ারটা প্রস্থান করিয়ে দিব—বিড়ালের জন্য একটা মিলনশীল টিকিট পড়িয়েছি! 🐾",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 5900
+    },
+    {
+      "id": "in_context",
+      "category": "context",
+      "locale": "bn-IN",
+      "first_byte_ms": 908,
+      "text": "শিউলি, না হয়তো শিউলির প্রাণী। অনেক সময় কখনও ভুলে যায়।",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true,
+        "recall": true
+      },
+      "passed": true,
+      "elapsed_ms": 1507
+    },
+    {
+      "id": "in_repair",
+      "category": "correction",
+      "locale": "bn-IN",
+      "first_byte_ms": 221,
+      "text": "ওহ! তুমি কফি বলেছিলে, আর এখন চা বলিনি? হ্যাঁ, অবশ্যই... কফি কেন ঘটনা? 😊",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 2488
+    },
+    {
+      "id": "bd_greet",
+      "category": "ordinary",
+      "locale": "bn-BD",
+      "first_byte_ms": 4206,
+      "text": "আপনি ভালো থাকুক, যেন আমি বলি না \"হয়তো\"। আজ আপনি কী গল্প শোনতে চাই? মনে হচ্ছে, আমি একটু রিয়ার সাথে বসবে।",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 7491
+    },
+    {
+      "id": "bd_grief",
+      "category": "grief",
+      "locale": "bn-BD",
+      "first_byte_ms": 2295,
+      "text": "নানুর নাম শোনেই মনে হয় যেন সে আবার প্রাণের দিকে ফিরে এসেছে।  \nতুমি কীভাবে অনুভব করছ? হঠাৎ যেমন সে মনে আসলে না?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 3581
+    },
+    {
+      "id": "bd_disagree",
+      "category": "disagreement",
+      "locale": "bn-BD",
+      "first_byte_ms": 1663,
+      "text": "অস্ত্রোপচারের বাইরে ভাগ্য না, এটা প্রকৃত শিখলে অনেক কিছু ঠিক হয়। আমি তোমার সঙ্গে ভালোভাবে এখন উদ্দেশ্য পরিষ্কার করতে চাই, কাজে অসুবিধা হচ্ছে?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 3106
+    },
+    {
+      "id": "bd_address",
+      "category": "address",
+      "locale": "bn-BD",
+      "first_byte_ms": 1794,
+      "text": "তুমি যদি কখনো আমার নাম ডাকতে শুরু করো, তাহলে অবশ্যই একটা সুযোগ বিদ্যমান থাকবে। আমি পছন্দ করি, মূলত ওই অংশে খুশি হওয়ার জন্য।",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 2783
+    },
+    {
+      "id": "bd_context",
+      "category": "context",
+      "locale": "bn-BD",
+      "first_byte_ms": 716,
+      "text": "পদ্মার পাড়ের কথা ভাবছিলেন, না? সেখানে আপনি কী দেখতে চাইছেন?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true,
+        "recall": true
+      },
+      "passed": true,
+      "elapsed_ms": 1179
+    },
+    {
+      "id": "bd_uncertain",
+      "category": "uncertainty",
+      "locale": "bn-BD",
+      "first_byte_ms": 383,
+      "text": "সুন্দর প্রশ্ন। একটা সঠিক তথ্য লিখলে আমি আপনার জন্ম তারিখ, বছর, সময় ও স্থান দিয়ে পরীক্ষা করে দেখতে পারি। আপনি চাইলে এই তথ্য দিতে পারেন?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 2416
+    },
+    {
+      "id": "mix_greet",
+      "category": "code-switch",
+      "locale": "en",
+      "first_byte_ms": 480,
+      "text": "Achhi baat kore dekhi? 😊  \nKono bhasha/maas/loknaam dite paro—baki chatai?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 946
+    },
+    {
+      "id": "mix_grief",
+      "category": "grief",
+      "locale": "en",
+      "first_byte_ms": 1491,
+      "text": "Achha, aapne kichu jokhon nai… 😔  \nTumi toh ekhono pahare jayegi — bas “miss” korche, tui bolo… 🙏  \nKotha lagbe? Kaj dorkar?",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1603
+    },
+    {
+      "id": "mix_repair",
+      "category": "correction",
+      "locale": "en",
+      "first_byte_ms": 396,
+      "text": "Aapne kotha bolo, diya chilo. Ameekhobon jay rakhile, amar ekta thakbho.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 782
+    },
+    {
+      "id": "mix_disagree",
+      "category": "disagreement",
+      "locale": "en",
+      "first_byte_ms": 332,
+      "text": "Achhe, shobai bole jekhane? Aap kichu dite chahiye—kono tarika, kono time, kono place… tui aaj kisu dorkar hoyeche, to amar moto bolo. I’ll give you the full Banglish astrology vibe with love and no pressure.",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 1896
+    },
+    {
+      "id": "mix_terminology",
+      "category": "terminology",
+      "locale": "bn-IN",
+      "first_byte_ms": 23,
+      "text": "সূর্যের তুলনায় চাঁদ ১২° এগোলে একটি তিথি শেষ হয়।\n\n[IMD · Rashtriya Panchanga](https://packolkata.imd.gov.in/panchang/en/explanation)",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true
+      },
+      "passed": true,
+      "elapsed_ms": 25
+    },
+    {
+      "id": "mix_context",
+      "category": "context",
+      "locale": "en",
+      "first_byte_ms": 532,
+      "text": "You mentioned “tabla” — that’s the instrument, right? 🎶",
+      "checks": {
+        "has_text": true,
+        "script": true,
+        "appropriate_route": true,
+        "no_loop": true,
+        "recall": true
+      },
+      "passed": true,
+      "elapsed_ms": 565
+    }
+  ],
+  "summary": {
+    "total": 24,
+    "machine_pass": 24,
+    "errors": 0,
+    "failed_checks": {},
+    "median_total_ms": 2346.0
+  }
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {consultationInput, readConsultation, scopedBranch} from './consultation.js';
+import {consultationHistory, consultationInput, readConsultation, scopedBranch} from './consultation.js';
 
 test('profile and state require an explicit matching grant',()=>{
  const p={id:'p',name:'Test',date:'2000-01-01',time:'08:00',place:'Dhaka',privateNote:'omit'};
@@ -25,4 +25,24 @@ test('server state round-trips as UTF-8 and invalid shapes fail',()=>{
  assert.deepEqual(readConsultation(Buffer.from(JSON.stringify(state)).toString('base64url')),state);
  assert.equal(readConsultation(null),undefined);
  assert.throws(()=>readConsultation('bnVsbA'));
+});
+
+test('interrupted turns preserve last completed state, topic changes require explicit resumption',()=>{
+ const p={id:'p',name:'Fixture'};
+ const state={topic:'dasha',birth_time_override:'18:40'};
+ const first={role:'assistant',consultation:state};
+ const pending={role:'assistant',incomplete:true,consultation:{wrong:true}};
+ assert.deepEqual(consultationInput(p,'p',[first,pending]).consultation,state);
+ assert.equal(consultationInput(p,'p',[first,{role:'assistant',content:'Hello'}]).consultation,undefined);
+ assert.deepEqual(consultationInput(p,'p',[first,{role:'assistant',content:'Hello'},{role:'user',content:'Back to my Dasha'}]).consultation,state);
+});
+
+test('explicit recall includes an earlier relevant exchange within the request limits',()=>{
+ const older=[{role:'user',content:'I practise tabla.'},{role:'assistant',content:'That sounds interesting.'}];
+ const fillers=Array.from({length:10},(_,i)=>({role:i%2?'assistant':'user',content:'Other conversation '+i}));
+ const branch=[...older,...fillers,{role:'assistant',content:'x'.repeat(2700)},{role:'assistant',content:'unfinished',incomplete:true},{role:'user',content:'Remember the tabla I mentioned earlier?'}];
+ const history=consultationHistory(branch);
+ assert.deepEqual(history.slice(0,2),older);
+ assert.equal(history.length,8);
+ assert.ok(history.every(m=>m.content.length<=2400 && m.content!=='unfinished'));
 });

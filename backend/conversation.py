@@ -20,7 +20,9 @@ from .app import TOKEN, DayRequest, day
 from .chart_chat import birth_reply
 from .consultation import BirthProfile, ConsultationState, consult
 from .chat_quality import repetition_start, system_instruction
+from .answer_verification import verified_chunks
 from .panjika_glossary import glossary_reply
+from .planner import resolve_plan, explicit_plan, named_subject, requested_relation
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 PLACES = {
@@ -39,6 +41,7 @@ class Turn(BaseModel):
 
 class Chat(BaseModel):
     profile: BirthProfile | None = None
+    comparison_profile: BirthProfile | None = None
     consultation: ConsultationState | None = None
     image: str | None = Field(default=None,max_length=2800000)
     messages: list[Turn] = Field(min_length=1, max_length=8)
@@ -77,14 +80,80 @@ async def chat(character: str, body: Chat, x_stella_token: str = Header(default=
     if body.messages[-1].role != "user":
         raise HTTPException(422)
     question = body.messages[-1].content
-    if body.profile is not None and not body.image:
-        resolved = consult(question, body.profile, body.consultation, body.language, x_stella_token, PLACES)
+    previous_subject=next((p for p in (body.profile,body.comparison_profile)
+                           if p and body.consultation and body.consultation.profile_id==p.id
+                           and body.consultation.profile_revision==p.revision()),None)
+    matching_context=previous_subject is not None
+    plan=None if body.image else explicit_plan(question, matching_context)
+    # Preserve direct-input clarifications: the existing parser checks its previous
+    # question before using a bare date, clock or city as the missing field.
+    manual_events={}
+    manual=None
+    if not body.image and not plan:
+        manual=birth_reply(body.messages,body.language,PLACES,x_stella_token,manual_events)
+        if manual is not None:
+            return StreamingResponse(iter([manual]),media_type="text/plain",headers=manual_events)
+        plan=await resolve_plan(question,matching_context,x_stella_token)
+    bn=body.language!="en" or bool(re.search("[অ-হ]",question))
+    unavailable=[t for t in (plan.tasks if plan else []) if t in ("muhurta","compatibility","festival","prediction")]
+    partial=""
+    if unavailable:
+        names={"muhurta":"Muhurta rules","compatibility":"compatibility","festival":"festival dates","prediction":"personal predictions"}
+        partial=("এই অনুরোধের জন্য যাচাই করা নিয়ম এখনও যুক্ত হয়নি।" if bn else
+                 "This part requires additional verified coverage: "+", ".join(names[t] for t in unavailable)+".")
+    subject=previous_subject if plan and matching_context and plan.action!="new" and plan.person=="unspecified" and not re.search(r"\bmy\b|আমার|\bamar\b",question,re.I) else body.profile
+    relation=requested_relation(question) if plan else None
+    if plan and relation and any(t in plan.tasks for t in ("chart","dasha","compatibility","muhurta")):
+        relatives=[p for p in (body.profile,body.comparison_profile) if p and p.relationship==relation]
+        if len(relatives)!=1 or (plan.person=="multiple" and relatives[0]!=body.comparison_profile):
+            return StreamingResponse(iter(["এই সম্পর্কে কার প্রোফাইল ব্যবহার করব?" if bn else
+                f"Which profile belongs to your {relation}? Share a profile labelled with that relationship."]),media_type="text/plain")
+        if plan.person!="multiple":
+            subject=relatives[0]
+            plan=plan.model_copy(update={"person":"selected"})
+    if plan and not body.image and plan.person!="multiple" and any(t in plan.tasks for t in ("chart","dasha")):
+        requested=named_subject(question)
+        if requested:
+            matches=[p for p in (body.profile,body.comparison_profile) if p and p.name.casefold()==requested]
+            if len(matches)!=1:
+                return StreamingResponse(iter(["কার জন্মপ্রোফাইল ব্যবহার করব?" if bn else
+                    "Which person should I use? Select their saved profile in this chat."]),media_type="text/plain")
+            subject=matches[0]
+            plan=plan.model_copy(update={"person":"selected"})
+    if (plan and plan.person=="multiple" and body.profile and body.comparison_profile
+            and body.profile.id!=body.comparison_profile.id
+            and any(t in plan.tasks for t in ("chart","dasha","compatibility","muhurta"))):
+        requests = [t for t in plan.tasks if t in ("chart","dasha")] or ["chart"]
+        personal_plan = plan.model_copy(update={"tasks":requests,"person":"selected","action":"new"})
+        answers = []
+        for person in (body.profile,body.comparison_profile):
+            result = consult("",person,body.consultation if person is body.profile else None,
+                             body.language,x_stella_token,PLACES,plan=personal_plan)
+            answer = result[0]
+            if not answer.startswith("**"):
+                answer = f"**{person.name}**\n\n{answer}"
+            answers.append(answer)
+        if "panjika" in plan.tasks:
+            answers.append(daily_reply(question,body.language))
+        if partial:
+            answers.append(partial)
+        return StreamingResponse(iter(["\n\n".join(answers)]),media_type="text/plain",headers={"Cache-Control":"no-store"})
+    if plan and (plan.person in ("multiple","other") and plan.tasks!=["ordinary"] or plan.action=="clarify"):
+        clarification=("কার প্রোফাইল ও কোন হিসাব দেখতে চান?" if bn else
+                       "Which person and calculation should I use? Share the intended birth profile or provide the details.")
+        return StreamingResponse(iter([clarification+(" "+partial if partial else "")]),media_type="text/plain")
+    if subject is not None and plan:
+        resolved = consult(question, subject, body.consultation, body.language, x_stella_token, PLACES,plan=plan)
         if resolved is not None:
             answer, continuation = resolved
             headers = {"Cache-Control": "no-store"}
             if continuation is not None:
                 encoded = continuation.model_dump_json().encode("utf-8")
                 headers["X-Stella-Consultation"] = base64.urlsafe_b64encode(encoded).decode("ascii")
+            if "panjika" in plan.tasks:
+                answer+="\n\n"+daily_reply(question,body.language)
+            if partial:
+                answer+="\n\n"+partial
             return StreamingResponse(iter([answer]), media_type="text/plain", headers=headers)
     image = None
     if body.image:
@@ -110,9 +179,15 @@ async def chat(character: str, body: Chat, x_stella_token: str = Header(default=
         return StreamingResponse(iter([definition]), media_type="text/plain")
     result = birth_reply(body.messages, body.language, PLACES, x_stella_token, events) if not image else None
     if result is not None:
-        return StreamingResponse(iter([result]), media_type="text/plain",headers=events)
-    if not image and DAILY.search(question):
-        return StreamingResponse(iter([daily_reply(question, body.language,events)]), media_type="text/plain",headers=events)
+        return StreamingResponse(iter([result+("\n\n"+partial if partial else "")]), media_type="text/plain",headers=events)
+    if plan and "panjika" in plan.tasks:
+        return StreamingResponse(iter([daily_reply(question, body.language,events)+("\n\n"+partial if partial else "")]), media_type="text/plain",headers=events)
+    if partial:
+        return StreamingResponse(iter([partial]),media_type="text/plain")
+    if plan and ("dasha" in plan.tasks or "chart" in plan.tasks):
+        prompt=("জন্মতারিখ, নথিভুক্ত স্থানীয় জন্মসময় ও জন্মস্থান দিন, অথবা একটি জন্মপ্রোফাইল বেছে নিন।" if bn else
+                "Please share a birth profile or give the birth date, recorded local time and birthplace.")
+        return StreamingResponse(iter([prompt]),media_type="text/plain")
     instruction = system_instruction(body.language,question)
     history = [m.model_dump() for m in body.messages if m.role=="user" or repetition_start(m.content) is None]
     client = httpx.AsyncClient(timeout=60, trust_env=False)
@@ -130,25 +205,17 @@ async def chat(character: str, body: Chat, x_stella_token: str = Header(default=
         await client.aclose()
         raise HTTPException(503, "Stella’s local model is unavailable.")
 
+    async def model_deltas():
+        async for line in upstream.aiter_lines():
+            if line.startswith("data: ") and line[6:] != "[DONE]":
+                delta = json.loads(line[6:])["choices"][0]["delta"].get("content")
+                if delta:
+                    yield delta
+
     async def tokens():
-        text = ""
-        sent = 0
         try:
-            async for line in upstream.aiter_lines():
-                if line.startswith("data: ") and line[6:] != "[DONE]":
-                    delta = json.loads(line[6:])["choices"][0]["delta"].get("content") or ""
-                    if not delta:
-                        continue
-                    text += delta
-                    if any(c.isspace() or c in ".,!?।" for c in delta) and repetition_start(text) is not None:
-                        yield ("\n\nMy reply got stuck. Please regenerate it." if body.language=="en"
-                               else "\n\nউত্তরটি আটকে গেছে। আবার চেষ্টা করুন।")
-                        return
-                    if len(text)-sent>=120:
-                        yield text[sent:]
-                        sent=len(text)
-            if text[sent:]:
-                yield text[sent:]
+            async for chunk in verified_chunks(model_deltas(),body.language,question):
+                yield chunk
         finally:
             await upstream.aclose()
             await client.aclose()
@@ -185,3 +252,13 @@ async def transcribe(request: Request, x_stella_token: str = Header(default=""))
             if proc.returncode is None:
                 proc.kill()
                 await proc.wait()
+
+
+@app.get("/api/characters/stella/places")
+def birthplace_search(q: str, x_stella_token: str = Header(default="")):
+    if not secrets.compare_digest(x_stella_token,TOKEN):
+        raise HTTPException(401)
+    if not 2 <= len(q.strip()) <= 150:
+        raise HTTPException(422, "Enter 2–150 characters.")
+    from .places import search
+    return {"places":search(q)}

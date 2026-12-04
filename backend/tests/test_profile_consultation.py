@@ -48,3 +48,50 @@ def test_unrelated_correction_keeps_previous_clock():
     _,state = ask("What Dasha am I in?")
     response,updated = ask("Actually my birthplace is Dhaka",state)
     assert "birthplace" in response.text and updated == state
+
+def ask_pair(question, state=None):
+    return client.post("/api/characters/stella/chat",json={
+        "messages":[{"role":"user","content":question}],"consultation":state,
+        "profile":profile,"comparison_profile":{**profile,"id":"other","name":"Mira","place":"London"}
+    }, headers={"x-stella-token":TOKEN})
+
+
+def test_authorised_pair_only_used_on_request():
+    pair=ask_pair("Compare our charts and find a wedding date.")
+    assert pair.status_code==200 and pair.text.count("Ascendant")==2
+    assert "Fixture · Kolkata" in pair.text and "Mira · London" in pair.text
+    assert "Muhurta rules" in pair.text
+    mine=ask_pair("What is my dasha?")
+    assert "Fixture" in mine.text and "Mira" not in mine.text
+    missing=ask_pair("What is Sam's dasha?")
+    assert "Which person" in missing.text and "Mahadasha" not in missing.text
+    named=ask_pair("What is Mira's dasha?")
+    assert "Mira · London" in named.text and "Fixture" not in named.text
+    state=json.loads(base64.urlsafe_b64decode(named.headers["x-stella-consultation"]))
+    follow=ask_pair("When does it change?",state)
+    assert "Mira · London" in follow.text and "Next Antardasha boundary" in follow.text
+
+
+def test_uncertain_birth_times_do_not_produce_precise_charts():
+    for precision in ("approximate","unknown","range"):
+        response,_=ask("What is my dasha?",person={**profile,"time_precision":precision})
+        assert "recorded local birth time" in response.text and "Mahadasha" not in response.text
+
+
+def test_place_search_identifies_namesakes_and_bengali_alias():
+    from backend.places import search,resolve
+    matches=search("Cambridge")
+    assert len({p["country"] for p in matches if p["name"]=="Cambridge"})>1
+    assert all(p["cc"]=="US" for p in search("Cambridge, US"))
+    kolkata=next(p for p in search("কলকাতা") if p["name"]=="Kolkata")
+    assert resolve(kolkata["id"])[-1]=="Asia/Kolkata"
+
+
+def test_relationship_requires_an_explicitly_labelled_profile():
+    unlabelled=ask_pair("Compare my chart with my mother's.")
+    assert "Which profile" in unlabelled.text and "Ascendant" not in unlabelled.text
+    response=client.post("/api/characters/stella/chat", json={
+        "messages":[{"role":"user","content":"What is my mother's dasha?"}],
+        "profile":profile,"comparison_profile":{**profile,"id":"m","name":"Mother","relationship":"mother"}
+    },headers={"x-stella-token":TOKEN})
+    assert "Mother · Kolkata" in response.text and "Fixture" not in response.text

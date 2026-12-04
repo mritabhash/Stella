@@ -19,6 +19,8 @@ pygments==2.21.0
 pyswisseph==2.10.3.2
 pytest==9.2.0
 pillow==13.0.0
+geonamescache==3.0.2
+ijson==3.6.0
 starlette==1.10.0
 typing-extensions==4.16.0
 typing-inspection==0.4.5
