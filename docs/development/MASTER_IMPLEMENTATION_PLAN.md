@@ -1,0 +1,3 @@
+# MASTER IMPLEMENTATION PLAN
+
+Start with typed consultation context and a reproducible saved-profile Dasha flow. Expand to multilingual intent resolution, disambiguation, worldwide places and time uncertainty. Gate interpretation on versioned source records and tested rule coverage. Gate regional calendar, festival, ceremony and travel tools separately on reference fixtures. Follow with multimodal recognition and voice validation, event-driven character transitions, authenticated private storage, physical device and capacity tests, held-out evaluation, licensing and release recovery drills. Training depends on measured baseline weaknesses.
