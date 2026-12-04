@@ -1,5 +1,6 @@
 """Visible model text is checked before release; trusted engine renderers are separate."""
 import re
+import unicodedata
 from .chat_quality import repetition_start
 
 CLAIMS = [
@@ -12,6 +13,12 @@ CLAIMS = [
     r"(?:guaranteed|certainly|definitely|নিশ্চিতভাবেই).{0,70}(?:pregnan|profit|recover|marry|death|die|মৃত্যু|বিয়ে|লাভ)",
 ]
 UNSUPPORTED = re.compile("|".join(CLAIMS),re.I|re.S)
+
+
+def normalized_claim(text):
+    """Match equivalent decimal scripts and compatibility forms without changing display text."""
+    return "".join(str(unicodedata.decimal(c)) if c.isdecimal() else c
+                   for c in unicodedata.normalize("NFKC", text))
 
 
 def limitation(language, question):
@@ -27,7 +34,7 @@ async def verified_chunks(deltas, language, question):
     async for delta in deltas:
         pending += delta
         full += delta
-        if repetition_start(full) is not None or UNSUPPORTED.search(pending):
+        if repetition_start(full) is not None or UNSUPPORTED.search(normalized_claim(pending)):
             yield limitation(language,question)
             return
         boundaries = list(re.finditer(r"(?<=[!?।.])\s+(?=\S)",pending))
