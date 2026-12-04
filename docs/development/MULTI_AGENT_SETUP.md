@@ -11,7 +11,7 @@ Run these PowerShell commands from the original Stella checkout. Worktrees live 
 
 Run each launch command in a separate terminal. Astra and Luna start Codex. Choose the available model in its model picker. Claude starts Claude Code and supports /model. The role name alone does not select a model. Use -CheckOnly to verify the executable and worktree without starting a model session.
 
-Codex uses the existing ChatGPT login. Claude Code requires the developer to run claude auth login with their subscription. GitHub CLI requires gh auth login. Git originally had no origin. Verify the repository URL with its owner before attaching it, then verify fetch, branch permissions and an actual reviewed pull request. Remote access and hosted CI are pending.
+Codex uses the existing ChatGPT login. Claude Code authenticated with Claude Pro. GitHub CLI authenticated as mritabhash. The canonical public repository is https://github.com/mritabhash/Stella. Fetch and publication of main were verified. Local untracked assets and model installations require the development machine. Hosted CI is pending.
 
 ## Taking over work
 
