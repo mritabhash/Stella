@@ -164,3 +164,12 @@ Astra has begun reviewing. The two defects reported so far are fixed under AR-00
 - Tests: 19 JavaScript tests and the build passed. Each of 6 deliberately broken rules failed a test. Checked in Chrome with drawn photos, a rotated photo and the attach button
 - Verify: attach a real phone photo on Safari and an Android phone; check that the palm reader still finds lines on a shrunk photo
 - Next action: review the interface wording with the design owner
+
+## AR-014: Font licences
+
+- Task, branch: R01-LIC-002, claude/font-licences, stacked on claude/photo-resize
+- Priority: low. Documentation only
+- Files: docs/development/LICENSE_REGISTER.md (D3 and a new Fonts table)
+- Found: all six families are under the SIL Open Font License 1.1 and none reserves its name, so self-hosting is allowed. The privacy question of loading them from Google remains a decision
+- Verify: compare the table with each family's page on fonts.google.com
+- Next action: the developer decides whether to keep loading fonts from Google

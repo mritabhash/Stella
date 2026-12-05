@@ -142,3 +142,12 @@ Next action: decide whether the app should shrink photos before sending them.
 - Review: AR-013
 
 Next action: check on Safari and a phone, and check the palm reader with a shrunk photo.
+
+## R01-LIC-002 checkpoint: font licences recorded, awaiting review
+
+- Agent: Claude Opus 5.5
+- Branch: claude/font-licences, stacked on claude/photo-resize. Documentation only.
+- Completed: the six web fonts are all SIL Open Font License 1.1 with no reserved names. Recorded in LICENSE_REGISTER.md.
+- Review: AR-014
+
+Next action: the developer decides whether to keep loading fonts from Google (D3).

@@ -10,7 +10,7 @@ How it was gathered: installed package metadata in `.venv` and `.ai-venv` (`impo
 |---|---|---|---|
 | D1 | **Swiss Ephemeris and pyswisseph** | `backend/ephe/LICENSE` (aloistr/swisseph at commit 2358368) offers two licences: the GNU AGPL or the paid Swiss Ephemeris Professional Licence. The developer must choose one before distributing software. Under the AGPL, the whole project must be under the AGPL or a compatible licence. pyswisseph 2.10.3.2 declares AGPL-3.0 (package metadata and the astrorigin/pyswisseph GitHub licence). | **Decision:** choose either (a) the AGPL for Stella's backend, which means offering the corresponding source to the service's network users, or (b) buying the Professional Licence (an expense). The GitHub repository mritabhash/Stella is public but currently declares **no licence**, and `package.json` is marked private, so neither choice has been made. |
 | D2 | **Palm-line model training data** | The code and weights are MIT (samuelwbarber/palm-line-reader, GitHub licence API and README). The README says the training labels were made from a few thousand palm photos scraped from r/PalmReading. The MIT licence covers the author's work. It says nothing about the rights to those photos or the people in them. | **Decision:** whether to ship this model in a public beta given its training-data provenance. The code and weights are untracked in `ai/third_party` and are not in the GitHub repository. |
-| D3 | **Fonts from Google's servers** | `src/style.css`, `src/collage.css` and `src/rhea/style.css` load Cormorant Garamond, Inter, Noto Sans Bengali, Caveat, DM Sans and Space Grotesk from `fonts.googleapis.com`. The licence of each family on Google Fonts has not been checked in this task. | **Decision:** whether to keep the remote fonts. Every visitor's browser contacts Google, which may need a privacy-notice line. The alternative is to host the font files ourselves after confirming each family's licence. Changing the stylesheet is an interface change outside this task. |
+| D3 | **Fonts from Google's servers** | `src/style.css`, `src/collage.css` and `src/rhea/style.css` load six families from `fonts.googleapis.com`. All six are under the SIL Open Font License 1.1, and none reserves its name (see Fonts below). The licence allows use, self-hosting and redistribution, including with software, provided the fonts are not sold on their own. | **Decision:** whether to keep the remote fonts. Every visitor's browser contacts Google, which may need a privacy-notice line. Self-hosting is permitted by the licence. Changing the stylesheet is an interface change outside this task. |
 | D4 | **Artwork** | `public/` is untracked. `public/art-catalog.html` says the environment art was made with the built-in image generation tool. `docs/ai/CHARACTER_ASSET_MANIFEST.json` records the chibi sheet as a "User-supplied approved chibi expression sheet". No licence or terms of use is recorded for either. | **Decision:** record the terms that apply to the generated images and confirm the rights to the supplied character sheet. |
 | D5 | **GeoNames attribution** | `backend/geodata/README.md`: GeoNames cities500 data, packaged by geonamescache 3.0.2 (MIT code), under CC BY 4.0. The birth-place field shows "GeoNames" (`src/BirthProfileFields.jsx:40`). | **Check:** CC BY 4.0 asks for attribution with a licence reference. A credits or about page that names GeoNames and links CC BY 4.0 would cover this. Adding one is an interface change for the design owner. |
 
@@ -38,6 +38,21 @@ How it was gathered: installed package metadata in `.venv` and `.ai-venv` (`impo
 | palm-line-reader code and ONNX weights | untracked copy in `ai/third_party` | MIT (D2) | GitHub licence API; README |
 | onnxruntime / onnxruntime-web | 1.32.0 / ^1.31.1 | MIT | package metadata; `package-lock.json` |
 | IndicF5, Qwen3-TTS, Qwen3-4B | configured, not downloaded | not checked | Check when they are downloaded. The voice-performance rights for any cloned or custom voice also need recording. |
+
+### Fonts
+
+Read on 2026-12-05 from each family's `METADATA.pb` and `OFL.txt` in the google/fonts repository at commit 4662aa00aa3c. The fonts are loaded from Google at run time, not kept in this repository.
+
+| Family | Designer | Licence | Reserved font name | Upstream |
+|---|---|---|---|---|
+| Cormorant Garamond | Christian Thalmann | OFL 1.1 | none | github.com/googlefonts/Cormorant |
+| Inter | Rasmus Andersson | OFL 1.1 | none | github.com/googlefonts/inter |
+| Noto Sans Bengali | Google | OFL 1.1 | none | github.com/notofonts/bengali |
+| Caveat | Impallari Type | OFL 1.1 | none | github.com/googlefonts/caveat |
+| DM Sans | Colophon Foundry | OFL 1.1 | none | github.com/googlefonts/dm-fonts |
+| Space Grotesk | Florian Karsten | OFL 1.1 | none | github.com/floriankarsten/space-grotesk |
+
+If the fonts are hosted here, each family's `OFL.txt` with its copyright line must go with the font files.
 
 ### Python, app environment (`.venv`, 28 packages)
 
