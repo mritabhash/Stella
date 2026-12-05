@@ -89,3 +89,35 @@ def test_a_correction_without_morning_or_evening_changes_nothing_until_answered(
     response, after = send("আসলে আমার জন্ম ৬টা ৪০ মিনিটে।", profile=PROFILE, consultation=state)
     assert "সকালের, না সন্ধ্যার" in response.text
     assert after["birth_time_override"] is None
+
+
+# Night times after midnight and their date
+
+def test_a_birth_on_the_night_after_a_date_uses_the_next_date():
+    expected, _ = send("জন্মছক কলকাতা ১৯৯৯-১২-০৩ ০২:১০")
+    response, _ = send("জন্মছক কলকাতা ২ ডিসেম্বর ১৯৯৯ দিবাগত রাত ২টা ১০ মিনিট")
+    assert "1999-12-03T02:10" in response.text and response.text == expected.text
+
+
+def test_a_birth_at_night_after_midnight_is_asked_about_then_settled_by_the_answer():
+    question = "জন্মছক কলকাতা ২ ডিসেম্বর ১৯৯৯ রাত ২টা ১০ মিনিট"
+    first, _ = send(question)
+    assert "দিবাগত রাত" in first.text and "লগ্ন" not in first.text
+    answer, _ = send(question, first.text, "1999-12-03 02:10")
+    assert "1999-12-03T02:10" in answer.text
+
+
+def test_a_night_time_in_a_reply_is_linked_to_the_date_asked_before():
+    first, _ = send("জন্মছক কলকাতা ২ ডিসেম্বর ১৯৯৯")
+    assert first.text.startswith("এই জন্মগণনার জন্য দিন")
+    second, _ = send("জন্মছক কলকাতা ২ ডিসেম্বর ১৯৯৯", first.text, "রাত ২টা ১০ মিনিট")
+    assert "মধ্যরাতের পরের" in second.text and "লগ্ন" not in second.text
+
+
+def test_a_correction_to_a_night_time_after_midnight_points_to_the_profile_date():
+    _, state = send("আমার দশা কী?", profile=PROFILE)
+    response, after = send("আসলে আমার জন্ম রাত ২টা ১০ মিনিটে।", profile=PROFILE, consultation=state)
+    assert "প্রোফাইলে জন্মতারিখ ২ ডিসেম্বর ১৯৯৯" in response.text and "৩ ডিসেম্বর ১৯৯৯" in response.text
+    assert after["birth_time_override"] is None
+    response, after = send("আসলে আমার জন্ম রাত ১১টা ১০ মিনিটে।", profile=PROFILE, consultation=state)
+    assert after["birth_time_override"] == "23:10:00"

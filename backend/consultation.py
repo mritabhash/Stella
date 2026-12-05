@@ -1,7 +1,7 @@
 """Local profile-scoped Vimshottari consultations. State stores inputs, never asserted results."""
 import hashlib
 import re
-from datetime import date as Date, datetime, time as Time
+from datetime import date as Date, datetime, time as Time, timedelta
 from typing import Literal
 from zoneinfo import ZoneInfo
 
@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from .app import BirthRequest, natal
 from .places import QUALIFIERS
 from .chart_chat import CLOCK
-from .dates import TIME_REASONS, normalise as read_dates, question as date_question
+from .dates import TIME_REASONS, bengali_date, normalise as read_dates, question as date_question
 from .planner import explicit_plan
 
 
@@ -73,7 +73,8 @@ def corrected_clock(question):
 
 def consult(question, profile, state, language, token, places, *, now=None, plan=None):
     """Return an evidenced reply and new local state, or None to pass to another route."""
-    q,unsettled=read_dates(question)
+    # The profile has a birth date, so a night time after midnight is read knowing that.
+    q,unsettled=read_dates(question,dated=True)
     q=q.strip()
     bn=language.startswith("bn") or bool(re.search("[\u0980-\u09ff]",q))
     same=state and state.profile_id==profile.id and state.profile_revision==profile.revision()
@@ -107,6 +108,15 @@ def consult(question, profile, state, language, token, places, *, now=None, plan
     old=clock
     if correction:
         unclear=[item for item in unsettled if item.reason in TIME_REASONS]
+        if unclear and unclear[0].reason=="which date":
+            # A correction changes only the time; the profile's date is the user's to change.
+            day=Date.fromisoformat(str(profile.date))
+            after=day+timedelta(days=1)
+            clock=unclear[0].choices[0]
+            return ((f"প্রোফাইলে জন্মতারিখ {bengali_date(day)}। {unclear[0].original} যদি এই তারিখেই হয়, সময়টি ২৪ ঘণ্টায় লিখুন, যেমন {clock}। "
+                     f"যদি {bengali_date(day)} দিবাগত রাত হয়, অর্থাৎ {bengali_date(after)}, তাহলে প্রোফাইলে জন্মতারিখটি বদলান।") if bn else
+                    (f"The profile's birth date is {day.day} {day:%B %Y}. If the birth was at {clock} on that date, write the time as {clock}. "
+                     f"If it was the night after, {after.day} {after:%B %Y}, change the birth date in the profile.")),context
         if unclear:
             return date_question(unclear,bn),context
         clock=corrected_clock(q)

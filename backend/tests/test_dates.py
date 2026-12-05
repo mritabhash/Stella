@@ -34,7 +34,7 @@ def test_dates_in_either_script_become_iso(text, expected):
     ("রাত ১১টা ১৫ মিনিট", "23:15"),
     ("রাত ১২টা", "00:00"),
     ("রাত ২টা", "02:00"),
-    ("দুপুর ১০টা", "10:00"),
+    ("দুপুর ১১টা", "11:00"),
     ("দুপুর ১২টা", "12:00"),
     ("দুপুর ২টা", "14:00"),
     ("ভোর ৪টা", "04:00"),
@@ -86,6 +86,8 @@ def test_an_hour_without_a_part_of_the_day_is_asked_about():
     ("৩২/১৩/২০২৬", "no such date"),
     ("সকাল ১৩টা", "no such time"),
     ("দুপুর ৭টা", "no such time"),
+    ("দুপুর ১০টা", "no such time"),
+    ("বিকেল ১টা", "no such time"),
     ("সকাল ১২টা", "no such time"),
     ("সন্ধ্যা ২টা", "no such time"),
     ("রাত ৫টা", "no such time"),
@@ -110,3 +112,33 @@ def test_mixed_numerals_and_several_expressions():
 def test_both_unicode_spellings_of_nukta_letters_are_read(text):
     normal, unsettled = normalise(text)
     assert ("07:00" in normal or "06:30" in normal) and not unsettled and "\u09df" not in normal and "\u09bc" not in normal
+
+
+# A night time after midnight and the date it belongs to
+
+def test_the_night_after_a_date_moves_to_the_next_date():
+    normal, unsettled = normalise("২ ডিসেম্বর ১৯৯৯ দিবাগত রাত ২টা ১০ মিনিট")
+    assert normal == "1999-12-03 02:10" and not unsettled
+    normal, unsettled = normalise("৩১ ডিসেম্বর ১৯৯৯ দিবাগত রাত ১২টা")
+    assert normal == "2000-01-01 00:00" and not unsettled
+
+
+def test_a_night_time_after_midnight_beside_a_date_is_asked_about():
+    normal, unsettled = normalise("২ ডিসেম্বর ১৯৯৯ রাত ২টা ১০ মিনিট")
+    assert normal.startswith("1999-12-02 ") and "02:10" not in normal
+    assert unsettled == [Unsettled("রাত ২টা ১০ মিনিট", "which date", ("02:10", date(1999, 12, 2), date(1999, 12, 3)))]
+    assert question(unsettled, bn=True) == ("রাত ২টা ১০ মিনিট বলতে কি ২ ডিসেম্বর ১৯৯৯ 02:10, না ২ ডিসেম্বর ১৯৯৯ দিবাগত রাত, "
+                                           "অর্থাৎ ৩ ডিসেম্বর ১৯৯৯ 02:10? তারিখ ও সময় একসঙ্গে লিখুন, যেমন 1999-12-03 02:10।")
+
+
+@pytest.mark.parametrize("text", ["২ ডিসেম্বর ১৯৯৯ রাত ১১টা", "২ ডিসেম্বর ১৯৯৯ ভোর ৪টা", "২ ডিসেম্বর ১৯৯৯ রাত ০৪:৩০", "রাত ২টা"])
+def test_other_times_keep_their_date(text):
+    # Before midnight, dawn, a 24-hour clock without রাত, or no date at all: nothing to link.
+    normal, unsettled = normalise(text.replace("রাত ০৪:৩০", "০৪:৩০"))
+    assert not unsettled
+
+
+def test_a_date_given_elsewhere_makes_a_night_time_after_midnight_a_question():
+    assert normalise("রাত ২টা")[1] == []
+    assert [item.reason for item in normalise("রাত ২টা", dated=True)[1]] == ["which date"]
+    assert [item.reason for item in normalise("দিবাগত রাত ২টা", dated=True)[1]] == ["which date"]

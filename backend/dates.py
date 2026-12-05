@@ -11,7 +11,7 @@ module does not convert. "৭টা" without সকাল, বিকেল or �
 """
 import re
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 
 BENGALI_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 # য়, ড় and ঢ় can be typed as one character or as a letter with a nukta; names match either.
@@ -76,7 +76,8 @@ CALENDAR_MONTH = re.compile(rf"{DIGIT}{{1,2}}\S*\s*(?:{either(BENGALI_CALENDAR_M
 
 # Parts of the day in Bengali, and how each turns an hour on a 12-hour clock into 24-hour time.
 # Parts of the day, as the developer defined them on 2026-12-05: প্রভাত and ভোর dawn, সকাল morning,
-# দুপুর late morning, বিকেল afternoon, সন্ধ্যা evening, রাত night.
+# দুপুর late morning, বিকেল afternoon, সন্ধ্যা evening, রাত night. The hour ranges were checked against
+# teaching sources (UT Austin, Omniglot, Basic Bangla), which give them as approximate, and confirmed by the developer.
 PERIOD_NAMES = {
     "প্রভাত": "dawn", "প্রভাতে": "dawn", "ভোর": "dawn", "ভোরে": "dawn",
     "সকাল": "morning", "সকালে": "morning",
@@ -90,13 +91,13 @@ PERIOD_NAMES = {
 HOURS = {
     "dawn": {h: h for h in (3, 4, 5, 6)},
     "morning": {h: h for h in range(4, 12)},
-    "late morning": {9: 9, 10: 10, 11: 11, 12: 12, 1: 13, 2: 14, 3: 15},
-    "afternoon": {h: h + 12 for h in range(1, 7)},
+    "late morning": {11: 11, 12: 12, 1: 13, 2: 14, 3: 15},
+    "afternoon": {h: h + 12 for h in range(2, 7)},
     "evening": {h: h + 12 for h in range(5, 10)},
     "night": {7: 19, 8: 20, 9: 21, 10: 22, 11: 23, 12: 0, 1: 1, 2: 2, 3: 3, 4: 4},
 }
 PERIODS = {spelling: part for name, part in PERIOD_NAMES.items() for spelling in spellings(name)}
-PERIOD = "(?P<period>" + either(PERIODS) + ")"
+PERIOD = "(?:(?P<following>দিবাগত)\s*)?(?P<period>" + either(PERIODS) + ")"
 QUARTER = "(?P<quarter>" + either(("সাড়ে", "সোয়া", "সওয়া", "পৌনে")) + ")"
 BENGALI_TIME = re.compile(
     rf"{EDGE_BEFORE}(?:{PERIOD}\s*)?(?:{QUARTER}\s*)?(?P<hour>{DIGIT}{{1,2}})\s*(?:টা(?:য়|য়|র)?|টে)"
@@ -105,14 +106,14 @@ CLOCK = re.compile(rf"{EDGE_BEFORE}(?:{PERIOD}\s*)?(?P<hour>{DIGIT}{{1,2}}):(?P<
 
 
 DATE_REASONS = {"day or month", "bengali calendar", "no such date"}
-TIME_REASONS = {"morning or evening", "no such time"}
+TIME_REASONS = {"morning or evening", "no such time", "which date"}
 
 
 @dataclass(frozen=True)
 class Unsettled:
     """An expression that looks like a date or time but cannot be read without asking."""
     original: str
-    reason: str  # "day or month", "bengali calendar", "morning or evening", "no such date", "no such time"
+    reason: str  # "day or month", "bengali calendar", "morning or evening", "no such date", "no such time", "which date"
     choices: tuple = ()
 
 
@@ -193,12 +194,49 @@ def _replace(text, pattern, read, unsettled):
     return pattern.sub(swap, text)
 
 
-def normalise(text):
-    """(text for the date and time parsers, [Unsettled]) — see the module description."""
+def _night(reader, found, dated, shift):
+    """Wrap a time reader so that a night time after midnight is tied to the right date.
+
+    Bengali counts the night with the day before it: "২ ডিসেম্বর রাত ২টা" is usually 02:00 on 3 December,
+    but some people mean 2 December. দিবাগত রাত says plainly that it is the night after the day, so the date
+    moves forward. Without it, a night time after midnight beside a date is asked about.
+    """
+    def read(match):
+        value = reader(match)
+        if not isinstance(value, str) or PERIODS.get(match["period"] or "") != "night" or int(value[:2]) > 4:
+            return value
+        if match["following"]:
+            if len(found) == 1:
+                shift.append(found[0])
+                return value
+            return Unsettled(match.group(0), "which date", (value,))
+        if found or dated:
+            return Unsettled(match.group(0), "which date",
+                             (value, found[0], found[0] + timedelta(days=1)) if len(found) == 1 else (value,))
+        return value
+    return read
+
+
+def normalise(text, dated=False):
+    """(text for the date and time parsers, [Unsettled]) — see the module description.
+
+    `dated` says a date for the same event was given elsewhere, such as an earlier message or a
+    saved profile, so a night time after midnight needs the same care as one written beside a date.
+    """
     unsettled = [Unsettled(m.group(0), "bengali calendar") for m in CALENDAR_MONTH.finditer(text)]
-    text = _replace(text, DATE, _date, unsettled)
-    text = _replace(text, BENGALI_TIME, _bengali_time, unsettled)
-    text = _replace(text, CLOCK, _clock, unsettled)
+    found = []
+
+    def dates(match):
+        value = _date(match)
+        if isinstance(value, date):
+            found.append(value)
+        return value
+    text = _replace(text, DATE, dates, unsettled)
+    shift = []
+    text = _replace(text, BENGALI_TIME, _night(_bengali_time, found, dated, shift), unsettled)
+    text = _replace(text, CLOCK, _night(_clock, found, dated, shift), unsettled)
+    if shift:
+        text = text.replace(shift[0].isoformat(), (shift[0] + timedelta(days=1)).isoformat(), 1)
     return digits(text), unsettled
 
 
@@ -209,7 +247,7 @@ def question(unsettled, bn):
     if item.reason == "day or month":
         first, second = item.choices
         if bn:
-            return f"{shown} বলতে কোন তারিখ বোঝাচ্ছেন: {_bn_date(first)}, না {_bn_date(second)}? তারিখটি ২০২৬-১২-০৫ আকারে লিখতে পারেন।"
+            return f"{shown} বলতে কোন তারিখ বোঝাচ্ছেন: {bengali_date(first)}, না {bengali_date(second)}? তারিখটি ২০২৬-১২-০৫ আকারে লিখতে পারেন।"
         return f"Does {shown} mean {first.day} {first:%B %Y} or {second.day} {second:%B %Y}? You can also write it as YYYY-MM-DD."
     if item.reason == "morning or evening":
         if bn:
@@ -218,11 +256,22 @@ def question(unsettled, bn):
     if item.reason == "bengali calendar":
         return ("বঙ্গাব্দের তারিখ এখনও খ্রিস্টাব্দে রূপান্তর করা যায় না। খ্রিস্টাব্দের তারিখটি দিন, যেমন ২০২৬-১২-০৫।" if bn else
                 "Dates in the Bengali calendar cannot be converted yet. Please give the Gregorian date, such as 2026-12-05.")
+    if item.reason == "which date":
+        clock = item.choices[0]
+        if len(item.choices) == 3:
+            same, following = item.choices[1], item.choices[2]
+            if bn:
+                return (f"{shown} বলতে কি {bengali_date(same)} {clock}, না {bengali_date(same)} দিবাগত রাত, অর্থাৎ "
+                        f"{bengali_date(following)} {clock}? তারিখ ও সময় একসঙ্গে লিখুন, যেমন {following.isoformat()} {clock}।")
+            return (f"Does {shown} mean {clock} on {same.day} {same:%B %Y}, or the night after it, {clock} on "
+                    f"{following.day} {following:%B %Y}? Please write the date and time together, such as {following.isoformat()} {clock}.")
+        return (f"{shown} মধ্যরাতের পরের সময়। কোন তারিখের, তা বোঝাতে তারিখ ও সময় একসঙ্গে লিখুন, যেমন ২০২৬-১২-০৩ {clock}।" if bn else
+                f"{shown} is after midnight. Please write the date and time together, such as 2026-12-03 {clock}, so the date is clear.")
     if item.reason == "no such time":
         return f"{shown} সময়টি বোঝা গেল না। সময়টি আবার লিখুন, যেমন সকাল ৭টা ৩০ মিনিট।" if bn else f"{shown} is not a valid time. Please write it again, such as 07:30."
     return f"{shown} তারিখটি ক্যালেন্ডারে নেই। তারিখটি আবার লিখুন।" if bn else f"{shown} is not a date in the calendar. Please check it and write it again."
 
 
-def _bn_date(value):
+def bengali_date(value):
     name = next(n for n in MONTHS[value.month] if "ঀ" <= n[0] <= "৿")
     return f"{value.day} {name} {value.year}".translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯"))

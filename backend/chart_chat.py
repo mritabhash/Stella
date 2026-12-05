@@ -46,7 +46,11 @@ def birth_reply(turns, language, places, token, events=None):
     first = turns[start].content
     if not (CHART.search(first) or DASHA.search(first)):
         return None
-    read = [read_dates(t.content) for t in turns[start:] if t.role=="user"]
+    asked = [t.content for t in turns[start:] if t.role=="user"]
+    read = [read_dates(text) for text in asked]
+    # A night time after midnight in a reply belongs with the date given earlier, so read it knowing that.
+    if any(DATE.search(text) for text, _ in read[:-1]):
+        read[-1] = read_dates(asked[-1], dated=True)
     inputs = [text for text, _ in read]
     latest = inputs[-1]
     message = " ".join(inputs)
@@ -67,8 +71,9 @@ def birth_reply(turns, language, places, token, events=None):
                 query = text
             elif index==len(inputs)-1:
                 return None
-    dates = DATE.findall(message)
-    clocks = CLOCK.findall(message)
+    # A date or time in the latest reply replaces an earlier one, so an answer to a question settles it.
+    dates = DATE.findall(latest) or DATE.findall(message)
+    clocks = CLOCK.findall(latest) or CLOCK.findall(message)
     mentioned = {city for _, _, city in familiar_cities(clean("। ".join(inputs)), places)}
     # A doubtful mention is asked about, even beside a clear one.
     cities = [] if None in mentioned else list(mentioned)

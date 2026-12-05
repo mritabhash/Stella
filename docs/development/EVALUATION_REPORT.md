@@ -158,4 +158,4 @@ Before: `কলকাতার পঞ্জিকা ২০২৬-১২-০৫`
 
 A birth chart from জন্মছক কলকাতা ১৯৯৯ সালের ২রা ডিসেম্বর দুপুর ২টা ৩০ মিনিটে is identical to one from 1999-12-02 14:30. সন্ধ্যা ৬টা ৪০ মিনিটে corrects a saved 18:15 to 18:40. ০৫/১২/২০২৬, ২টা ৩০ মিনিটে with no part of the day, ১৫ বৈশাখ ১৪৩৩ and ৩১ ফেব্রুয়ারি ২০২৬ are each asked about, and nothing is calculated or saved until they are answered.
 
-68 new tests (56 for the reader, 12 through the chat endpoint with the model switched off); 455 backend tests and 22 JavaScript tests passed. Eight guards were broken one at a time, and each made a test fail.
+81 new tests (65 for the reader, 16 through the chat endpoint with the model switched off); 468 backend tests and 22 JavaScript tests passed. Fourteen guards were broken one at a time, and each made a test fail. জন্মছক কলকাতা ২ ডিসেম্বর ১৯৯৯ দিবাগত রাত ২টা ১০ মিনিট gives the same chart as 1999-12-03 02:10; without দিবাগত the date is asked about.

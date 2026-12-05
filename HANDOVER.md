@@ -176,8 +176,8 @@ Next action: Bengali numeral normalisation (next task), then the moonrise and mo
 
 - Agent: Claude Opus 5.5
 - Branch: claude/p1-bengali-numerals, stacked on claude/p0-licence-corrections
-- Verify: `.venv/Scripts/python.exe -m pytest -q` (455 passed) and `npm test` (22 passed)
-- Completed: one shared reader for Bengali and English dates and times (backend/dates.py), used by the Panjika lookup, typed birth details and birth-time corrections. Unclear dates and times are asked about.
+- Verify: `.venv/Scripts/python.exe -m pytest -q` (468 passed) and `npm test` (22 passed)
+- Completed: one shared reader for Bengali and English dates and times (backend/dates.py), used by the Panjika lookup, typed birth details and birth-time corrections. Unclear dates and times are asked about, and a night time after midnight is tied to the right date (দিবাগত রাত moves it to the next day).
 - Review: AR-017
 
 Next action: investigate the moonrise and moonset difference Astra measured (4 to 8 minutes).
