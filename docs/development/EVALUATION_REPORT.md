@@ -159,3 +159,7 @@ Before: `কলকাতার পঞ্জিকা ২০২৬-১২-০৫`
 A birth chart from জন্মছক কলকাতা ১৯৯৯ সালের ২রা ডিসেম্বর দুপুর ২টা ৩০ মিনিটে is identical to one from 1999-12-02 14:30. সন্ধ্যা ৬টা ৪০ মিনিটে corrects a saved 18:15 to 18:40. ০৫/১২/২০২৬, ২টা ৩০ মিনিটে with no part of the day, ১৫ বৈশাখ ১৪৩৩ and ৩১ ফেব্রুয়ারি ২০২৬ are each asked about, and nothing is calculated or saved until they are answered.
 
 81 new tests (65 for the reader, 16 through the chat endpoint with the model switched off); 468 backend tests and 22 JavaScript tests passed. Fourteen guards were broken one at a time, and each made a test fail. জন্মছক কলকাতা ২ ডিসেম্বর ১৯৯৯ দিবাগত রাত ২টা ১০ মিনিট gives the same chart as 1999-12-03 02:10; without দিবাগত the date is asked about.
+
+## December 5 moonrise and moonset (P1-ASTRO-001)
+
+Against 120 US Naval Observatory cases (10 places from Singapore to Tromsø, 1905 to 2100): all events agree in existence, including 26 days without a moonrise or moonset. Largest difference 34 s outside the Arctic and 63 s at Tromsø; the reference is rounded to the minute. Against Drik Panchang's published times for London, Kolkata and Tokyo, the Drik convention (Moon's centre, no refraction, sunrise-to-sunrise day) reproduces all six within 23 s. Full method: verification/MOON_RISE_SET_VALIDATION.md.

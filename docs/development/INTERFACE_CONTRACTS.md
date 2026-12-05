@@ -43,3 +43,12 @@ Validation errors contain type, location and message, without the submitted valu
 - `STELLA_REQUIRE_LOGIN=1` refuses anonymous chat, transcription and place search on port 8100. The default is off for local development.
 - `STELLA_ACCOUNTS_DB` changes the database path. The default is .runtime/stella-accounts.sqlite.
 - `.venv/Scripts/python.exe scripts/manage_accounts.py invite`, `reset USERNAME`, `backup FILE`, `copy-erasure-record FILE`, or `restore FILE --replace-all-accounts [--without-verified-erasure-record]`. A refused restore prints "Nothing was changed." and exits with 2. While the erasure record is missing or does not match, account endpoints answer 503. Stop the chat service before restoring. Restoring signs everyone out, turns history off and reapplies later deletions from `.runtime/stella-accounts-erased.sqlite`.
+
+## Panjika day: rise and set conventions (P1-ASTRO-001)
+
+`POST /api/characters/stella/panjika/day` keeps `events` unchanged and adds two fields:
+
+- `event_convention`: a sentence describing how `events` are defined (upper limb, standard refraction, civil day).
+- `panjika_moon`: `null` when the place has no sunrise that day, otherwise `{moonrise, moonset, day_start, day_end, convention}`. Times are ISO 8601 in the place's time zone, and `moonrise` or `moonset` is `null` when it does not happen inside the Panjika day. The day runs from sunrise to the next sunrise, so a time may carry the next date. The convention is the Moon's centre on the true horizon without refraction, which reproduces Drik Panchang's published times.
+
+The app does not display `panjika_moon` yet. Which times to show is a decision for the developer and the design owner.

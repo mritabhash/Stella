@@ -109,11 +109,24 @@ def calculate(day: date, latitude: float, longitude: float, timezone_name: str):
             raise ValueError('This civil date does not exist in the selected time zone.')
         # Verify planetary data before rise_trans, which does not return ephemeris flags.
         position(start,swe.SUN); position(start,swe.MOON)
-        def event(body, mode):
-            status, times = swe.rise_trans(start,body,mode,(longitude,latitude,0),1013.25,15,swe.FLG_SWIEPH)
-            return times[0] if status == 0 and start <= times[0] < end else None
+        def event(body, mode, since=start, until=end):
+            status, times = swe.rise_trans(since,body,mode,(longitude,latitude,0),1013.25,15,swe.FLG_SWIEPH)
+            return times[0] if status == 0 and since <= times[0] < until else None
+        # Standard convention (as the US Naval Observatory): the upper limb on the horizon with
+        # refraction, seen from the place, within the civil day.
         events = dict(sunrise=event(swe.SUN,swe.CALC_RISE),sunset=event(swe.SUN,swe.CALC_SET),
                       moonrise=event(swe.MOON,swe.CALC_RISE),moonset=event(swe.MOON,swe.CALC_SET))
+        # Drik Panchang's published moon times match a different convention: the Moon's centre on the
+        # true horizon, without refraction, within the Panjika day from sunrise to the next sunrise.
+        panjika_moon = None
+        if events['sunrise'] is not None:
+            next_sunrise = event(swe.SUN,swe.CALC_RISE,events['sunrise']+1/1440,events['sunrise']+2)
+            if next_sunrise is not None:
+                centre = swe.BIT_DISC_CENTER|swe.BIT_NO_REFRACTION
+                window = dict(since=events['sunrise'],until=next_sunrise)
+                panjika_moon = dict(moonrise=event(swe.MOON,swe.CALC_RISE|centre,**window),
+                                    moonset=event(swe.MOON,swe.CALC_SET|centre,**window),
+                                    day_start=events['sunrise'],day_end=next_sunrise)
         reference = events['sunrise'] if events['sunrise'] is not None else julian(datetime.combine(day,time(12),zone))
         limbs = {kind:intervals(start,end,kind,zone) for kind in WIDTHS}
         snapshot = {kind:name_for(kind,math.floor(phase(reference,kind)/width)) for kind,width in WIDTHS.items()}
@@ -126,6 +139,10 @@ def calculate(day: date, latitude: float, longitude: float, timezone_name: str):
             day_start=midnight.isoformat(),day_end=tomorrow.isoformat(),day_hours=(tomorrow.astimezone(timezone.utc)-midnight.astimezone(timezone.utc)).total_seconds()/3600,
             reference=dict(kind='sunrise' if events['sunrise'] is not None else 'local noon',at=instant(reference).astimezone(zone).isoformat()),
             events={key:instant(value).astimezone(zone).isoformat() if value is not None else None for key,value in events.items()},
+            event_convention='Upper limb on the horizon with standard refraction (1013.25 hPa, 15°C), seen from the place; civil day from midnight. Agrees with the US Naval Observatory within 34 seconds outside the Arctic in 120 checked cases.',
+            panjika_moon=None if panjika_moon is None else dict(
+                {key:instant(value).astimezone(zone).isoformat() if value is not None else None for key,value in panjika_moon.items()},
+                convention="Moon's centre on the true horizon, without refraction, seen from the place; Panjika day from sunrise to the next sunrise. Matches Drik Panchang's published times in six checked cases; not yet checked against a printed Bengali Panjika."),
             snapshot=snapshot,limbs=limbs,moon_pada=math.floor(phase(reference,'nakshatra')/(360/108))%4+1,
             provenance=dict(method='Drik · Lahiri ayanamsa',engine='Swiss Ephemeris',engine_version=swe.version,
                 wrapper_version=swe.__version__,tzdata_version=tzdata.__version__,rules_version='stella-drik-0.1.0',

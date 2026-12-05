@@ -181,3 +181,13 @@ Next action: Bengali numeral normalisation (next task), then the moonrise and mo
 - Review: AR-017
 
 Next action: investigate the moonrise and moonset difference Astra measured (4 to 8 minutes).
+
+## P1-ASTRO-001 checkpoint: moonrise and moonset explained, awaiting review
+
+- Agent: Claude Opus 5.5
+- Branch: claude/p1-astronomy-accuracy, stacked on claude/p1-bengali-numerals
+- Verify: `.venv/Scripts/python.exe -m pytest -q` (594 passed)
+- Completed: Astra's 4 to 8 minute difference is a difference of convention, not an error. Stella matches the US Naval Observatory; Drik's convention is now also returned as `panjika_moon`. Report: docs/development/verification/MOON_RISE_SET_VALIDATION.md
+- Review: AR-018
+
+Next action: the developer chooses which moon times to show; then the remaining Priority Zero items (artwork rights register, GeoNames credits, capability registry).

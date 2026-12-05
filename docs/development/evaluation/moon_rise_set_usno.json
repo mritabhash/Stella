@@ -1,0 +1,2236 @@
+{
+ "source": "US Naval Observatory, Astronomical Applications API v4, https://aa.usno.navy.mil/api/rstt/oneday",
+ "convention": "upper limb on the horizon, standard refraction, observer's location; times in UTC, rounded to the minute",
+ "selection": "events whose local time in the case's time zone falls on the case's civil date",
+ "retrieved": "2026-12-05",
+ "cases": [
+  {
+   "place": "Kolkata",
+   "date": "1905-07-01",
+   "latitude": 22.5726,
+   "longitude": 88.3639,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "1905-06-30T22:06:00+00:00"
+   ],
+   "moonset": [
+    "1905-07-01T11:36:00+00:00"
+   ],
+   "sunrise": [
+    "1905-06-30T23:25:00+00:00"
+   ],
+   "sunset": [
+    "1905-07-01T12:55:00+00:00"
+   ]
+  },
+  {
+   "place": "Kolkata",
+   "date": "1950-02-14",
+   "latitude": 22.5726,
+   "longitude": 88.3639,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "1950-02-13T22:45:00+00:00"
+   ],
+   "moonset": [
+    "1950-02-14T09:32:00+00:00"
+   ],
+   "sunrise": [
+    "1950-02-14T00:40:00+00:00"
+   ],
+   "sunset": [
+    "1950-02-14T12:02:00+00:00"
+   ]
+  },
+  {
+   "place": "Kolkata",
+   "date": "1999-12-02",
+   "latitude": 22.5726,
+   "longitude": 88.3639,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "1999-12-01T19:31:00+00:00"
+   ],
+   "moonset": [
+    "1999-12-02T08:00:00+00:00"
+   ],
+   "sunrise": [
+    "1999-12-02T00:30:00+00:00"
+   ],
+   "sunset": [
+    "1999-12-02T11:21:00+00:00"
+   ]
+  },
+  {
+   "place": "Kolkata",
+   "date": "2026-01-15",
+   "latitude": 22.5726,
+   "longitude": 88.3639,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "2026-01-14T21:54:00+00:00"
+   ],
+   "moonset": [
+    "2026-01-15T08:35:00+00:00"
+   ],
+   "sunrise": [
+    "2026-01-15T00:49:00+00:00"
+   ],
+   "sunset": [
+    "2026-01-15T11:43:00+00:00"
+   ]
+  },
+  {
+   "place": "Kolkata",
+   "date": "2026-03-20",
+   "latitude": 22.5726,
+   "longitude": 88.3639,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "2026-03-20T00:45:00+00:00"
+   ],
+   "moonset": [
+    "2026-03-20T13:40:00+00:00"
+   ],
+   "sunrise": [
+    "2026-03-20T00:11:00+00:00"
+   ],
+   "sunset": [
+    "2026-03-20T12:18:00+00:00"
+   ]
+  },
+  {
+   "place": "Kolkata",
+   "date": "2026-06-21",
+   "latitude": 22.5726,
+   "longitude": 88.3639,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "2026-06-21T05:33:00+00:00"
+   ],
+   "moonset": [
+    "2026-06-21T17:54:00+00:00"
+   ],
+   "sunrise": [
+    "2026-06-20T23:23:00+00:00"
+   ],
+   "sunset": [
+    "2026-06-21T12:54:00+00:00"
+   ]
+  },
+  {
+   "place": "Kolkata",
+   "date": "2026-09-23",
+   "latitude": 22.5726,
+   "longitude": 88.3639,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "2026-09-23T09:58:00+00:00"
+   ],
+   "moonset": [
+    "2026-09-22T20:35:00+00:00"
+   ],
+   "sunrise": [
+    "2026-09-22T23:55:00+00:00"
+   ],
+   "sunset": [
+    "2026-09-23T12:02:00+00:00"
+   ]
+  },
+  {
+   "place": "Kolkata",
+   "date": "2026-11-12",
+   "latitude": 22.5726,
+   "longitude": 88.3639,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "2026-11-12T02:53:00+00:00"
+   ],
+   "moonset": [
+    "2026-11-12T13:34:00+00:00"
+   ],
+   "sunrise": [
+    "2026-11-12T00:17:00+00:00"
+   ],
+   "sunset": [
+    "2026-11-12T11:24:00+00:00"
+   ]
+  },
+  {
+   "place": "Kolkata",
+   "date": "2026-12-02",
+   "latitude": 22.5726,
+   "longitude": 88.3639,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [],
+   "moonset": [
+    "2026-12-02T06:52:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-02T00:30:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-02T11:21:00+00:00"
+   ]
+  },
+  {
+   "place": "Kolkata",
+   "date": "2026-12-05",
+   "latitude": 22.5726,
+   "longitude": 88.3639,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "2026-12-04T21:07:00+00:00"
+   ],
+   "moonset": [
+    "2026-12-05T08:34:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-05T00:32:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-05T11:22:00+00:00"
+   ]
+  },
+  {
+   "place": "Kolkata",
+   "date": "2075-08-10",
+   "latitude": 22.5726,
+   "longitude": 88.3639,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "2075-08-09T22:06:00+00:00"
+   ],
+   "moonset": [
+    "2075-08-10T11:48:00+00:00"
+   ],
+   "sunrise": [
+    "2075-08-09T23:42:00+00:00"
+   ],
+   "sunset": [
+    "2075-08-10T12:42:00+00:00"
+   ]
+  },
+  {
+   "place": "Kolkata",
+   "date": "2100-12-30",
+   "latitude": 22.5726,
+   "longitude": 88.3639,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "2100-12-29T23:59:00+00:00"
+   ],
+   "moonset": [
+    "2100-12-30T10:45:00+00:00"
+   ],
+   "sunrise": [
+    "2100-12-30T00:46:00+00:00"
+   ],
+   "sunset": [
+    "2100-12-30T11:32:00+00:00"
+   ]
+  },
+  {
+   "place": "Siliguri",
+   "date": "1905-07-01",
+   "latitude": 26.7271,
+   "longitude": 88.3953,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "1905-06-30T22:00:00+00:00"
+   ],
+   "moonset": [
+    "1905-07-01T11:43:00+00:00"
+   ],
+   "sunrise": [
+    "1905-06-30T23:16:00+00:00"
+   ],
+   "sunset": [
+    "1905-07-01T13:04:00+00:00"
+   ]
+  },
+  {
+   "place": "Siliguri",
+   "date": "1950-02-14",
+   "latitude": 26.7271,
+   "longitude": 88.3953,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "1950-02-13T22:56:00+00:00"
+   ],
+   "moonset": [
+    "1950-02-14T09:21:00+00:00"
+   ],
+   "sunrise": [
+    "1950-02-14T00:44:00+00:00"
+   ],
+   "sunset": [
+    "1950-02-14T11:58:00+00:00"
+   ]
+  },
+  {
+   "place": "Siliguri",
+   "date": "1999-12-02",
+   "latitude": 26.7271,
+   "longitude": 88.3953,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "1999-12-01T19:30:00+00:00"
+   ],
+   "moonset": [
+    "1999-12-02T08:00:00+00:00"
+   ],
+   "sunrise": [
+    "1999-12-02T00:38:00+00:00"
+   ],
+   "sunset": [
+    "1999-12-02T11:13:00+00:00"
+   ]
+  },
+  {
+   "place": "Siliguri",
+   "date": "2026-01-15",
+   "latitude": 26.7271,
+   "longitude": 88.3953,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "2026-01-14T22:04:00+00:00"
+   ],
+   "moonset": [
+    "2026-01-15T08:23:00+00:00"
+   ],
+   "sunrise": [
+    "2026-01-15T00:57:00+00:00"
+   ],
+   "sunset": [
+    "2026-01-15T11:35:00+00:00"
+   ]
+  },
+  {
+   "place": "Siliguri",
+   "date": "2026-03-20",
+   "latitude": 26.7271,
+   "longitude": 88.3953,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "2026-03-20T00:42:00+00:00"
+   ],
+   "moonset": [
+    "2026-03-20T13:44:00+00:00"
+   ],
+   "sunrise": [
+    "2026-03-20T00:11:00+00:00"
+   ],
+   "sunset": [
+    "2026-03-20T12:17:00+00:00"
+   ]
+  },
+  {
+   "place": "Siliguri",
+   "date": "2026-06-21",
+   "latitude": 26.7271,
+   "longitude": 88.3953,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "2026-06-21T05:33:00+00:00"
+   ],
+   "moonset": [
+    "2026-06-21T17:54:00+00:00"
+   ],
+   "sunrise": [
+    "2026-06-20T23:14:00+00:00"
+   ],
+   "sunset": [
+    "2026-06-21T13:03:00+00:00"
+   ]
+  },
+  {
+   "place": "Siliguri",
+   "date": "2026-09-23",
+   "latitude": 26.7271,
+   "longitude": 88.3953,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "2026-09-23T10:04:00+00:00"
+   ],
+   "moonset": [
+    "2026-09-22T20:28:00+00:00"
+   ],
+   "sunrise": [
+    "2026-09-22T23:55:00+00:00"
+   ],
+   "sunset": [
+    "2026-09-23T12:02:00+00:00"
+   ]
+  },
+  {
+   "place": "Siliguri",
+   "date": "2026-11-12",
+   "latitude": 26.7271,
+   "longitude": 88.3953,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "2026-11-12T03:04:00+00:00"
+   ],
+   "moonset": [
+    "2026-11-12T13:22:00+00:00"
+   ],
+   "sunrise": [
+    "2026-11-12T00:23:00+00:00"
+   ],
+   "sunset": [
+    "2026-11-12T11:17:00+00:00"
+   ]
+  },
+  {
+   "place": "Siliguri",
+   "date": "2026-12-02",
+   "latitude": 26.7271,
+   "longitude": 88.3953,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [],
+   "moonset": [
+    "2026-12-02T06:52:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-02T00:38:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-02T11:13:00+00:00"
+   ]
+  },
+  {
+   "place": "Siliguri",
+   "date": "2026-12-05",
+   "latitude": 26.7271,
+   "longitude": 88.3953,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "2026-12-04T21:12:00+00:00"
+   ],
+   "moonset": [
+    "2026-12-05T08:27:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-05T00:40:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-05T11:13:00+00:00"
+   ]
+  },
+  {
+   "place": "Siliguri",
+   "date": "2075-08-10",
+   "latitude": 26.7271,
+   "longitude": 88.3953,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "2075-08-09T21:57:00+00:00"
+   ],
+   "moonset": [
+    "2075-08-10T11:56:00+00:00"
+   ],
+   "sunrise": [
+    "2075-08-09T23:36:00+00:00"
+   ],
+   "sunset": [
+    "2075-08-10T12:48:00+00:00"
+   ]
+  },
+  {
+   "place": "Siliguri",
+   "date": "2100-12-30",
+   "latitude": 26.7271,
+   "longitude": 88.3953,
+   "timezone": "Asia/Kolkata",
+   "moonrise": [
+    "2100-12-30T00:11:00+00:00"
+   ],
+   "moonset": [
+    "2100-12-30T10:33:00+00:00"
+   ],
+   "sunrise": [
+    "2100-12-30T00:54:00+00:00"
+   ],
+   "sunset": [
+    "2100-12-30T11:23:00+00:00"
+   ]
+  },
+  {
+   "place": "Dhaka",
+   "date": "1905-07-01",
+   "latitude": 23.8103,
+   "longitude": 90.4125,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "1905-06-30T21:56:00+00:00"
+   ],
+   "moonset": [
+    "1905-07-01T11:30:00+00:00"
+   ],
+   "sunrise": [
+    "1905-06-30T23:14:00+00:00"
+   ],
+   "sunset": [
+    "1905-07-01T12:49:00+00:00"
+   ]
+  },
+  {
+   "place": "Dhaka",
+   "date": "1950-02-14",
+   "latitude": 23.8103,
+   "longitude": 90.4125,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "1950-02-13T22:39:00+00:00"
+   ],
+   "moonset": [
+    "1950-02-14T09:20:00+00:00"
+   ],
+   "sunrise": [
+    "1950-02-14T00:33:00+00:00"
+   ],
+   "sunset": [
+    "1950-02-14T11:53:00+00:00"
+   ]
+  },
+  {
+   "place": "Dhaka",
+   "date": "1999-12-02",
+   "latitude": 23.8103,
+   "longitude": 90.4125,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "1999-12-01T19:22:00+00:00"
+   ],
+   "moonset": [
+    "1999-12-02T07:52:00+00:00"
+   ],
+   "sunrise": [
+    "1999-12-02T00:24:00+00:00"
+   ],
+   "sunset": [
+    "1999-12-02T11:11:00+00:00"
+   ]
+  },
+  {
+   "place": "Dhaka",
+   "date": "2026-01-15",
+   "latitude": 23.8103,
+   "longitude": 90.4125,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2026-01-14T21:48:00+00:00"
+   ],
+   "moonset": [
+    "2026-01-15T08:23:00+00:00"
+   ],
+   "sunrise": [
+    "2026-01-15T00:43:00+00:00"
+   ],
+   "sunset": [
+    "2026-01-15T11:33:00+00:00"
+   ]
+  },
+  {
+   "place": "Dhaka",
+   "date": "2026-03-20",
+   "latitude": 23.8103,
+   "longitude": 90.4125,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2026-03-20T00:36:00+00:00"
+   ],
+   "moonset": [
+    "2026-03-20T13:33:00+00:00"
+   ],
+   "sunrise": [
+    "2026-03-20T00:03:00+00:00"
+   ],
+   "sunset": [
+    "2026-03-20T12:09:00+00:00"
+   ]
+  },
+  {
+   "place": "Dhaka",
+   "date": "2026-06-21",
+   "latitude": 23.8103,
+   "longitude": 90.4125,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2026-06-21T05:25:00+00:00"
+   ],
+   "moonset": [
+    "2026-06-21T17:46:00+00:00"
+   ],
+   "sunrise": [
+    "2026-06-20T23:12:00+00:00"
+   ],
+   "sunset": [
+    "2026-06-21T12:48:00+00:00"
+   ]
+  },
+  {
+   "place": "Dhaka",
+   "date": "2026-09-23",
+   "latitude": 23.8103,
+   "longitude": 90.4125,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2026-09-23T09:51:00+00:00"
+   ],
+   "moonset": [
+    "2026-09-22T20:25:00+00:00"
+   ],
+   "sunrise": [
+    "2026-09-22T23:47:00+00:00"
+   ],
+   "sunset": [
+    "2026-09-23T11:54:00+00:00"
+   ]
+  },
+  {
+   "place": "Dhaka",
+   "date": "2026-11-12",
+   "latitude": 23.8103,
+   "longitude": 90.4125,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2026-11-12T02:48:00+00:00"
+   ],
+   "moonset": [
+    "2026-11-12T13:22:00+00:00"
+   ],
+   "sunrise": [
+    "2026-11-12T00:11:00+00:00"
+   ],
+   "sunset": [
+    "2026-11-12T11:14:00+00:00"
+   ]
+  },
+  {
+   "place": "Dhaka",
+   "date": "2026-12-02",
+   "latitude": 23.8103,
+   "longitude": 90.4125,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2026-12-01T18:15:00+00:00"
+   ],
+   "moonset": [
+    "2026-12-02T06:44:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-02T00:24:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-02T11:11:00+00:00"
+   ]
+  },
+  {
+   "place": "Dhaka",
+   "date": "2026-12-05",
+   "latitude": 23.8103,
+   "longitude": 90.4125,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2026-12-04T21:00:00+00:00"
+   ],
+   "moonset": [
+    "2026-12-05T08:24:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-05T00:27:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-05T11:11:00+00:00"
+   ]
+  },
+  {
+   "place": "Dhaka",
+   "date": "2075-08-10",
+   "latitude": 23.8103,
+   "longitude": 90.4125,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2075-08-09T21:55:00+00:00"
+   ],
+   "moonset": [
+    "2075-08-10T11:42:00+00:00"
+   ],
+   "sunrise": [
+    "2075-08-09T23:32:00+00:00"
+   ],
+   "sunset": [
+    "2075-08-10T12:36:00+00:00"
+   ]
+  },
+  {
+   "place": "Dhaka",
+   "date": "2100-12-30",
+   "latitude": 23.8103,
+   "longitude": 90.4125,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2100-12-29T23:54:00+00:00"
+   ],
+   "moonset": [
+    "2100-12-30T10:33:00+00:00"
+   ],
+   "sunrise": [
+    "2100-12-30T00:40:00+00:00"
+   ],
+   "sunset": [
+    "2100-12-30T11:21:00+00:00"
+   ]
+  },
+  {
+   "place": "Chattogram",
+   "date": "1905-07-01",
+   "latitude": 22.3569,
+   "longitude": 91.7832,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "1905-06-30T21:53:00+00:00"
+   ],
+   "moonset": [
+    "1905-07-01T11:22:00+00:00"
+   ],
+   "sunrise": [
+    "1905-06-30T23:12:00+00:00"
+   ],
+   "sunset": [
+    "1905-07-01T12:41:00+00:00"
+   ]
+  },
+  {
+   "place": "Chattogram",
+   "date": "1950-02-14",
+   "latitude": 22.3569,
+   "longitude": 91.7832,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "1950-02-13T22:30:00+00:00"
+   ],
+   "moonset": [
+    "1950-02-14T09:18:00+00:00"
+   ],
+   "sunrise": [
+    "1950-02-14T00:26:00+00:00"
+   ],
+   "sunset": [
+    "1950-02-14T11:49:00+00:00"
+   ]
+  },
+  {
+   "place": "Chattogram",
+   "date": "1999-12-02",
+   "latitude": 22.3569,
+   "longitude": 91.7832,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "1999-12-01T19:17:00+00:00"
+   ],
+   "moonset": [
+    "1999-12-02T07:46:00+00:00"
+   ],
+   "sunrise": [
+    "1999-12-02T00:16:00+00:00"
+   ],
+   "sunset": [
+    "1999-12-02T11:08:00+00:00"
+   ]
+  },
+  {
+   "place": "Chattogram",
+   "date": "2026-01-15",
+   "latitude": 22.3569,
+   "longitude": 91.7832,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2026-01-14T21:39:00+00:00"
+   ],
+   "moonset": [
+    "2026-01-15T08:21:00+00:00"
+   ],
+   "sunrise": [
+    "2026-01-15T00:35:00+00:00"
+   ],
+   "sunset": [
+    "2026-01-15T11:30:00+00:00"
+   ]
+  },
+  {
+   "place": "Chattogram",
+   "date": "2026-03-20",
+   "latitude": 22.3569,
+   "longitude": 91.7832,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2026-03-20T00:31:00+00:00"
+   ],
+   "moonset": [
+    "2026-03-20T13:25:00+00:00"
+   ],
+   "sunrise": [
+    "2026-03-19T23:57:00+00:00"
+   ],
+   "sunset": [
+    "2026-03-20T12:04:00+00:00"
+   ]
+  },
+  {
+   "place": "Chattogram",
+   "date": "2026-06-21",
+   "latitude": 22.3569,
+   "longitude": 91.7832,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2026-06-21T05:19:00+00:00"
+   ],
+   "moonset": [
+    "2026-06-21T17:40:00+00:00"
+   ],
+   "sunrise": [
+    "2026-06-20T23:10:00+00:00"
+   ],
+   "sunset": [
+    "2026-06-21T12:40:00+00:00"
+   ]
+  },
+  {
+   "place": "Chattogram",
+   "date": "2026-09-23",
+   "latitude": 22.3569,
+   "longitude": 91.7832,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2026-09-23T09:44:00+00:00"
+   ],
+   "moonset": [
+    "2026-09-22T20:22:00+00:00"
+   ],
+   "sunrise": [
+    "2026-09-22T23:42:00+00:00"
+   ],
+   "sunset": [
+    "2026-09-23T11:49:00+00:00"
+   ]
+  },
+  {
+   "place": "Chattogram",
+   "date": "2026-11-12",
+   "latitude": 22.3569,
+   "longitude": 91.7832,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2026-11-12T02:38:00+00:00"
+   ],
+   "moonset": [
+    "2026-11-12T13:20:00+00:00"
+   ],
+   "sunrise": [
+    "2026-11-12T00:03:00+00:00"
+   ],
+   "sunset": [
+    "2026-11-12T11:11:00+00:00"
+   ]
+  },
+  {
+   "place": "Chattogram",
+   "date": "2026-12-02",
+   "latitude": 22.3569,
+   "longitude": 91.7832,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2026-12-01T18:09:00+00:00"
+   ],
+   "moonset": [
+    "2026-12-02T06:38:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-02T00:16:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-02T11:08:00+00:00"
+   ]
+  },
+  {
+   "place": "Chattogram",
+   "date": "2026-12-05",
+   "latitude": 22.3569,
+   "longitude": 91.7832,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2026-12-04T20:52:00+00:00"
+   ],
+   "moonset": [
+    "2026-12-05T08:20:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-05T00:18:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-05T11:08:00+00:00"
+   ]
+  },
+  {
+   "place": "Chattogram",
+   "date": "2075-08-10",
+   "latitude": 22.3569,
+   "longitude": 91.7832,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2075-08-09T21:52:00+00:00"
+   ],
+   "moonset": [
+    "2075-08-10T11:33:00+00:00"
+   ],
+   "sunrise": [
+    "2075-08-09T23:28:00+00:00"
+   ],
+   "sunset": [
+    "2075-08-10T12:28:00+00:00"
+   ]
+  },
+  {
+   "place": "Chattogram",
+   "date": "2100-12-30",
+   "latitude": 22.3569,
+   "longitude": 91.7832,
+   "timezone": "Asia/Dhaka",
+   "moonrise": [
+    "2100-12-29T23:45:00+00:00"
+   ],
+   "moonset": [
+    "2100-12-30T10:31:00+00:00"
+   ],
+   "sunrise": [
+    "2100-12-30T00:32:00+00:00"
+   ],
+   "sunset": [
+    "2100-12-30T11:19:00+00:00"
+   ]
+  },
+  {
+   "place": "Singapore",
+   "date": "1905-07-01",
+   "latitude": 1.3521,
+   "longitude": 103.8198,
+   "timezone": "Asia/Singapore",
+   "moonrise": [
+    "1905-06-30T21:32:00+00:00"
+   ],
+   "moonset": [
+    "1905-07-01T10:01:00+00:00"
+   ],
+   "sunrise": [
+    "1905-06-30T23:02:00+00:00"
+   ],
+   "sunset": [
+    "1905-07-01T11:14:00+00:00"
+   ]
+  },
+  {
+   "place": "Singapore",
+   "date": "1950-02-14",
+   "latitude": 1.3521,
+   "longitude": 103.8198,
+   "timezone": "Asia/Singapore",
+   "moonrise": [
+    "1950-02-13T20:52:00+00:00"
+   ],
+   "moonset": [
+    "1950-02-14T09:14:00+00:00"
+   ],
+   "sunrise": [
+    "1950-02-13T23:17:00+00:00"
+   ],
+   "sunset": [
+    "1950-02-14T11:21:00+00:00"
+   ]
+  },
+  {
+   "place": "Singapore",
+   "date": "1999-12-02",
+   "latitude": 1.3521,
+   "longitude": 103.8198,
+   "timezone": "Asia/Singapore",
+   "moonrise": [
+    "1999-12-01T18:33:00+00:00"
+   ],
+   "moonset": [
+    "1999-12-02T06:55:00+00:00"
+   ],
+   "sunrise": [
+    "1999-12-01T22:52:00+00:00"
+   ],
+   "sunset": [
+    "1999-12-02T10:55:00+00:00"
+   ]
+  },
+  {
+   "place": "Singapore",
+   "date": "2026-01-15",
+   "latitude": 1.3521,
+   "longitude": 103.8198,
+   "timezone": "Asia/Singapore",
+   "moonrise": [
+    "2026-01-14T20:01:00+00:00"
+   ],
+   "moonset": [
+    "2026-01-15T08:20:00+00:00"
+   ],
+   "sunrise": [
+    "2026-01-14T23:12:00+00:00"
+   ],
+   "sunset": [
+    "2026-01-15T11:16:00+00:00"
+   ]
+  },
+  {
+   "place": "Singapore",
+   "date": "2026-03-20",
+   "latitude": 1.3521,
+   "longitude": 103.8198,
+   "timezone": "Asia/Singapore",
+   "moonrise": [
+    "2026-03-19T23:53:00+00:00"
+   ],
+   "moonset": [
+    "2026-03-20T12:18:00+00:00"
+   ],
+   "sunrise": [
+    "2026-03-19T23:09:00+00:00"
+   ],
+   "sunset": [
+    "2026-03-20T11:15:00+00:00"
+   ]
+  },
+  {
+   "place": "Singapore",
+   "date": "2026-06-21",
+   "latitude": 1.3521,
+   "longitude": 103.8198,
+   "timezone": "Asia/Singapore",
+   "moonrise": [
+    "2026-06-21T04:32:00+00:00"
+   ],
+   "moonset": [
+    "2026-06-20T16:10:00+00:00"
+   ],
+   "sunrise": [
+    "2026-06-20T23:00:00+00:00"
+   ],
+   "sunset": [
+    "2026-06-21T11:12:00+00:00"
+   ]
+  },
+  {
+   "place": "Singapore",
+   "date": "2026-09-23",
+   "latitude": 1.3521,
+   "longitude": 103.8198,
+   "timezone": "Asia/Singapore",
+   "moonrise": [
+    "2026-09-23T08:29:00+00:00"
+   ],
+   "moonset": [
+    "2026-09-22T20:02:00+00:00"
+   ],
+   "sunrise": [
+    "2026-09-22T22:54:00+00:00"
+   ],
+   "sunset": [
+    "2026-09-23T11:00:00+00:00"
+   ]
+  },
+  {
+   "place": "Singapore",
+   "date": "2026-11-12",
+   "latitude": 1.3521,
+   "longitude": 103.8198,
+   "timezone": "Asia/Singapore",
+   "moonrise": [
+    "2026-11-12T01:00:00+00:00"
+   ],
+   "moonset": [
+    "2026-11-12T13:19:00+00:00"
+   ],
+   "sunrise": [
+    "2026-11-11T22:47:00+00:00"
+   ],
+   "sunset": [
+    "2026-11-12T10:51:00+00:00"
+   ]
+  },
+  {
+   "place": "Singapore",
+   "date": "2026-12-02",
+   "latitude": 1.3521,
+   "longitude": 103.8198,
+   "timezone": "Asia/Singapore",
+   "moonrise": [
+    "2026-12-01T17:26:00+00:00"
+   ],
+   "moonset": [
+    "2026-12-02T05:47:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-01T22:52:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-02T10:56:00+00:00"
+   ]
+  },
+  {
+   "place": "Singapore",
+   "date": "2026-12-05",
+   "latitude": 1.3521,
+   "longitude": 103.8198,
+   "timezone": "Asia/Singapore",
+   "moonrise": [
+    "2026-12-04T19:39:00+00:00"
+   ],
+   "moonset": [
+    "2026-12-05T07:58:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-04T22:54:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-05T10:57:00+00:00"
+   ]
+  },
+  {
+   "place": "Singapore",
+   "date": "2075-08-10",
+   "latitude": 1.3521,
+   "longitude": 103.8198,
+   "timezone": "Asia/Singapore",
+   "moonrise": [
+    "2075-08-09T21:40:00+00:00"
+   ],
+   "moonset": [
+    "2075-08-10T10:08:00+00:00"
+   ],
+   "sunrise": [
+    "2075-08-09T23:05:00+00:00"
+   ],
+   "sunset": [
+    "2075-08-10T11:15:00+00:00"
+   ]
+  },
+  {
+   "place": "Singapore",
+   "date": "2100-12-30",
+   "latitude": 1.3521,
+   "longitude": 103.8198,
+   "timezone": "Asia/Singapore",
+   "moonrise": [
+    "2100-12-29T22:04:00+00:00"
+   ],
+   "moonset": [
+    "2100-12-30T10:30:00+00:00"
+   ],
+   "sunrise": [
+    "2100-12-29T23:06:00+00:00"
+   ],
+   "sunset": [
+    "2100-12-30T11:08:00+00:00"
+   ]
+  },
+  {
+   "place": "Tokyo",
+   "date": "1905-07-01",
+   "latitude": 35.6762,
+   "longitude": 139.6503,
+   "timezone": "Asia/Tokyo",
+   "moonrise": [
+    "1905-06-30T18:12:00+00:00"
+   ],
+   "moonset": [
+    "1905-07-01T08:28:00+00:00"
+   ],
+   "sunrise": [
+    "1905-06-30T19:28:00+00:00"
+   ],
+   "sunset": [
+    "1905-07-01T10:01:00+00:00"
+   ]
+  },
+  {
+   "place": "Tokyo",
+   "date": "1950-02-14",
+   "latitude": 35.6762,
+   "longitude": 139.6503,
+   "timezone": "Asia/Tokyo",
+   "moonrise": [
+    "1950-02-13T19:51:00+00:00"
+   ],
+   "moonset": [
+    "1950-02-14T05:20:00+00:00"
+   ],
+   "sunrise": [
+    "1950-02-13T21:31:00+00:00"
+   ],
+   "sunset": [
+    "1950-02-14T08:21:00+00:00"
+   ]
+  },
+  {
+   "place": "Tokyo",
+   "date": "1999-12-02",
+   "latitude": 35.6762,
+   "longitude": 139.6503,
+   "timezone": "Asia/Tokyo",
+   "moonrise": [
+    "1999-12-01T15:53:00+00:00"
+   ],
+   "moonset": [
+    "1999-12-02T04:32:00+00:00"
+   ],
+   "sunrise": [
+    "1999-12-01T21:33:00+00:00"
+   ],
+   "sunset": [
+    "1999-12-02T07:28:00+00:00"
+   ]
+  },
+  {
+   "place": "Tokyo",
+   "date": "2026-01-15",
+   "latitude": 35.6762,
+   "longitude": 139.6503,
+   "timezone": "Asia/Tokyo",
+   "moonrise": [
+    "2026-01-14T18:59:00+00:00"
+   ],
+   "moonset": [
+    "2026-01-15T04:23:00+00:00"
+   ],
+   "sunrise": [
+    "2026-01-14T21:51:00+00:00"
+   ],
+   "sunset": [
+    "2026-01-15T07:51:00+00:00"
+   ]
+  },
+  {
+   "place": "Tokyo",
+   "date": "2026-03-20",
+   "latitude": 35.6762,
+   "longitude": 139.6503,
+   "timezone": "Asia/Tokyo",
+   "moonrise": [
+    "2026-03-19T21:06:00+00:00"
+   ],
+   "moonset": [
+    "2026-03-20T10:19:00+00:00"
+   ],
+   "sunrise": [
+    "2026-03-19T20:46:00+00:00"
+   ],
+   "sunset": [
+    "2026-03-20T08:53:00+00:00"
+   ]
+  },
+  {
+   "place": "Tokyo",
+   "date": "2026-06-21",
+   "latitude": 35.6762,
+   "longitude": 139.6503,
+   "timezone": "Asia/Tokyo",
+   "moonrise": [
+    "2026-06-21T01:57:00+00:00"
+   ],
+   "moonset": [
+    "2026-06-21T14:24:00+00:00"
+   ],
+   "sunrise": [
+    "2026-06-20T19:26:00+00:00"
+   ],
+   "sunset": [
+    "2026-06-21T10:00:00+00:00"
+   ]
+  },
+  {
+   "place": "Tokyo",
+   "date": "2026-09-23",
+   "latitude": 35.6762,
+   "longitude": 139.6503,
+   "timezone": "Asia/Tokyo",
+   "moonrise": [
+    "2026-09-23T06:49:00+00:00"
+   ],
+   "moonset": [
+    "2026-09-22T16:37:00+00:00"
+   ],
+   "sunrise": [
+    "2026-09-22T20:30:00+00:00"
+   ],
+   "sunset": [
+    "2026-09-23T08:38:00+00:00"
+   ]
+  },
+  {
+   "place": "Tokyo",
+   "date": "2026-11-12",
+   "latitude": 35.6762,
+   "longitude": 139.6503,
+   "timezone": "Asia/Tokyo",
+   "moonrise": [
+    "2026-11-12T00:00:00+00:00"
+   ],
+   "moonset": [
+    "2026-11-12T09:21:00+00:00"
+   ],
+   "sunrise": [
+    "2026-11-11T21:14:00+00:00"
+   ],
+   "sunset": [
+    "2026-11-12T07:37:00+00:00"
+   ]
+  },
+  {
+   "place": "Tokyo",
+   "date": "2026-12-02",
+   "latitude": 35.6762,
+   "longitude": 139.6503,
+   "timezone": "Asia/Tokyo",
+   "moonrise": [],
+   "moonset": [
+    "2026-12-02T03:24:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-01T21:33:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-02T07:28:00+00:00"
+   ]
+  },
+  {
+   "place": "Tokyo",
+   "date": "2026-12-05",
+   "latitude": 35.6762,
+   "longitude": 139.6503,
+   "timezone": "Asia/Tokyo",
+   "moonrise": [
+    "2026-12-04T17:51:00+00:00"
+   ],
+   "moonset": [
+    "2026-12-05T04:43:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-04T21:36:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-05T07:28:00+00:00"
+   ]
+  },
+  {
+   "place": "Tokyo",
+   "date": "2075-08-10",
+   "latitude": 35.6762,
+   "longitude": 139.6503,
+   "timezone": "Asia/Tokyo",
+   "moonrise": [
+    "2075-08-09T18:04:00+00:00"
+   ],
+   "moonset": [
+    "2075-08-10T08:45:00+00:00"
+   ],
+   "sunrise": [
+    "2075-08-09T19:56:00+00:00"
+   ],
+   "sunset": [
+    "2075-08-10T09:37:00+00:00"
+   ]
+  },
+  {
+   "place": "Tokyo",
+   "date": "2100-12-30",
+   "latitude": 35.6762,
+   "longitude": 139.6503,
+   "timezone": "Asia/Tokyo",
+   "moonrise": [
+    "2100-12-29T21:05:00+00:00"
+   ],
+   "moonset": [
+    "2100-12-30T06:29:00+00:00"
+   ],
+   "sunrise": [
+    "2100-12-29T21:50:00+00:00"
+   ],
+   "sunset": [
+    "2100-12-30T07:37:00+00:00"
+   ]
+  },
+  {
+   "place": "Sydney",
+   "date": "1905-07-01",
+   "latitude": -33.8688,
+   "longitude": 151.2093,
+   "timezone": "Australia/Sydney",
+   "moonrise": [
+    "1905-06-30T19:09:00+00:00"
+   ],
+   "moonset": [
+    "1905-07-01T05:49:00+00:00"
+   ],
+   "sunrise": [
+    "1905-06-30T21:01:00+00:00"
+   ],
+   "sunset": [
+    "1905-07-01T06:56:00+00:00"
+   ]
+  },
+  {
+   "place": "Sydney",
+   "date": "1950-02-14",
+   "latitude": -33.8688,
+   "longitude": 151.2093,
+   "timezone": "Australia/Sydney",
+   "moonrise": [
+    "1950-02-13T16:06:00+00:00"
+   ],
+   "moonset": [
+    "1950-02-14T07:20:00+00:00"
+   ],
+   "sunrise": [
+    "1950-02-13T19:29:00+00:00"
+   ],
+   "sunset": [
+    "1950-02-14T08:50:00+00:00"
+   ]
+  },
+  {
+   "place": "Sydney",
+   "date": "1999-12-02",
+   "latitude": -33.8688,
+   "longitude": 151.2093,
+   "timezone": "Australia/Sydney",
+   "moonrise": [
+    "1999-12-01T15:29:00+00:00"
+   ],
+   "moonset": [
+    "1999-12-02T03:34:00+00:00"
+   ],
+   "sunrise": [
+    "1999-12-01T18:37:00+00:00"
+   ],
+   "sunset": [
+    "1999-12-02T08:52:00+00:00"
+   ]
+  },
+  {
+   "place": "Sydney",
+   "date": "2026-01-15",
+   "latitude": -33.8688,
+   "longitude": 151.2093,
+   "timezone": "Australia/Sydney",
+   "moonrise": [
+    "2026-01-14T15:21:00+00:00"
+   ],
+   "moonset": [
+    "2026-01-15T06:32:00+00:00"
+   ],
+   "sunrise": [
+    "2026-01-14T18:59:00+00:00"
+   ],
+   "sunset": [
+    "2026-01-15T09:09:00+00:00"
+   ]
+  },
+  {
+   "place": "Sydney",
+   "date": "2026-03-20",
+   "latitude": -33.8688,
+   "longitude": 151.2093,
+   "timezone": "Australia/Sydney",
+   "moonrise": [
+    "2026-03-19T20:56:00+00:00"
+   ],
+   "moonset": [
+    "2026-03-20T08:34:00+00:00"
+   ],
+   "sunrise": [
+    "2026-03-19T19:58:00+00:00"
+   ],
+   "sunset": [
+    "2026-03-20T08:07:00+00:00"
+   ]
+  },
+  {
+   "place": "Sydney",
+   "date": "2026-06-21",
+   "latitude": -33.8688,
+   "longitude": 151.2093,
+   "timezone": "Australia/Sydney",
+   "moonrise": [
+    "2026-06-21T01:25:00+00:00"
+   ],
+   "moonset": [
+    "2026-06-21T13:39:00+00:00"
+   ],
+   "sunrise": [
+    "2026-06-20T21:00:00+00:00"
+   ],
+   "sunset": [
+    "2026-06-21T06:54:00+00:00"
+   ]
+  },
+  {
+   "place": "Sydney",
+   "date": "2026-09-23",
+   "latitude": -33.8688,
+   "longitude": 151.2093,
+   "timezone": "Australia/Sydney",
+   "moonrise": [
+    "2026-09-23T04:25:00+00:00"
+   ],
+   "moonset": [
+    "2026-09-22T17:42:00+00:00"
+   ],
+   "sunrise": [
+    "2026-09-22T19:44:00+00:00"
+   ],
+   "sunset": [
+    "2026-09-23T07:52:00+00:00"
+   ]
+  },
+  {
+   "place": "Sydney",
+   "date": "2026-11-12",
+   "latitude": -33.8688,
+   "longitude": 151.2093,
+   "timezone": "Australia/Sydney",
+   "moonrise": [
+    "2026-11-11T20:16:00+00:00"
+   ],
+   "moonset": [
+    "2026-11-12T11:31:00+00:00"
+   ],
+   "sunrise": [
+    "2026-11-11T18:46:00+00:00"
+   ],
+   "sunset": [
+    "2026-11-12T08:33:00+00:00"
+   ]
+  },
+  {
+   "place": "Sydney",
+   "date": "2026-12-02",
+   "latitude": -33.8688,
+   "longitude": 151.2093,
+   "timezone": "Australia/Sydney",
+   "moonrise": [
+    "2026-12-01T14:24:00+00:00"
+   ],
+   "moonset": [
+    "2026-12-02T02:27:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-01T18:37:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-02T08:52:00+00:00"
+   ]
+  },
+  {
+   "place": "Sydney",
+   "date": "2026-12-05",
+   "latitude": -33.8688,
+   "longitude": 151.2093,
+   "timezone": "Australia/Sydney",
+   "moonrise": [
+    "2026-12-04T15:46:00+00:00"
+   ],
+   "moonset": [
+    "2026-12-05T05:29:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-04T18:37:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-05T08:54:00+00:00"
+   ]
+  },
+  {
+   "place": "Sydney",
+   "date": "2075-08-10",
+   "latitude": -33.8688,
+   "longitude": 151.2093,
+   "timezone": "Australia/Sydney",
+   "moonrise": [
+    "2075-08-09T19:32:00+00:00"
+   ],
+   "moonset": [
+    "2075-08-10T05:46:00+00:00"
+   ],
+   "sunrise": [
+    "2075-08-09T20:40:00+00:00"
+   ],
+   "sunset": [
+    "2075-08-10T07:22:00+00:00"
+   ]
+  },
+  {
+   "place": "Sydney",
+   "date": "2100-12-30",
+   "latitude": -33.8688,
+   "longitude": 151.2093,
+   "timezone": "Australia/Sydney",
+   "moonrise": [
+    "2100-12-29T17:16:00+00:00"
+   ],
+   "moonset": [
+    "2100-12-30T08:41:00+00:00"
+   ],
+   "sunrise": [
+    "2100-12-29T18:46:00+00:00"
+   ],
+   "sunset": [
+    "2100-12-30T09:09:00+00:00"
+   ]
+  },
+  {
+   "place": "London",
+   "date": "1905-07-01",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timezone": "Europe/London",
+   "moonrise": [
+    "1905-07-01T03:04:00+00:00"
+   ],
+   "moonset": [
+    "1905-07-01T18:55:00+00:00"
+   ],
+   "sunrise": [
+    "1905-07-01T03:47:00+00:00"
+   ],
+   "sunset": [
+    "1905-07-01T20:21:00+00:00"
+   ]
+  },
+  {
+   "place": "London",
+   "date": "1950-02-14",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timezone": "Europe/London",
+   "moonrise": [
+    "1950-02-14T06:43:00+00:00"
+   ],
+   "moonset": [
+    "1950-02-14T13:54:00+00:00"
+   ],
+   "sunrise": [
+    "1950-02-14T07:18:00+00:00"
+   ],
+   "sunset": [
+    "1950-02-14T17:13:00+00:00"
+   ]
+  },
+  {
+   "place": "London",
+   "date": "1999-12-02",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timezone": "Europe/London",
+   "moonrise": [
+    "1999-12-02T01:30:00+00:00"
+   ],
+   "moonset": [
+    "1999-12-02T14:03:00+00:00"
+   ],
+   "sunrise": [
+    "1999-12-02T07:45:00+00:00"
+   ],
+   "sunset": [
+    "1999-12-02T15:55:00+00:00"
+   ]
+  },
+  {
+   "place": "London",
+   "date": "2026-01-15",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timezone": "Europe/London",
+   "moonrise": [
+    "2026-01-15T06:00:00+00:00"
+   ],
+   "moonset": [
+    "2026-01-15T12:40:00+00:00"
+   ],
+   "sunrise": [
+    "2026-01-15T07:59:00+00:00"
+   ],
+   "sunset": [
+    "2026-01-15T16:21:00+00:00"
+   ]
+  },
+  {
+   "place": "London",
+   "date": "2026-03-20",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timezone": "Europe/London",
+   "moonrise": [
+    "2026-03-20T06:17:00+00:00"
+   ],
+   "moonset": [
+    "2026-03-20T20:35:00+00:00"
+   ],
+   "sunrise": [
+    "2026-03-20T06:03:00+00:00"
+   ],
+   "sunset": [
+    "2026-03-20T18:13:00+00:00"
+   ]
+  },
+  {
+   "place": "London",
+   "date": "2026-06-21",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timezone": "Europe/London",
+   "moonrise": [
+    "2026-06-21T11:41:00+00:00"
+   ],
+   "moonset": [
+    "2026-06-20T23:35:00+00:00"
+   ],
+   "sunrise": [
+    "2026-06-21T03:43:00+00:00"
+   ],
+   "sunset": [
+    "2026-06-21T20:22:00+00:00"
+   ]
+  },
+  {
+   "place": "London",
+   "date": "2026-09-23",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timezone": "Europe/London",
+   "moonrise": [
+    "2026-09-23T16:51:00+00:00"
+   ],
+   "moonset": [
+    "2026-09-23T01:39:00+00:00"
+   ],
+   "sunrise": [
+    "2026-09-23T05:48:00+00:00"
+   ],
+   "sunset": [
+    "2026-09-23T17:57:00+00:00"
+   ]
+  },
+  {
+   "place": "London",
+   "date": "2026-11-12",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timezone": "Europe/London",
+   "moonrise": [
+    "2026-11-12T10:59:00+00:00"
+   ],
+   "moonset": [
+    "2026-11-12T17:41:00+00:00"
+   ],
+   "sunrise": [
+    "2026-11-12T07:13:00+00:00"
+   ],
+   "sunset": [
+    "2026-11-12T16:15:00+00:00"
+   ]
+  },
+  {
+   "place": "London",
+   "date": "2026-12-02",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timezone": "Europe/London",
+   "moonrise": [
+    "2026-12-02T00:23:00+00:00"
+   ],
+   "moonset": [
+    "2026-12-02T12:51:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-02T07:45:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-02T15:54:00+00:00"
+   ]
+  },
+  {
+   "place": "London",
+   "date": "2026-12-05",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timezone": "Europe/London",
+   "moonrise": [
+    "2026-12-05T04:12:00+00:00"
+   ],
+   "moonset": [
+    "2026-12-05T13:31:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-05T07:49:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-05T15:53:00+00:00"
+   ]
+  },
+  {
+   "place": "London",
+   "date": "2075-08-10",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timezone": "Europe/London",
+   "moonrise": [
+    "2075-08-10T02:48:00+00:00"
+   ],
+   "moonset": [
+    "2075-08-10T19:12:00+00:00"
+   ],
+   "sunrise": [
+    "2075-08-10T04:38:00+00:00"
+   ],
+   "sunset": [
+    "2075-08-10T19:32:00+00:00"
+   ]
+  },
+  {
+   "place": "London",
+   "date": "2100-12-30",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timezone": "Europe/London",
+   "moonrise": [
+    "2100-12-30T08:12:00+00:00"
+   ],
+   "moonset": [
+    "2100-12-30T14:55:00+00:00"
+   ],
+   "sunrise": [
+    "2100-12-30T08:06:00+00:00"
+   ],
+   "sunset": [
+    "2100-12-30T16:00:00+00:00"
+   ]
+  },
+  {
+   "place": "New York",
+   "date": "1905-07-01",
+   "latitude": 40.7128,
+   "longitude": -74.006,
+   "timezone": "America/New_York",
+   "moonrise": [
+    "1905-07-01T08:42:00+00:00"
+   ],
+   "moonset": [
+    "1905-07-01T23:27:00+00:00"
+   ],
+   "sunrise": [
+    "1905-07-01T09:28:00+00:00"
+   ],
+   "sunset": [
+    "1905-07-02T00:31:00+00:00"
+   ]
+  },
+  {
+   "place": "New York",
+   "date": "1950-02-14",
+   "latitude": 40.7128,
+   "longitude": -74.006,
+   "timezone": "America/New_York",
+   "moonrise": [
+    "1950-02-14T10:52:00+00:00"
+   ],
+   "moonset": [
+    "1950-02-14T19:58:00+00:00"
+   ],
+   "sunrise": [
+    "1950-02-14T11:52:00+00:00"
+   ],
+   "sunset": [
+    "1950-02-14T22:29:00+00:00"
+   ]
+  },
+  {
+   "place": "New York",
+   "date": "1999-12-02",
+   "latitude": 40.7128,
+   "longitude": -74.006,
+   "timezone": "America/New_York",
+   "moonrise": [
+    "1999-12-02T06:42:00+00:00"
+   ],
+   "moonset": [
+    "1999-12-02T19:04:00+00:00"
+   ],
+   "sunrise": [
+    "1999-12-02T12:01:00+00:00"
+   ],
+   "sunset": [
+    "1999-12-02T21:29:00+00:00"
+   ]
+  },
+  {
+   "place": "New York",
+   "date": "2026-01-15",
+   "latitude": 40.7128,
+   "longitude": -74.006,
+   "timezone": "America/New_York",
+   "moonrise": [
+    "2026-01-15T10:07:00+00:00"
+   ],
+   "moonset": [
+    "2026-01-15T18:46:00+00:00"
+   ],
+   "sunrise": [
+    "2026-01-15T12:18:00+00:00"
+   ],
+   "sunset": [
+    "2026-01-15T21:53:00+00:00"
+   ]
+  },
+  {
+   "place": "New York",
+   "date": "2026-03-20",
+   "latitude": 40.7128,
+   "longitude": -74.006,
+   "timezone": "America/New_York",
+   "moonrise": [
+    "2026-03-20T11:32:00+00:00"
+   ],
+   "moonset": [
+    "2026-03-21T01:24:00+00:00"
+   ],
+   "sunrise": [
+    "2026-03-20T10:59:00+00:00"
+   ],
+   "sunset": [
+    "2026-03-20T23:08:00+00:00"
+   ]
+  },
+  {
+   "place": "New York",
+   "date": "2026-06-21",
+   "latitude": 40.7128,
+   "longitude": -74.006,
+   "timezone": "America/New_York",
+   "moonrise": [
+    "2026-06-21T16:50:00+00:00"
+   ],
+   "moonset": [
+    "2026-06-21T04:29:00+00:00"
+   ],
+   "sunrise": [
+    "2026-06-21T09:25:00+00:00"
+   ],
+   "sunset": [
+    "2026-06-22T00:31:00+00:00"
+   ]
+  },
+  {
+   "place": "New York",
+   "date": "2026-09-23",
+   "latitude": 40.7128,
+   "longitude": -74.006,
+   "timezone": "America/New_York",
+   "moonrise": [
+    "2026-09-23T21:27:00+00:00"
+   ],
+   "moonset": [
+    "2026-09-23T07:19:00+00:00"
+   ],
+   "sunrise": [
+    "2026-09-23T10:45:00+00:00"
+   ],
+   "sunset": [
+    "2026-09-23T22:51:00+00:00"
+   ]
+  },
+  {
+   "place": "New York",
+   "date": "2026-11-12",
+   "latitude": 40.7128,
+   "longitude": -74.006,
+   "timezone": "America/New_York",
+   "moonrise": [
+    "2026-11-12T15:05:00+00:00"
+   ],
+   "moonset": [
+    "2026-11-12T23:48:00+00:00"
+   ],
+   "sunrise": [
+    "2026-11-12T11:39:00+00:00"
+   ],
+   "sunset": [
+    "2026-11-12T21:41:00+00:00"
+   ]
+  },
+  {
+   "place": "New York",
+   "date": "2026-12-02",
+   "latitude": 40.7128,
+   "longitude": -74.006,
+   "timezone": "America/New_York",
+   "moonrise": [
+    "2026-12-02T05:36:00+00:00"
+   ],
+   "moonset": [
+    "2026-12-02T17:53:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-02T12:02:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-02T21:29:00+00:00"
+   ]
+  },
+  {
+   "place": "New York",
+   "date": "2026-12-05",
+   "latitude": 40.7128,
+   "longitude": -74.006,
+   "timezone": "America/New_York",
+   "moonrise": [
+    "2026-12-05T08:53:00+00:00"
+   ],
+   "moonset": [
+    "2026-12-05T19:04:00+00:00"
+   ],
+   "sunrise": [
+    "2026-12-05T12:05:00+00:00"
+   ],
+   "sunset": [
+    "2026-12-05T21:29:00+00:00"
+   ]
+  },
+  {
+   "place": "New York",
+   "date": "2075-08-10",
+   "latitude": 40.7128,
+   "longitude": -74.006,
+   "timezone": "America/New_York",
+   "moonrise": [
+    "2075-08-10T08:36:00+00:00"
+   ],
+   "moonset": [
+    "2075-08-10T23:37:00+00:00"
+   ],
+   "sunrise": [
+    "2075-08-10T10:02:00+00:00"
+   ],
+   "sunset": [
+    "2075-08-11T00:00:00+00:00"
+   ]
+  },
+  {
+   "place": "New York",
+   "date": "2100-12-30",
+   "latitude": 40.7128,
+   "longitude": -74.006,
+   "timezone": "America/New_York",
+   "moonrise": [
+    "2100-12-30T12:18:00+00:00"
+   ],
+   "moonset": [
+    "2100-12-30T21:06:00+00:00"
+   ],
+   "sunrise": [
+    "2100-12-30T12:20:00+00:00"
+   ],
+   "sunset": [
+    "2100-12-30T21:38:00+00:00"
+   ]
+  },
+  {
+   "place": "Tromsø",
+   "date": "1905-07-01",
+   "latitude": 69.6492,
+   "longitude": 18.9553,
+   "timezone": "Europe/Oslo",
+   "moonrise": [
+    "1905-06-30T23:16:00+00:00"
+   ],
+   "moonset": [
+    "1905-07-01T20:27:00+00:00"
+   ],
+   "sunrise": [],
+   "sunset": []
+  },
+  {
+   "place": "Tromsø",
+   "date": "1950-02-14",
+   "latitude": 69.6492,
+   "longitude": 18.9553,
+   "timezone": "Europe/Oslo",
+   "moonrise": [],
+   "moonset": [],
+   "sunrise": [
+    "1950-02-14T07:23:00+00:00"
+   ],
+   "sunset": [
+    "1950-02-14T14:36:00+00:00"
+   ]
+  },
+  {
+   "place": "Tromsø",
+   "date": "1999-12-02",
+   "latitude": 69.6492,
+   "longitude": 18.9553,
+   "timezone": "Europe/Oslo",
+   "moonrise": [
+    "1999-12-01T23:55:00+00:00"
+   ],
+   "moonset": [
+    "1999-12-02T12:46:00+00:00"
+   ],
+   "sunrise": [],
+   "sunset": []
+  },
+  {
+   "place": "Tromsø",
+   "date": "2026-01-15",
+   "latitude": 69.6492,
+   "longitude": 18.9553,
+   "timezone": "Europe/Oslo",
+   "moonrise": [],
+   "moonset": [],
+   "sunrise": [
+    "2026-01-15T10:29:00+00:00"
+   ],
+   "sunset": [
+    "2026-01-15T11:19:00+00:00"
+   ]
+  },
+  {
+   "place": "Tromsø",
+   "date": "2026-03-20",
+   "latitude": 69.6492,
+   "longitude": 18.9553,
+   "timezone": "Europe/Oslo",
+   "moonrise": [
+    "2026-03-20T04:09:00+00:00"
+   ],
+   "moonset": [
+    "2026-03-20T20:43:00+00:00"
+   ],
+   "sunrise": [
+    "2026-03-20T04:44:00+00:00"
+   ],
+   "sunset": [
+    "2026-03-20T17:02:00+00:00"
+   ]
+  },
+  {
+   "place": "Tromsø",
+   "date": "2026-06-21",
+   "latitude": 69.6492,
+   "longitude": 18.9553,
+   "timezone": "Europe/Oslo",
+   "moonrise": [
+    "2026-06-21T10:18:00+00:00"
+   ],
+   "moonset": [
+    "2026-06-20T22:37:00+00:00"
+   ],
+   "sunrise": [],
+   "sunset": []
+  },
+  {
+   "place": "Tromsø",
+   "date": "2026-09-23",
+   "latitude": 69.6492,
+   "longitude": 18.9553,
+   "timezone": "Europe/Oslo",
+   "moonrise": [
+    "2026-09-23T17:09:00+00:00"
+   ],
+   "moonset": [],
+   "sunrise": [
+    "2026-09-23T04:28:00+00:00"
+   ],
+   "sunset": [
+    "2026-09-23T16:43:00+00:00"
+   ]
+  },
+  {
+   "place": "Tromsø",
+   "date": "2026-11-12",
+   "latitude": 69.6492,
+   "longitude": 18.9553,
+   "timezone": "Europe/Oslo",
+   "moonrise": [],
+   "moonset": [],
+   "sunrise": [
+    "2026-11-12T08:08:00+00:00"
+   ],
+   "sunset": [
+    "2026-11-12T12:48:00+00:00"
+   ]
+  },
+  {
+   "place": "Tromsø",
+   "date": "2026-12-02",
+   "latitude": 69.6492,
+   "longitude": 18.9553,
+   "timezone": "Europe/Oslo",
+   "moonrise": [],
+   "moonset": [
+    "2026-12-02T11:30:00+00:00"
+   ],
+   "sunrise": [],
+   "sunset": []
+  },
+  {
+   "place": "Tromsø",
+   "date": "2026-12-05",
+   "latitude": 69.6492,
+   "longitude": 18.9553,
+   "timezone": "Europe/Oslo",
+   "moonrise": [
+    "2026-12-05T04:56:00+00:00"
+   ],
+   "moonset": [
+    "2026-12-05T10:02:00+00:00"
+   ],
+   "sunrise": [],
+   "sunset": []
+  },
+  {
+   "place": "Tromsø",
+   "date": "2075-08-10",
+   "latitude": 69.6492,
+   "longitude": 18.9553,
+   "timezone": "Europe/Oslo",
+   "moonrise": [],
+   "moonset": [
+    "2075-08-10T21:47:00+00:00"
+   ],
+   "sunrise": [
+    "2075-08-10T01:20:00+00:00"
+   ],
+   "sunset": [
+    "2075-08-10T20:15:00+00:00"
+   ]
+  },
+  {
+   "place": "Tromsø",
+   "date": "2100-12-30",
+   "latitude": 69.6492,
+   "longitude": 18.9553,
+   "timezone": "Europe/Oslo",
+   "moonrise": [],
+   "moonset": [],
+   "sunrise": [],
+   "sunset": []
+  }
+ ]
+}

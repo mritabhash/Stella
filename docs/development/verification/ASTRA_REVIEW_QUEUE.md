@@ -210,3 +210,16 @@ Astra has begun reviewing. Her first findings are fixed under AR-006 and her wri
 - Limitations: two-digit years, Banglish times (sokal 7ta), Bengali calendar conversion and Muhurta date ranges are not handled. English "7 pm" without minutes is unchanged from before
 - Verify: try more spellings and regional forms; check the night and noon conventions with a native speaker
 - Next action: review with AR-003
+
+## AR-018: Moonrise and moonset difference
+
+- Task, branch: P1-ASTRO-001, claude/p1-astronomy-accuracy, stacked on claude/p1-bengali-numerals
+- Priority: high. Calculation accuracy. Answers your PANCHANG_COMPARISON finding
+- Report: docs/development/verification/MOON_RISE_SET_VALIDATION.md
+- Finding: no defect. Stella uses the standard convention (upper limb, refraction, civil day) and agrees with the US Naval Observatory within 34 s outside the Arctic in 120 cases from 1905 to 2100. Drik publishes the Moon's centre on the true horizon without refraction, within the Panjika day; that reproduces all six Drik times checked (London, Kolkata, Tokyo) within 23 s and explains Tokyo's missing moonrise
+- Change: the Panjika day response adds `event_convention` and `panjika_moon` (INTERFACE_CONTRACTS.md). `events` and the app are unchanged. No offset is added anywhere
+- Files: backend/engine.py, backend/tests/test_moon_rise_set.py (new, 126 tests), scripts/fetch_usno_moon.py (new), docs/development/evaluation/moon_rise_set_usno.json and moon_rise_set_drik.json (new)
+- Tests: 594 backend passed. Breaking each of four convention choices made tests fail
+- Limitations: the convention of printed Bengali Panjikas is unknown; six Drik cases only; elevation not modelled
+- Verify: check the altitude reasoning in the report; compare more Drik days, ideally a printed Panjika
+- Next action: the developer and design owner choose which moon times the Panjika page shows

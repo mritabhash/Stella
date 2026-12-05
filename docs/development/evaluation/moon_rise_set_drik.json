@@ -1,0 +1,9 @@
+{
+ "source": "Drik Panchang day pages, read on 2026-12-05. London from Astra's PANCHANG_COMPARISON review; Kolkata and Tokyo read by Claude.",
+ "note": "Published times are rounded to the minute. A time on the next date belongs to the Panjika day, which runs from sunrise to the next sunrise.",
+ "cases": [
+  {"place": "London", "url": "https://www.drikpanchang.com/panchang/day-panchang.html?date=12/11/2026&geoname-id=2643743", "date": "2026-11-12", "latitude": 51.5074, "longitude": -0.1278, "timezone": "Europe/London", "moonrise": "2026-11-12T11:07", "moonset": "2026-11-12T17:33"},
+  {"place": "Kolkata", "url": "https://www.drikpanchang.com/panchang/day-panchang.html?date=05/12/2026&geoname-id=1275004", "date": "2026-12-05", "latitude": 22.5726, "longitude": 88.3639, "timezone": "Asia/Kolkata", "moonrise": "2026-12-06T03:35", "moonset": "2026-12-05T14:00"},
+  {"place": "Tokyo", "url": "https://www.drikpanchang.com/panchang/day-panchang.html?date=02/12/2026&geoname-id=1850147", "date": "2026-12-02", "latitude": 35.6762, "longitude": 139.6503, "timezone": "Asia/Tokyo", "moonrise": "2026-12-03T00:52", "moonset": "2026-12-02T12:20"}
+ ]
+}
