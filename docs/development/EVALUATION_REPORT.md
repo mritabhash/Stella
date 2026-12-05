@@ -94,3 +94,19 @@ The same script, extended, ran three rounds for each of 1, 3, 5 and 10 users wit
 - **Mixed:** with 10 users sending text, pictures and voice together, calculations stayed under 0.3 s and conversation and pictures under 5.6 s. 1 of 6 voice clips was transcribed.
 
 Not measured: real photographs, pictures late in a long conversation, Bengali speech, recordings longer than 6 seconds and voice output.
+
+## December 5 voice queue (B01-VOICE-001)
+
+The speech model now stays loaded in one worker process, and recordings that arrive while it is busy wait their turn. Up to six are held; more are refused with 429. The same measurement was repeated with the services running 5aa55f7 plus the uncommitted queue, which is committed with this report. Results are in evaluation/capacity_voice_queue.json.
+
+| Users sending voice at once | Transcribed before | Transcribed now | Median time now |
+|---|---|---|---|
+| 1 | 3 of 3, 6.6 s | 3 of 3 | 4.2 s |
+| 3 | 3 of 9 | 9 of 9 | 12.7 s |
+| 5 | 3 of 15 | 15 of 15 | 21.1 s |
+| 10 | 3 of 30 | 18 of 30, 12 refused as the queue was full | 25.2 s |
+
+- With 10 users mixing text, pictures and voice, all 6 recordings were transcribed, against 1 before. The median was 12.9 s. Calculations stayed under 0.4 s and pictures under 7.3 s.
+- Transcription itself takes about 4.2 seconds for a 6-second clip on the CPU. Loading the model took only about 2.6 seconds of the old 6.6, so the waiting time now comes from the queue. Using 8 CPU threads made no difference.
+- The GPU could not be tried, because faster-whisper needs NVIDIA's cuBLAS 12 library, which is not installed.
+- Each transcript still heard 13 of the 14 spoken words.

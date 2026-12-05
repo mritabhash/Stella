@@ -111,3 +111,13 @@ Next action: the developer decides items D1 to D5 in the register before a publi
 - Review: AR-010
 
 Next action: keep the speech model loaded and queue recordings instead of refusing them.
+
+## B01-VOICE-001 checkpoint: voice queue, awaiting review
+
+- Agent: Claude Opus 5.5
+- Branch: claude/voice-queue, stacked on claude/media-capacity
+- Verify: `.venv\Scripts\python.exe -m pytest backend/tests scripts/agents -q`; expected 372 passed
+- Completed: the speech model stays loaded and recordings queue. With five people speaking at once, all recordings were transcribed, against 3 of 15 before.
+- Review: AR-011
+
+Next action: restart the chat service so it uses the new worker.

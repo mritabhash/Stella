@@ -133,3 +133,14 @@ Astra has begun reviewing. The two defects reported so far are fixed under AR-00
 - Tests: 359 Python tests passed. The new tests check that the synthetic picture passes the chat's picture validation and reaches the model
 - Verify: rerun with the command in the script's docstring and `--workloads image voice media`; check the voice finding in the app with two browser tabs
 - Next action: keep the speech model loaded and queue recordings instead of refusing them
+
+## AR-011: Voice queue
+
+- Task, branch: B01-VOICE-001, claude/voice-queue, stacked on claude/media-capacity
+- Priority: medium. It changes the transcribe endpoint's behaviour, which Luna's voice pipeline and the app use
+- Files: backend/speech.py (new), backend/conversation.py (transcribe endpoint), scripts/transcribe_clip.py (`--serve` mode; the one-shot mode still works), backend/tests/test_speech.py
+- Behaviour: recordings wait their turn instead of being refused. Up to six are held, then 429 as before. A worker that stops is restarted (503 for that recording); one that takes over 120 seconds is replaced (504). An unreadable recording still gives 422
+- Safety: each recording carries a number, and a reply with the wrong number is discarded and the worker restarted. A recording whose request is abandoned also restarts the worker, so its transcript can never reach someone else
+- Tests: 372 Python tests passed. Each of 5 deliberately broken guards failed a test. The real worker was also run by hand with the synthesised clip
+- Verify: two browser tabs recording at once should both get transcripts; rerun the measurement with `--workloads voice media`
+- Next action: decide whether to install cuBLAS for transcription on the GPU, and whether the app should say a recording is waiting

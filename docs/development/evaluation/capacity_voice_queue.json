@@ -1,0 +1,380 @@
+{
+ "commit": "5aa55f7",
+ "date": "2026-12-05",
+ "system": "Windows-10-10.0.26300-SP0",
+ "slots": 2,
+ "rounds": 3,
+ "stages": [
+  {
+   "workload": "voice",
+   "users": 1,
+   "seconds": 12.7,
+   "answers_per_minute": 14.2,
+   "histories_correct": true,
+   "voice": {
+    "requests": 3,
+    "answered": 3,
+    "failures": {},
+    "median_reply_characters": 78,
+    "lowest_share_of_words_heard": 0.93,
+    "first_text_s": {
+     "median": 4.2,
+     "p95": 4.32,
+     "max": 4.32
+    },
+    "complete_s": {
+     "median": 4.2,
+     "p95": 4.32,
+     "max": 4.32
+    }
+   }
+  },
+  {
+   "workload": "voice",
+   "users": 3,
+   "seconds": 38.2,
+   "answers_per_minute": 14.1,
+   "histories_correct": true,
+   "voice": {
+    "requests": 9,
+    "answered": 9,
+    "failures": {},
+    "median_reply_characters": 78,
+    "lowest_share_of_words_heard": 0.93,
+    "first_text_s": {
+     "median": 12.71,
+     "p95": 12.81,
+     "max": 12.81
+    },
+    "complete_s": {
+     "median": 12.71,
+     "p95": 12.81,
+     "max": 12.81
+    }
+   }
+  },
+  {
+   "workload": "voice",
+   "users": 5,
+   "seconds": 63.5,
+   "answers_per_minute": 14.2,
+   "histories_correct": true,
+   "voice": {
+    "requests": 15,
+    "answered": 15,
+    "failures": {},
+    "median_reply_characters": 78,
+    "lowest_share_of_words_heard": 0.93,
+    "first_text_s": {
+     "median": 21.09,
+     "p95": 21.22,
+     "max": 21.22
+    },
+    "complete_s": {
+     "median": 21.09,
+     "p95": 21.22,
+     "max": 21.22
+    }
+   }
+  },
+  {
+   "workload": "voice",
+   "users": 10,
+   "seconds": 75.7,
+   "answers_per_minute": 14.3,
+   "histories_correct": true,
+   "voice": {
+    "requests": 30,
+    "answered": 18,
+    "failures": {
+     "429": 12
+    },
+    "median_reply_characters": 78.0,
+    "lowest_share_of_words_heard": 0.93,
+    "first_text_s": {
+     "median": 25.16,
+     "p95": 25.46,
+     "max": 25.46
+    },
+    "complete_s": {
+     "median": 25.16,
+     "p95": 25.46,
+     "max": 25.46
+    }
+   }
+  },
+  {
+   "workload": "media",
+   "users": 1,
+   "seconds": 5.8,
+   "answers_per_minute": 31.2,
+   "histories_correct": true,
+   "model": {
+    "requests": 1,
+    "answered": 1,
+    "failures": {},
+    "median_reply_characters": 135,
+    "first_text_s": {
+     "median": 0.38,
+     "p95": 0.38,
+     "max": 0.38
+    },
+    "complete_s": {
+     "median": 0.89,
+     "p95": 0.89,
+     "max": 0.89
+    }
+   },
+   "image": {
+    "requests": 1,
+    "answered": 1,
+    "failures": {},
+    "median_reply_characters": 117,
+    "first_text_s": {
+     "median": 0.59,
+     "p95": 0.59,
+     "max": 0.59
+    },
+    "complete_s": {
+     "median": 0.7,
+     "p95": 0.7,
+     "max": 0.7
+    }
+   },
+   "voice": {
+    "requests": 1,
+    "answered": 1,
+    "failures": {},
+    "median_reply_characters": 78,
+    "lowest_share_of_words_heard": 0.93,
+    "first_text_s": {
+     "median": 4.17,
+     "p95": 4.17,
+     "max": 4.17
+    },
+    "complete_s": {
+     "median": 4.17,
+     "p95": 4.17,
+     "max": 4.17
+    }
+   }
+  },
+  {
+   "workload": "media",
+   "users": 3,
+   "seconds": 13.2,
+   "answers_per_minute": 40.8,
+   "histories_correct": true,
+   "fast": {
+    "requests": 2,
+    "answered": 2,
+    "failures": {},
+    "median_reply_characters": 212.0,
+    "first_text_s": {
+     "median": 0.03,
+     "p95": 0.03,
+     "max": 0.03
+    },
+    "complete_s": {
+     "median": 0.04,
+     "p95": 0.04,
+     "max": 0.04
+    }
+   },
+   "model": {
+    "requests": 1,
+    "answered": 1,
+    "failures": {},
+    "median_reply_characters": 101,
+    "first_text_s": {
+     "median": 0.49,
+     "p95": 0.49,
+     "max": 0.49
+    },
+    "complete_s": {
+     "median": 1.09,
+     "p95": 1.09,
+     "max": 1.09
+    }
+   },
+   "image": {
+    "requests": 3,
+    "answered": 3,
+    "failures": {},
+    "median_reply_characters": 103,
+    "first_text_s": {
+     "median": 0.63,
+     "p95": 1.16,
+     "max": 1.16
+    },
+    "complete_s": {
+     "median": 0.98,
+     "p95": 1.74,
+     "max": 1.74
+    }
+   },
+   "voice": {
+    "requests": 3,
+    "answered": 3,
+    "failures": {},
+    "median_reply_characters": 78,
+    "lowest_share_of_words_heard": 0.93,
+    "first_text_s": {
+     "median": 7.93,
+     "p95": 11.77,
+     "max": 11.77
+    },
+    "complete_s": {
+     "median": 7.93,
+     "p95": 11.77,
+     "max": 11.77
+    }
+   }
+  },
+  {
+   "workload": "media",
+   "users": 5,
+   "seconds": 14.6,
+   "answers_per_minute": 61.6,
+   "histories_correct": true,
+   "fast": {
+    "requests": 3,
+    "answered": 3,
+    "failures": {},
+    "median_reply_characters": 212,
+    "first_text_s": {
+     "median": 0.02,
+     "p95": 0.1,
+     "max": 0.1
+    },
+    "complete_s": {
+     "median": 0.03,
+     "p95": 0.11,
+     "max": 0.11
+    }
+   },
+   "model": {
+    "requests": 4,
+    "answered": 4,
+    "failures": {},
+    "median_reply_characters": 197.0,
+    "first_text_s": {
+     "median": 0.74,
+     "p95": 0.86,
+     "max": 0.86
+    },
+    "complete_s": {
+     "median": 1.66,
+     "p95": 2.35,
+     "max": 2.35
+    }
+   },
+   "image": {
+    "requests": 5,
+    "answered": 5,
+    "failures": {},
+    "median_reply_characters": 127,
+    "first_text_s": {
+     "median": 2.3,
+     "p95": 4.1,
+     "max": 4.1
+    },
+    "complete_s": {
+     "median": 4.16,
+     "p95": 4.79,
+     "max": 4.79
+    }
+   },
+   "voice": {
+    "requests": 3,
+    "answered": 3,
+    "failures": {},
+    "median_reply_characters": 78,
+    "lowest_share_of_words_heard": 0.93,
+    "first_text_s": {
+     "median": 9.12,
+     "p95": 9.17,
+     "max": 9.17
+    },
+    "complete_s": {
+     "median": 9.12,
+     "p95": 9.17,
+     "max": 9.17
+    }
+   }
+  },
+  {
+   "workload": "media",
+   "users": 10,
+   "seconds": 27.3,
+   "answers_per_minute": 66.0,
+   "histories_correct": true,
+   "fast": {
+    "requests": 6,
+    "answered": 6,
+    "failures": {},
+    "median_reply_characters": 212.0,
+    "first_text_s": {
+     "median": 0.02,
+     "p95": 0.25,
+     "max": 0.25
+    },
+    "complete_s": {
+     "median": 0.04,
+     "p95": 0.32,
+     "max": 0.32
+    }
+   },
+   "model": {
+    "requests": 8,
+    "answered": 8,
+    "failures": {},
+    "median_reply_characters": 172.0,
+    "first_text_s": {
+     "median": 2.53,
+     "p95": 4.13,
+     "max": 4.13
+    },
+    "complete_s": {
+     "median": 4.11,
+     "p95": 4.56,
+     "max": 4.56
+    }
+   },
+   "image": {
+    "requests": 10,
+    "answered": 10,
+    "failures": {},
+    "median_reply_characters": 107.5,
+    "first_text_s": {
+     "median": 4.66,
+     "p95": 6.02,
+     "max": 6.02
+    },
+    "complete_s": {
+     "median": 5.27,
+     "p95": 7.2,
+     "max": 7.2
+    }
+   },
+   "voice": {
+    "requests": 6,
+    "answered": 6,
+    "failures": {},
+    "median_reply_characters": 78.0,
+    "lowest_share_of_words_heard": 0.93,
+    "first_text_s": {
+     "median": 12.85,
+     "p95": 19.29,
+     "max": 19.29
+    },
+    "complete_s": {
+     "median": 12.85,
+     "p95": 19.29,
+     "max": 19.29
+    }
+   }
+  }
+ ],
+ "peak_gpu_memory_mib_all_programs": 6542
+}

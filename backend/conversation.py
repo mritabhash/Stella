@@ -17,7 +17,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
-from . import accounts
+from . import accounts, speech
 from .body_limit import BodyLimit
 from .app import TOKEN, DayRequest, day
 from .chart_chat import birth_reply, place_choices
@@ -316,7 +316,7 @@ async def answer(character, body, x_stella_token):
     return StreamingResponse(tokens(), media_type="text/plain")
 
 
-speech_lock = asyncio.Lock()
+transcriber = speech.Transcriber()
 
 @app.post("/api/characters/stella/transcribe")
 async def transcribe(request: Request, x_stella_token: str = Header(default=""), authorization: str = Header(default="")):
@@ -331,23 +331,16 @@ async def transcribe(request: Request, x_stella_token: str = Header(default=""),
         audio.extend(chunk)
     if not audio:
         raise HTTPException(422)
-    if speech_lock.locked():
+    try:
+        return await transcriber.transcribe(bytes(audio))
+    except speech.Busy:
         raise HTTPException(429)
-    async with speech_lock:
-        root=Path(__file__).resolve().parents[1]
-        proc=await asyncio.create_subprocess_exec(str(root/".ai-venv/Scripts/python.exe"),str(root/"scripts/transcribe_clip.py"),
-            stdin=asyncio.subprocess.PIPE,stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.DEVNULL)
-        try:
-            output,_=await asyncio.wait_for(proc.communicate(audio),120)
-            if proc.returncode:
-                raise HTTPException(422,"Could not transcribe clip")
-            return json.loads(output)
-        except TimeoutError:
-            raise HTTPException(504)
-        finally:
-            if proc.returncode is None:
-                proc.kill()
-                await proc.wait()
+    except speech.Unreadable:
+        raise HTTPException(422,"Could not transcribe clip")
+    except TimeoutError:
+        raise HTTPException(504)
+    except speech.Failed:
+        raise HTTPException(503,"Local transcription unavailable")
 
 
 @app.get("/api/characters/stella/places")

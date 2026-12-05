@@ -29,6 +29,7 @@
 | B01-CAP-001 | Claude; awaiting review at 636e535 on claude/capacity | Simultaneous users and long conversations | 1, 3, 5 and 10 synthetic users answered with private histories; long Bengali conversations no longer fail |
 | R01-LIC-001 | Claude; awaiting review on claude/licences | Licence register for the beta | Every package, model, dataset and asset in use has a recorded licence and source; the decisions only the developer can make are listed in LICENSE_REGISTER.md |
 | B01-CAP-002 | Claude; awaiting review on claude/media-capacity | Pictures and voice under load | 1, 3, 5 and 10 synthetic users send pictures and voice clips; results and failures recorded |
+| B01-VOICE-001 | Claude; awaiting review on claude/voice-queue | Keep the speech model loaded and queue recordings | Recordings that arrive together are all transcribed, in order, by one loaded model; a stopped, stuck or abandoned transcription never answers another recording |
 | B01-UI-001 | Astra | Sign-in, history consent and account screens | Uses the contract in INTERFACE_CONTRACTS.md; the browser stops being the only store for profiles |
 | B01-MEM-001 | Unassigned; start after B01-AUTH-001 is reviewed | Long-term memory notes | User-approved notes can be listed, corrected, deleted and disabled, and never cross users or characters |
 | P1-LANG-001 | Luna | Evaluation fixtures | New held-out Bengali and Banglish cases, independent human scores tracked separately |
