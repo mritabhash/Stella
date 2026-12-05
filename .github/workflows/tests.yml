@@ -1,0 +1,55 @@
+name: Tests
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  tests:
+    # Windows matches the development machine. No model, GPU, secret or private file is used.
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: Install Python packages
+        run: python -m pip install --disable-pip-version-check -r backend/requirements.txt
+      - name: Backend tests
+        run: python -m pytest backend/tests scripts/agents -q
+
+      - name: Install JavaScript packages
+        if: ${{ !cancelled() }}
+        run: npm ci
+      - name: Frontend tests
+        if: ${{ !cancelled() }}
+        run: npm test
+      - name: Add placeholders for the palm reader
+        if: ${{ !cancelled() }}
+        # Its code and model weights are not in the repository. This build checks everything else.
+        run: |
+          folder=ai/third_party/palm-line-reader
+          mkdir -p "$folder/web" "$folder/models"
+          echo 'export class PalmLineSegmenter {}' > "$folder/web/palmLines.js"
+          echo placeholder > "$folder/models/student_fp16.onnx"
+      - name: Frontend build
+        if: ${{ !cancelled() }}
+        run: npm run build
