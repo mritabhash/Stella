@@ -79,3 +79,15 @@ Still open from Astra's review: the account restore drill, an independent Pancha
 - New private file: .runtime/stella-accounts-erased.sqlite, the erasure record. Keep it when restoring, and copy it whenever the database moves to another machine.
 
 Next action: Astra commits the two reports, updates scripts/review_restore_drill.py for the new restore behaviour, then reviews AR-007. No calendar comparison report was found.
+
+## B01-CAP-001 checkpoint: capacity measured, awaiting review
+
+- Agent: Claude Opus 5.5
+- Branch: claude/capacity, stacked on claude/review-fixes-2. Not pushed or merged.
+- Commits: 1e2e5da and 636e535. 1e2e5da alone fails two tests.
+- Verify: `.venv\Scripts\python.exe -m pytest backend/tests scripts/agents -q`; expected 355 passed
+- Completed: up to 10 simultaneous synthetic users, measured with private histories intact. Long Bengali conversations no longer break chat. The start script now runs the model with two slots.
+- Rerun: reserve the GPU and run scripts/measure_capacity.py; its docstring has the command
+- Review: AR-008
+
+Next action: restart the AI services with the updated start script, then measure images and voice under load.

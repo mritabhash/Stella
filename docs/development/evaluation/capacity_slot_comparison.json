@@ -1,0 +1,1268 @@
+{
+ "note": "Measured at f1e7503 with scripts/measure_capacity.py before long conversations were trimmed. Peak GPU memory includes other programs, about 2.8 GiB at idle.",
+ "runs": {
+  "1_slots": {
+   "peak_gpu_memory_mib": 6733,
+   "stages": [
+    {
+     "workload": "fast",
+     "users": 1,
+     "seconds": 0.1,
+     "answers_per_minute": 2402.1,
+     "histories_correct": true,
+     "fast": {
+      "requests": 4,
+      "answered": 4,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.01,
+       "p95": 0.04,
+       "max": 0.04
+      },
+      "complete_s": {
+       "median": 0.02,
+       "p95": 0.05,
+       "max": 0.05
+      }
+     }
+    },
+    {
+     "workload": "fast",
+     "users": 3,
+     "seconds": 0.3,
+     "answers_per_minute": 2822.4,
+     "histories_correct": true,
+     "fast": {
+      "requests": 12,
+      "answered": 12,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.04,
+       "p95": 0.06,
+       "max": 0.06
+      },
+      "complete_s": {
+       "median": 0.06,
+       "p95": 0.09,
+       "max": 0.09
+      }
+     }
+    },
+    {
+     "workload": "fast",
+     "users": 5,
+     "seconds": 0.4,
+     "answers_per_minute": 3394.8,
+     "histories_correct": true,
+     "fast": {
+      "requests": 20,
+      "answered": 20,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.06,
+       "p95": 0.08,
+       "max": 0.08
+      },
+      "complete_s": {
+       "median": 0.08,
+       "p95": 0.12,
+       "max": 0.14
+      }
+     }
+    },
+    {
+     "workload": "fast",
+     "users": 10,
+     "seconds": 0.8,
+     "answers_per_minute": 3163.1,
+     "histories_correct": true,
+     "fast": {
+      "requests": 40,
+      "answered": 40,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.11,
+       "p95": 0.18,
+       "max": 0.18
+      },
+      "complete_s": {
+       "median": 0.18,
+       "p95": 0.25,
+       "max": 0.25
+      }
+     }
+    },
+    {
+     "workload": "model",
+     "users": 1,
+     "seconds": 2.9,
+     "answers_per_minute": 82.0,
+     "histories_correct": true,
+     "model": {
+      "requests": 4,
+      "answered": 4,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.46,
+       "p95": 0.57,
+       "max": 0.57
+      },
+      "complete_s": {
+       "median": 0.73,
+       "p95": 0.89,
+       "max": 0.89
+      }
+     }
+    },
+    {
+     "workload": "model",
+     "users": 3,
+     "seconds": 8.6,
+     "answers_per_minute": 83.9,
+     "histories_correct": true,
+     "model": {
+      "requests": 12,
+      "answered": 12,
+      "failures": {},
+      "first_text_s": {
+       "median": 1.69,
+       "p95": 2.35,
+       "max": 2.35
+      },
+      "complete_s": {
+       "median": 2.12,
+       "p95": 3.03,
+       "max": 3.03
+      }
+     }
+    },
+    {
+     "workload": "model",
+     "users": 5,
+     "seconds": 15.5,
+     "answers_per_minute": 77.5,
+     "histories_correct": true,
+     "model": {
+      "requests": 20,
+      "answered": 20,
+      "failures": {},
+      "first_text_s": {
+       "median": 3.44,
+       "p95": 4.33,
+       "max": 4.42
+      },
+      "complete_s": {
+       "median": 3.64,
+       "p95": 4.44,
+       "max": 4.59
+      }
+     }
+    },
+    {
+     "workload": "model",
+     "users": 10,
+     "seconds": 31.6,
+     "answers_per_minute": 76.0,
+     "histories_correct": true,
+     "model": {
+      "requests": 40,
+      "answered": 40,
+      "failures": {},
+      "first_text_s": {
+       "median": 7.47,
+       "p95": 8.38,
+       "max": 8.68
+      },
+      "complete_s": {
+       "median": 7.75,
+       "p95": 9.06,
+       "max": 9.27
+      }
+     }
+    },
+    {
+     "workload": "mixed",
+     "users": 1,
+     "seconds": 2.3,
+     "answers_per_minute": 105.3,
+     "histories_correct": true,
+     "fast": {
+      "requests": 2,
+      "answered": 2,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.02,
+       "p95": 0.02,
+       "max": 0.02
+      },
+      "complete_s": {
+       "median": 0.03,
+       "p95": 0.04,
+       "max": 0.04
+      }
+     },
+     "model": {
+      "requests": 2,
+      "answered": 2,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.57,
+       "p95": 0.65,
+       "max": 0.65
+      },
+      "complete_s": {
+       "median": 1.11,
+       "p95": 1.54,
+       "max": 1.54
+      }
+     }
+    },
+    {
+     "workload": "mixed",
+     "users": 3,
+     "seconds": 6.0,
+     "answers_per_minute": 120.0,
+     "histories_correct": true,
+     "fast": {
+      "requests": 6,
+      "answered": 6,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.01,
+       "p95": 0.11,
+       "max": 0.11
+      },
+      "complete_s": {
+       "median": 0.02,
+       "p95": 0.15,
+       "max": 0.15
+      }
+     },
+     "model": {
+      "requests": 6,
+      "answered": 6,
+      "failures": {},
+      "first_text_s": {
+       "median": 1.46,
+       "p95": 3.53,
+       "max": 3.53
+      },
+      "complete_s": {
+       "median": 2.46,
+       "p95": 4.09,
+       "max": 4.09
+      }
+     }
+    },
+    {
+     "workload": "mixed",
+     "users": 5,
+     "seconds": 9.7,
+     "answers_per_minute": 123.6,
+     "histories_correct": true,
+     "fast": {
+      "requests": 10,
+      "answered": 10,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.01,
+       "p95": 0.14,
+       "max": 0.14
+      },
+      "complete_s": {
+       "median": 0.02,
+       "p95": 0.2,
+       "max": 0.2
+      }
+     },
+     "model": {
+      "requests": 10,
+      "answered": 10,
+      "failures": {},
+      "first_text_s": {
+       "median": 3.43,
+       "p95": 4.58,
+       "max": 4.58
+      },
+      "complete_s": {
+       "median": 4.02,
+       "p95": 4.85,
+       "max": 4.85
+      }
+     }
+    },
+    {
+     "workload": "mixed",
+     "users": 10,
+     "seconds": 16.5,
+     "answers_per_minute": 145.2,
+     "histories_correct": true,
+     "fast": {
+      "requests": 20,
+      "answered": 20,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.01,
+       "p95": 0.22,
+       "max": 0.24
+      },
+      "complete_s": {
+       "median": 0.02,
+       "p95": 0.33,
+       "max": 0.35
+      }
+     },
+     "model": {
+      "requests": 20,
+      "answered": 20,
+      "failures": {},
+      "first_text_s": {
+       "median": 6.89,
+       "p95": 9.1,
+       "max": 9.28
+      },
+      "complete_s": {
+       "median": 8.03,
+       "p95": 9.56,
+       "max": 9.8
+      }
+     }
+    },
+    {
+     "workload": "long",
+     "users": 1,
+     "seconds": 7.7,
+     "answers_per_minute": 31.2,
+     "histories_correct": true,
+     "model": {
+      "requests": 4,
+      "answered": 4,
+      "failures": {},
+      "median_reply_characters": 757.0,
+      "first_text_s": {
+       "median": 0.29,
+       "p95": 0.35,
+       "max": 0.35
+      },
+      "complete_s": {
+       "median": 1.94,
+       "p95": 3.57,
+       "max": 3.57
+      }
+     }
+    },
+    {
+     "workload": "long",
+     "users": 3,
+     "seconds": 26.2,
+     "answers_per_minute": 27.5,
+     "histories_correct": true,
+     "model": {
+      "requests": 12,
+      "answered": 12,
+      "failures": {},
+      "median_reply_characters": 1327.0,
+      "first_text_s": {
+       "median": 3.99,
+       "p95": 7.61,
+       "max": 7.61
+      },
+      "complete_s": {
+       "median": 5.63,
+       "p95": 10.44,
+       "max": 10.44
+      }
+     }
+    },
+    {
+     "workload": "long",
+     "users": 5,
+     "seconds": 48.3,
+     "answers_per_minute": 24.8,
+     "histories_correct": true,
+     "model": {
+      "requests": 20,
+      "answered": 20,
+      "failures": {},
+      "median_reply_characters": 1314.5,
+      "first_text_s": {
+       "median": 7.9,
+       "p95": 11.17,
+       "max": 11.33
+      },
+      "complete_s": {
+       "median": 11.09,
+       "p95": 14.56,
+       "max": 14.63
+      }
+     }
+    },
+    {
+     "workload": "long",
+     "users": 10,
+     "seconds": 87.2,
+     "answers_per_minute": 27.5,
+     "histories_correct": true,
+     "model": {
+      "requests": 40,
+      "answered": 40,
+      "failures": {},
+      "median_reply_characters": 1310.0,
+      "first_text_s": {
+       "median": 18.81,
+       "p95": 22.28,
+       "max": 23.54
+      },
+      "complete_s": {
+       "median": 20.14,
+       "p95": 25.5,
+       "max": 26.81
+      }
+     }
+    }
+   ]
+  },
+  "2_slots": {
+   "peak_gpu_memory_mib": 7340,
+   "stages": [
+    {
+     "workload": "fast",
+     "users": 1,
+     "seconds": 0.1,
+     "answers_per_minute": 1923.9,
+     "histories_correct": true,
+     "fast": {
+      "requests": 4,
+      "answered": 4,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.01,
+       "p95": 0.06,
+       "max": 0.06
+      },
+      "complete_s": {
+       "median": 0.02,
+       "p95": 0.07,
+       "max": 0.07
+      }
+     }
+    },
+    {
+     "workload": "fast",
+     "users": 3,
+     "seconds": 0.2,
+     "answers_per_minute": 3091.4,
+     "histories_correct": true,
+     "fast": {
+      "requests": 12,
+      "answered": 12,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.04,
+       "p95": 0.06,
+       "max": 0.06
+      },
+      "complete_s": {
+       "median": 0.06,
+       "p95": 0.07,
+       "max": 0.07
+      }
+     }
+    },
+    {
+     "workload": "fast",
+     "users": 5,
+     "seconds": 0.3,
+     "answers_per_minute": 3686.2,
+     "histories_correct": true,
+     "fast": {
+      "requests": 20,
+      "answered": 20,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.06,
+       "p95": 0.07,
+       "max": 0.07
+      },
+      "complete_s": {
+       "median": 0.08,
+       "p95": 0.09,
+       "max": 0.1
+      }
+     }
+    },
+    {
+     "workload": "fast",
+     "users": 10,
+     "seconds": 0.7,
+     "answers_per_minute": 3349.6,
+     "histories_correct": true,
+     "fast": {
+      "requests": 40,
+      "answered": 40,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.11,
+       "p95": 0.16,
+       "max": 0.17
+      },
+      "complete_s": {
+       "median": 0.16,
+       "p95": 0.23,
+       "max": 0.24
+      }
+     }
+    },
+    {
+     "workload": "model",
+     "users": 1,
+     "seconds": 3.8,
+     "answers_per_minute": 62.6,
+     "histories_correct": true,
+     "model": {
+      "requests": 4,
+      "answered": 4,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.36,
+       "p95": 0.75,
+       "max": 0.75
+      },
+      "complete_s": {
+       "median": 0.93,
+       "p95": 1.45,
+       "max": 1.45
+      }
+     }
+    },
+    {
+     "workload": "model",
+     "users": 3,
+     "seconds": 8.1,
+     "answers_per_minute": 88.6,
+     "histories_correct": true,
+     "model": {
+      "requests": 12,
+      "answered": 12,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.92,
+       "p95": 2.38,
+       "max": 2.38
+      },
+      "complete_s": {
+       "median": 1.4,
+       "p95": 3.48,
+       "max": 3.48
+      }
+     }
+    },
+    {
+     "workload": "model",
+     "users": 5,
+     "seconds": 10.1,
+     "answers_per_minute": 118.5,
+     "histories_correct": true,
+     "model": {
+      "requests": 20,
+      "answered": 20,
+      "failures": {},
+      "first_text_s": {
+       "median": 1.9,
+       "p95": 2.76,
+       "max": 3.18
+      },
+      "complete_s": {
+       "median": 2.31,
+       "p95": 3.84,
+       "max": 4.13
+      }
+     }
+    },
+    {
+     "workload": "model",
+     "users": 10,
+     "seconds": 20.6,
+     "answers_per_minute": 116.5,
+     "histories_correct": true,
+     "model": {
+      "requests": 40,
+      "answered": 40,
+      "failures": {},
+      "first_text_s": {
+       "median": 4.44,
+       "p95": 5.73,
+       "max": 6.26
+      },
+      "complete_s": {
+       "median": 4.91,
+       "p95": 6.61,
+       "max": 7.33
+      }
+     }
+    },
+    {
+     "workload": "mixed",
+     "users": 1,
+     "seconds": 2.5,
+     "answers_per_minute": 97.4,
+     "histories_correct": true,
+     "fast": {
+      "requests": 2,
+      "answered": 2,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.02,
+       "p95": 0.02,
+       "max": 0.02
+      },
+      "complete_s": {
+       "median": 0.03,
+       "p95": 0.03,
+       "max": 0.03
+      }
+     },
+     "model": {
+      "requests": 2,
+      "answered": 2,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.67,
+       "p95": 0.83,
+       "max": 0.83
+      },
+      "complete_s": {
+       "median": 1.2,
+       "p95": 1.58,
+       "max": 1.58
+      }
+     }
+    },
+    {
+     "workload": "mixed",
+     "users": 3,
+     "seconds": 4.2,
+     "answers_per_minute": 172.4,
+     "histories_correct": true,
+     "fast": {
+      "requests": 6,
+      "answered": 6,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.01,
+       "p95": 0.05,
+       "max": 0.05
+      },
+      "complete_s": {
+       "median": 0.02,
+       "p95": 0.09,
+       "max": 0.09
+      }
+     },
+     "model": {
+      "requests": 6,
+      "answered": 6,
+      "failures": {},
+      "first_text_s": {
+       "median": 1.2,
+       "p95": 1.4,
+       "max": 1.4
+      },
+      "complete_s": {
+       "median": 2.03,
+       "p95": 2.43,
+       "max": 2.43
+      }
+     }
+    },
+    {
+     "workload": "mixed",
+     "users": 5,
+     "seconds": 6.4,
+     "answers_per_minute": 188.4,
+     "histories_correct": true,
+     "fast": {
+      "requests": 10,
+      "answered": 10,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.01,
+       "p95": 0.08,
+       "max": 0.08
+      },
+      "complete_s": {
+       "median": 0.02,
+       "p95": 0.13,
+       "max": 0.13
+      }
+     },
+     "model": {
+      "requests": 10,
+      "answered": 10,
+      "failures": {},
+      "first_text_s": {
+       "median": 1.94,
+       "p95": 2.79,
+       "max": 2.79
+      },
+      "complete_s": {
+       "median": 2.66,
+       "p95": 4.56,
+       "max": 4.56
+      }
+     }
+    },
+    {
+     "workload": "mixed",
+     "users": 10,
+     "seconds": 13.1,
+     "answers_per_minute": 183.3,
+     "histories_correct": true,
+     "fast": {
+      "requests": 20,
+      "answered": 20,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.01,
+       "p95": 0.19,
+       "max": 0.22
+      },
+      "complete_s": {
+       "median": 0.02,
+       "p95": 0.25,
+       "max": 0.3
+      }
+     },
+     "model": {
+      "requests": 20,
+      "answered": 20,
+      "failures": {},
+      "first_text_s": {
+       "median": 4.68,
+       "p95": 7.13,
+       "max": 7.17
+      },
+      "complete_s": {
+       "median": 5.41,
+       "p95": 8.31,
+       "max": 8.49
+      }
+     }
+    },
+    {
+     "workload": "long",
+     "users": 1,
+     "seconds": 7.9,
+     "answers_per_minute": 30.6,
+     "histories_correct": true,
+     "model": {
+      "requests": 4,
+      "answered": 4,
+      "failures": {},
+      "median_reply_characters": 785.0,
+      "first_text_s": {
+       "median": 0.31,
+       "p95": 0.36,
+       "max": 0.36
+      },
+      "complete_s": {
+       "median": 1.96,
+       "p95": 3.62,
+       "max": 3.62
+      }
+     }
+    },
+    {
+     "workload": "long",
+     "users": 3,
+     "seconds": 15.1,
+     "answers_per_minute": 47.6,
+     "histories_correct": true,
+     "model": {
+      "requests": 12,
+      "answered": 12,
+      "failures": {},
+      "median_reply_characters": 757.0,
+      "first_text_s": {
+       "median": 0.57,
+       "p95": 5.1,
+       "max": 5.1
+      },
+      "complete_s": {
+       "median": 4.5,
+       "p95": 8.85,
+       "max": 8.85
+      }
+     }
+    },
+    {
+     "workload": "long",
+     "users": 5,
+     "seconds": 28.3,
+     "answers_per_minute": 42.4,
+     "histories_correct": true,
+     "model": {
+      "requests": 20,
+      "answered": 20,
+      "failures": {},
+      "median_reply_characters": 1304.5,
+      "first_text_s": {
+       "median": 3.55,
+       "p95": 7.81,
+       "max": 10.13
+      },
+      "complete_s": {
+       "median": 5.75,
+       "p95": 12.06,
+       "max": 14.22
+      }
+     }
+    },
+    {
+     "workload": "long",
+     "users": 10,
+     "seconds": 57.0,
+     "answers_per_minute": 42.1,
+     "histories_correct": true,
+     "model": {
+      "requests": 40,
+      "answered": 40,
+      "failures": {},
+      "median_reply_characters": 1301.5,
+      "first_text_s": {
+       "median": 10.54,
+       "p95": 14.86,
+       "max": 17.45
+      },
+      "complete_s": {
+       "median": 14.22,
+       "p95": 18.37,
+       "max": 21.6
+      }
+     }
+    }
+   ]
+  },
+  "4_slots": {
+   "peak_gpu_memory_mib": 7766,
+   "stages": [
+    {
+     "workload": "fast",
+     "users": 1,
+     "seconds": 0.1,
+     "answers_per_minute": 1836.5,
+     "histories_correct": true,
+     "fast": {
+      "requests": 4,
+      "answered": 4,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.01,
+       "p95": 0.06,
+       "max": 0.06
+      },
+      "complete_s": {
+       "median": 0.02,
+       "p95": 0.06,
+       "max": 0.06
+      }
+     }
+    },
+    {
+     "workload": "fast",
+     "users": 3,
+     "seconds": 0.2,
+     "answers_per_minute": 3153.2,
+     "histories_correct": true,
+     "fast": {
+      "requests": 12,
+      "answered": 12,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.04,
+       "p95": 0.06,
+       "max": 0.06
+      },
+      "complete_s": {
+       "median": 0.05,
+       "p95": 0.08,
+       "max": 0.08
+      }
+     }
+    },
+    {
+     "workload": "fast",
+     "users": 5,
+     "seconds": 0.4,
+     "answers_per_minute": 3055.8,
+     "histories_correct": true,
+     "fast": {
+      "requests": 20,
+      "answered": 20,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.06,
+       "p95": 0.13,
+       "max": 0.13
+      },
+      "complete_s": {
+       "median": 0.08,
+       "p95": 0.15,
+       "max": 0.16
+      }
+     }
+    },
+    {
+     "workload": "fast",
+     "users": 10,
+     "seconds": 0.7,
+     "answers_per_minute": 3485.2,
+     "histories_correct": true,
+     "fast": {
+      "requests": 40,
+      "answered": 40,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.11,
+       "p95": 0.16,
+       "max": 0.17
+      },
+      "complete_s": {
+       "median": 0.16,
+       "p95": 0.22,
+       "max": 0.25
+      }
+     }
+    },
+    {
+     "workload": "model",
+     "users": 1,
+     "seconds": 3.4,
+     "answers_per_minute": 70.2,
+     "histories_correct": true,
+     "model": {
+      "requests": 4,
+      "answered": 4,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.36,
+       "p95": 0.65,
+       "max": 0.65
+      },
+      "complete_s": {
+       "median": 0.67,
+       "p95": 1.62,
+       "max": 1.62
+      }
+     }
+    },
+    {
+     "workload": "model",
+     "users": 3,
+     "seconds": 8.3,
+     "answers_per_minute": 86.3,
+     "histories_correct": true,
+     "model": {
+      "requests": 12,
+      "answered": 12,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.63,
+       "p95": 2.86,
+       "max": 2.86
+      },
+      "complete_s": {
+       "median": 1.46,
+       "p95": 3.91,
+       "max": 3.91
+      }
+     }
+    },
+    {
+     "workload": "model",
+     "users": 5,
+     "seconds": 13.1,
+     "answers_per_minute": 91.4,
+     "histories_correct": true,
+     "model": {
+      "requests": 20,
+      "answered": 20,
+      "failures": {},
+      "first_text_s": {
+       "median": 1.22,
+       "p95": 4.82,
+       "max": 4.84
+      },
+      "complete_s": {
+       "median": 2.52,
+       "p95": 5.4,
+       "max": 6.73
+      }
+     }
+    },
+    {
+     "workload": "model",
+     "users": 10,
+     "seconds": 16.8,
+     "answers_per_minute": 142.9,
+     "histories_correct": true,
+     "model": {
+      "requests": 40,
+      "answered": 40,
+      "failures": {},
+      "first_text_s": {
+       "median": 3.05,
+       "p95": 4.02,
+       "max": 4.13
+      },
+      "complete_s": {
+       "median": 3.66,
+       "p95": 6.43,
+       "max": 7.6
+      }
+     }
+    },
+    {
+     "workload": "mixed",
+     "users": 1,
+     "seconds": 1.6,
+     "answers_per_minute": 151.8,
+     "histories_correct": true,
+     "fast": {
+      "requests": 2,
+      "answered": 2,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.01,
+       "p95": 0.02,
+       "max": 0.02
+      },
+      "complete_s": {
+       "median": 0.02,
+       "p95": 0.03,
+       "max": 0.03
+      }
+     },
+     "model": {
+      "requests": 2,
+      "answered": 2,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.27,
+       "p95": 0.3,
+       "max": 0.3
+      },
+      "complete_s": {
+       "median": 0.77,
+       "p95": 0.95,
+       "max": 0.95
+      }
+     }
+    },
+    {
+     "workload": "mixed",
+     "users": 3,
+     "seconds": 7.5,
+     "answers_per_minute": 96.5,
+     "histories_correct": true,
+     "fast": {
+      "requests": 6,
+      "answered": 6,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.01,
+       "p95": 0.07,
+       "max": 0.07
+      },
+      "complete_s": {
+       "median": 0.02,
+       "p95": 0.09,
+       "max": 0.09
+      }
+     },
+     "model": {
+      "requests": 6,
+      "answered": 6,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.56,
+       "p95": 2.47,
+       "max": 2.47
+      },
+      "complete_s": {
+       "median": 3.0,
+       "p95": 6.25,
+       "max": 6.25
+      }
+     }
+    },
+    {
+     "workload": "mixed",
+     "users": 5,
+     "seconds": 5.5,
+     "answers_per_minute": 216.8,
+     "histories_correct": true,
+     "fast": {
+      "requests": 10,
+      "answered": 10,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.01,
+       "p95": 0.08,
+       "max": 0.08
+      },
+      "complete_s": {
+       "median": 0.02,
+       "p95": 0.15,
+       "max": 0.15
+      }
+     },
+     "model": {
+      "requests": 10,
+      "answered": 10,
+      "failures": {},
+      "first_text_s": {
+       "median": 1.11,
+       "p95": 2.59,
+       "max": 2.59
+      },
+      "complete_s": {
+       "median": 2.22,
+       "p95": 3.55,
+       "max": 3.55
+      }
+     }
+    },
+    {
+     "workload": "mixed",
+     "users": 10,
+     "seconds": 12.1,
+     "answers_per_minute": 198.7,
+     "histories_correct": true,
+     "fast": {
+      "requests": 20,
+      "answered": 20,
+      "failures": {},
+      "first_text_s": {
+       "median": 0.02,
+       "p95": 0.33,
+       "max": 0.5
+      },
+      "complete_s": {
+       "median": 0.03,
+       "p95": 0.51,
+       "max": 0.58
+      }
+     },
+     "model": {
+      "requests": 20,
+      "answered": 20,
+      "failures": {},
+      "first_text_s": {
+       "median": 3.75,
+       "p95": 5.21,
+       "max": 5.34
+      },
+      "complete_s": {
+       "median": 4.48,
+       "p95": 6.6,
+       "max": 7.17
+      }
+     }
+    },
+    {
+     "workload": "long",
+     "users": 1,
+     "seconds": 8.1,
+     "answers_per_minute": 29.6,
+     "histories_correct": true,
+     "model": {
+      "requests": 4,
+      "answered": 4,
+      "failures": {},
+      "median_reply_characters": 776.5,
+      "first_text_s": {
+       "median": 0.3,
+       "p95": 0.4,
+       "max": 0.4
+      },
+      "complete_s": {
+       "median": 2.02,
+       "p95": 3.7,
+       "max": 3.7
+      }
+     }
+    },
+    {
+     "workload": "long",
+     "users": 3,
+     "seconds": 13.7,
+     "answers_per_minute": 52.7,
+     "histories_correct": true,
+     "model": {
+      "requests": 12,
+      "answered": 12,
+      "failures": {},
+      "median_reply_characters": 809.5,
+      "first_text_s": {
+       "median": 0.51,
+       "p95": 0.76,
+       "max": 0.76
+      },
+      "complete_s": {
+       "median": 3.34,
+       "p95": 6.37,
+       "max": 6.37
+      }
+     }
+    },
+    {
+     "workload": "long",
+     "users": 5,
+     "seconds": 26.0,
+     "answers_per_minute": 46.2,
+     "histories_correct": true,
+     "model": {
+      "requests": 20,
+      "answered": 20,
+      "failures": {},
+      "median_reply_characters": 773.0,
+      "first_text_s": {
+       "median": 0.79,
+       "p95": 6.28,
+       "max": 9.61
+      },
+      "complete_s": {
+       "median": 4.48,
+       "p95": 13.61,
+       "max": 16.39
+      }
+     }
+    },
+    {
+     "workload": "long",
+     "users": 10,
+     "seconds": 46.0,
+     "answers_per_minute": 52.2,
+     "histories_correct": true,
+     "model": {
+      "requests": 40,
+      "answered": 40,
+      "failures": {},
+      "median_reply_characters": 1319.0,
+      "first_text_s": {
+       "median": 7.4,
+       "p95": 13.99,
+       "max": 14.3
+      },
+      "complete_s": {
+       "median": 8.39,
+       "p95": 19.43,
+       "max": 21.41
+      }
+     }
+    }
+   ]
+  }
+ }
+}

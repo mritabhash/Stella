@@ -99,3 +99,17 @@ Astra has begun reviewing. The two defects reported so far are fixed under AR-00
 - Limitations: listed under restoring accounts in KNOWN_ISSUES.md
 - Verify: rerun the restore drill; check the new Bengali sentences; decide whether the erasure record is durable enough for the beta
 - scripts/review_restore_drill.py expects the deleted conversation to return, so it will now fail at that check
+
+## AR-008: Long conversations and simultaneous users
+
+- Task, branch, commit: B01-CAP-001, claude/capacity, 1e2e5da and 636e535
+- Priority: medium
+- Subsystem and files: backend/chat_quality.py (`fit_history`), backend/conversation.py, scripts/start_ai_services.ps1, scripts/measure_capacity.py
+- Implemented: long conversations are trimmed to fit the model; a refused message gets the existing “too long” message instead of “unavailable”; the model writes two replies at once; a repeatable capacity measurement
+- Decision: see "Two replies at once" in DECISION_LOG.md
+- Reason for review: it changes what the model sees and how the model server starts. Luna maintains the start script
+- Tests: 355 Python tests passed; each of 7 deliberately broken checks failed a test; results in EVALUATION_REPORT.md
+- Note: 1e2e5da was committed with two failing tests, corrected in 636e535. Review them together
+- Limitations: listed under long conversations in KNOWN_ISSUES.md
+- Verify: send an image in a long conversation; restart services with the new start script and check GPU memory
+- Next action: review, then measure images and voice under load

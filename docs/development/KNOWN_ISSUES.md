@@ -35,3 +35,5 @@ City wording (REVIEW-FIX-001):
 - Stella now asks again for some clear requests, such as “my aunt in Kolkata”, because an unfamiliar word beside a city might change which place is meant.
 
 Named days (REVIEW-FIX-002): Stella recognises common English and Bengali festival and occasion names. Others, such as দোলপূর্ণিমা, can still get a definition of the term in Bengali. She cannot look up festival dates, so she asks for the date.
+
+Long conversations (B01-CAP-001): when a conversation is too long for the model, Stella answers from its latest turns and silently leaves out the oldest ones. The token count is an estimate; if the model still refuses, the user is told the message is too long. Images are given a fixed allowance that was not measured.

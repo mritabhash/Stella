@@ -56,3 +56,22 @@ Astra reported a consent race and a wrong-city fallback. Both were reproduced be
 ## December 5 fixes after Astra's written reports (REVIEW-FIX-002)
 
 At 4f94d9c, 345 Python tests (343 backend, 2 coordination) passed. Twenty deliberate faults were tried. Three first went unnoticed, tests were added, and all 20 now cause a failure. The passage corrections were checked against the saved copy of the IMD page. The held-out retrieval questions gave the same four misses as before. No live browser, live model or GitHub run was made for this commit.
+
+## December 5 simultaneous users (B01-CAP-001)
+
+scripts/measure_capacity.py started its own model and chat services on loopback with a temporary account database. Synthetic users signed in, saved a profile, turned history on and asked four questions each. Each user asked again as soon as an answer ended, which is harsher than real use. The model was Qwen3-VL-4B Q4_K_M through llama.cpp b12939 (Vulkan) on the RTX 5060, writing two replies at once. Results at 636e535 are in evaluation/capacity_2_slots.json.
+
+| Users at once | Calculations and definitions, slowest 5% complete | Conversation, median time to first text | Long answers in a long conversation, median time to first text | Long answers, slowest 5% complete |
+|---|---|---|---|---|
+| 1 | 0.08 s | 0.42 s | 0.42 s | 3.6 s |
+| 3 | 0.10 s | 0.77 s | 0.67 s | 8.2 s |
+| 5 | 0.13 s | 1.9 s | 5.0 s | 9.4 s |
+| 10 | 0.22 s | 4.0 s | 10.7 s | 18.1 s |
+
+All 272 requests were answered, and every saved history held exactly its own user's questions. Peak GPU memory was 6.4 GiB of 8 GiB, including other programs on the machine.
+
+Before the change, the model wrote one reply at a time. At 10 users, the median time to first text for long answers was 18.8 seconds, against 10.5 with two at once and 7.4 with four. Four slots used 7.6 GiB, too close to the card's limit with other programs running. See evaluation/capacity_slot_comparison.json.
+
+A Bengali conversation needs about five times as many model tokens per character as an English one. Before the fix, Bengali conversations above about 8,000 characters failed with “Stella's local model is unavailable” on every later turn. With the oldest turns left out, conversations of seven messages of up to 2,390 characters each were answered. The estimate was compared with the model's own token count for English, Bengali, Banglish, Bengali numerals and emoji.
+
+Not measured: images, voice transcription, Rhea, the calculation service on port 8001, real network conditions and hours-long use. The model's reply quality under load was not reviewed.

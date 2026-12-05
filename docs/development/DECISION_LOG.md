@@ -43,3 +43,13 @@ Decision: follow Astra's beta decision to restore with history off and keep a du
 Alternative: editing each backup after every deletion would fail for copies stored elsewhere.
 
 Consequences: losing the erasure record weakens the guarantee, so it must be kept apart from the backups and never replaced by an older copy.
+
+## Two replies at once (provisional, B01-CAP-001)
+
+Problem: with one reply at a time, the tenth simultaneous user waited about 19 seconds for long answers.
+
+Decision: run the model with two slots and 8192 tokens of context, so each conversation keeps 4096 tokens.
+
+Reason: it nearly halved waiting at 10 users and added about 0.6 GiB of GPU memory. Four slots helped more but left too little memory for images and other programs.
+
+Revisit when images are measured under load, or on a card with more memory.
