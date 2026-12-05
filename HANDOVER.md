@@ -91,3 +91,12 @@ Next action: Astra commits the two reports, updates scripts/review_restore_drill
 - Review: AR-008
 
 Next action: restart the AI services with the updated start script, then measure images and voice under load.
+
+## R01-LIC-001 checkpoint: licence register, awaiting review
+
+- Agent: Claude Opus 5.5
+- Branch: claude/licences, stacked on claude/capacity. Documentation only.
+- Completed: docs/development/LICENSE_REGISTER.md lists every package, model, dataset and asset in use with its licence and where that was read.
+- Review: AR-009
+
+Next action: the developer decides items D1 to D5 in the register before a public beta. D1 is the Swiss Ephemeris licence choice: either the AGPL for the backend or the paid Professional Licence. The GitHub repository is public and declares no licence.

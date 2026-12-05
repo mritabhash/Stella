@@ -113,3 +113,13 @@ Astra has begun reviewing. The two defects reported so far are fixed under AR-00
 - Limitations: listed under long conversations in KNOWN_ISSUES.md
 - Verify: send an image in a long conversation; restart services with the new start script and check GPU memory
 - Next action: review, then measure images and voice under load
+
+## AR-009: Licence register
+
+- Task, branch: R01-LIC-001, claude/licences
+- Priority: medium, but it blocks a public beta
+- Files: docs/development/LICENSE_REGISTER.md only. No code changed
+- Implemented: licences of 28 app packages, 131 AI-environment packages, 187 npm packages, the model weights, runtimes and datasets, each with where it was read
+- Needs the developer: D1 to D5 in the register. D1, choosing the AGPL or the Swiss Ephemeris Professional Licence, is the main one. D2, the palm model's training photos, is the next
+- Verify: rerun the two commands at the end of the register; check the Swiss Ephemeris and GeoNames terms against their own sites; check the Google Fonts licences, which were not checked
+- Next action: the developer decides D1 to D5
