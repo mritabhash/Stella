@@ -23,7 +23,7 @@ from .app import TOKEN, DayRequest, day
 from .chart_chat import birth_reply, place_choices
 from .consultation import BirthProfile, ConsultationState, consult, matching_place
 from .places import clean, familiar_cities, is_country, stands_alone
-from .chat_quality import repetition_start, system_instruction
+from .chat_quality import REPLY_TOKENS, fit_history, repetition_start, system_instruction
 from .answer_verification import verified_chunks
 from .panjika_glossary import glossary_reply
 from .planner import resolve_plan, explicit_plan, named_subject, requested_relation
@@ -281,9 +281,10 @@ async def answer(character, body, x_stella_token):
         return StreamingResponse(iter([prompt]),media_type="text/plain")
     instruction = system_instruction(body.language,question)
     history = [m.model_dump() for m in body.messages if m.role=="user" or repetition_start(m.content) is None]
+    history = fit_history(history, instruction, bool(image))
     client = httpx.AsyncClient(timeout=60, trust_env=False)
     payload = {"messages": [{"role": "system", "content": instruction}] + history,
-               "stream": True, "max_tokens": 320, "temperature": 0.7,"repeat_penalty":1.1}
+               "stream": True, "max_tokens": REPLY_TOKENS, "temperature": 0.7,"repeat_penalty":1.1}
     try:
         if image:
             payload["messages"][-1]["content"]=[{"type":"text","text":question},{"type":"image_url","image_url":{"url":image}}]
@@ -292,8 +293,10 @@ async def answer(character, body, x_stella_token):
                                    headers={"Authorization": "Bearer " + TOKEN})
         upstream = await client.send(req, stream=True)
         upstream.raise_for_status()
-    except httpx.HTTPError:
+    except httpx.HTTPError as error:
         await client.aclose()
+        if isinstance(error, httpx.HTTPStatusError) and error.response.status_code == 400:
+            raise HTTPException(422, "This message is too long for Stella. Please send a shorter one.")
         raise HTTPException(503, "Stella’s local model is unavailable.")
 
     async def model_deltas():
