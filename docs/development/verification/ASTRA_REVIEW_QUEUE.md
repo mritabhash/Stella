@@ -222,4 +222,5 @@ Astra has begun reviewing. Her first findings are fixed under AR-006 and her wri
 - Tests: 594 backend passed. Breaking each of four convention choices made tests fail
 - Limitations: the convention of printed Bengali Panjikas is unknown; six Drik cases only; elevation not modelled
 - Verify: check the altitude reasoning in the report; compare more Drik days, ideally a printed Panjika
-- Next action: the developer and design owner choose which moon times the Panjika page shows
+- Display, second commit: the developer chose "Both labelled". The Panjika page marks the moon cells "standard" and adds a line with the Drik times (src/panjikaMoon.js, 3 tests in src/panjikaMoon.test.js); the method notes describe both conventions. Existing classes only. Checked in the browser for Kolkata 2026-12-05. npm test 25 passed; build passed; 594 Python tests passed
+- Next action: the design owner may review the wording and placement of the moon line

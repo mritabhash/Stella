@@ -54,4 +54,4 @@ Stella's times are correct under the standard astronomical convention. Drik Panc
 
 ## Decision for the developer and Astra
 
-The app still shows the standard times. `panjika_moon` is returned but not displayed. Choose which the Panjika page shows, or both with labels. Changing the display is an interface change.
+The developer chose to show both, labelled. The moon cells are marked "standard"; a line below them gives the Drik moonrise and moonset, with the date when the event falls after midnight. The method notes describe both conventions. Times are shown to the minute as the browser formats them (truncated, not rounded), so Kolkata's 2026-12-05 Drik moonset shows as 13:59 where Drik Panchang prints 14:00. The seconds agree within the tested 45 seconds.

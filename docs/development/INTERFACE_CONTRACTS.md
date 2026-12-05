@@ -51,4 +51,4 @@ Validation errors contain type, location and message, without the submitted valu
 - `event_convention`: a sentence describing how `events` are defined (upper limb, standard refraction, civil day).
 - `panjika_moon`: `null` when the place has no sunrise that day, otherwise `{moonrise, moonset, day_start, day_end, convention}`. Times are ISO 8601 in the place's time zone, and `moonrise` or `moonset` is `null` when it does not happen inside the Panjika day. The day runs from sunrise to the next sunrise, so a time may carry the next date. The convention is the Moon's centre on the true horizon without refraction, which reproduces Drik Panchang's published times.
 
-The app does not display `panjika_moon` yet. Which times to show is a decision for the developer and the design owner.
+The Panjika page shows both, labelled (the developer's decision): the moon cells are marked "standard" and a line below gives the Drik times from `panjika_moon` (src/panjikaMoon.js).

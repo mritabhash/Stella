@@ -190,4 +190,6 @@ Next action: investigate the moonrise and moonset difference Astra measured (4 t
 - Completed: Astra's 4 to 8 minute difference is a difference of convention, not an error. Stella matches the US Naval Observatory; Drik's convention is now also returned as `panjika_moon`. Report: docs/development/verification/MOON_RISE_SET_VALIDATION.md
 - Review: AR-018
 
-Next action: the developer chooses which moon times to show; then the remaining Priority Zero items (artwork rights register, GeoNames credits, capability registry).
+- Display (developer's decision, "Both labelled"): the Panjika page labels the moon cells "standard" and adds a line with the Drik moonrise and moonset, dated when after midnight. The method notes explain both conventions. Existing classes only; no style changes. Checked in the browser for Kolkata 2026-12-05: standard 02:36 and 14:03, Drik 6 Dec 03:35 and 13:59. src/panjikaMoon.test.js: 3 tests.
+
+Next action: the design owner may want to review the wording and placement of the moon line; then the remaining Priority Zero items (artwork rights register, GeoNames credits, capability registry).
