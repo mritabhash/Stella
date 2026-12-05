@@ -1,6 +1,6 @@
 # LICENSE REGISTER
 
-Checked 2026-12-05 by Claude (task R01-LIC-001) on branch `claude/licences`. This register records the licence each component declares and where that was read. It is not legal advice. Items marked **decision** need the developer, and possibly a lawyer, before a public beta or any distribution.
+Checked 2026-12-05 by Claude (task R01-LIC-001) on branch `claude/licences`, and corrected the same day for Astra's AR-009 and AR-014 findings (task R01-LIC-003, branch `claude/p0-licence-corrections`). This register records the licence each component declares and where that was read. It is not legal advice. Items marked **decision** need the developer, and possibly a lawyer, before a public beta or any distribution.
 
 How it was gathered: installed package metadata in `.venv` and `.ai-venv` (`importlib.metadata`, the `License-Expression` field or licence classifiers), `package-lock.json` licence fields, the GitHub licence API for upstream repositories, the Hugging Face model API (`cardData.license`) for model weights, and the licence and README files kept beside the data in this repository.
 
@@ -8,7 +8,8 @@ How it was gathered: installed package metadata in `.venv` and `.ai-venv` (`impo
 
 | # | Item | What the sources say | What is needed |
 |---|---|---|---|
-| D1 | **Swiss Ephemeris and pyswisseph** | `backend/ephe/LICENSE` (aloistr/swisseph at commit 2358368) offers two licences: the GNU AGPL or the paid Swiss Ephemeris Professional Licence. The developer must choose one before distributing software. Under the AGPL, the whole project must be under the AGPL or a compatible licence. pyswisseph 2.10.3.2 declares AGPL-3.0 (package metadata and the astrorigin/pyswisseph GitHub licence). | **Decision:** choose either (a) the AGPL for Stella's backend, which means offering the corresponding source to the service's network users, or (b) buying the Professional Licence (an expense). The GitHub repository mritabhash/Stella is public but currently declares **no licence**, and `package.json` is marked private, so neither choice has been made. |
+| D1a | **Swiss Ephemeris (the C library and the `.se1` files)** | `backend/ephe/LICENSE` (aloistr/swisseph at commit 2358368) offers two licences: the GNU AGPL or the paid Swiss Ephemeris Professional Licence. The developer must choose one before distributing software. | **Decision:** the AGPL, or the Professional Licence (an expense). |
+| D1b | **pyswisseph, the Python wrapper** | A separate work with its own licence. pyswisseph 2.10.3.2 declares only AGPL-3.0: the classifier in its installed metadata, `pyswisseph-2.10.3.2.dist-info/LICENSE.txt`, and the "Licensing" section of the astrorigin/pyswisseph README, which says the package "adopts" AGPL-3.0 and that only the bundled swisseph library is dual-licensed. No commercial alternative for the wrapper is offered in those sources. | **Decision, linked to D1a:** buying the Professional Licence for the library would not by itself relicense the wrapper. Keeping pyswisseph means meeting the AGPL for it; otherwise ask its author for other terms or replace it with a binding under compatible terms. Ask a lawyer before relying on this reading. Under the AGPL, users who interact with the service over a network must be offered its corresponding source. The GitHub repository mritabhash/Stella is public but declares **no licence**, and `package.json` is marked private, so no choice has been made. Putting the calculations behind an API does not, by itself, remove these obligations. |
 | D2 | **Palm-line model training data** | The code and weights are MIT (samuelwbarber/palm-line-reader, GitHub licence API and README). The README says the training labels were made from a few thousand palm photos scraped from r/PalmReading. The MIT licence covers the author's work. It says nothing about the rights to those photos or the people in them. | **Decision:** whether to ship this model in a public beta given its training-data provenance. The code and weights are untracked in `ai/third_party` and are not in the GitHub repository. |
 | D3 | **Fonts from Google's servers** | `src/style.css`, `src/collage.css` and `src/rhea/style.css` load six families from `fonts.googleapis.com`. All six are under the SIL Open Font License 1.1, and none reserves its name (see Fonts below). The licence allows use, self-hosting and redistribution, including with software, provided the fonts are not sold on their own. | **Decision:** whether to keep the remote fonts. Every visitor's browser contacts Google, which may need a privacy-notice line. Self-hosting is permitted by the licence. Changing the stylesheet is an interface change outside this task. |
 | D4 | **Artwork** | `public/` is untracked. `public/art-catalog.html` says the environment art was made with the built-in image generation tool. `docs/ai/CHARACTER_ASSET_MANIFEST.json` records the chibi sheet as a "User-supplied approved chibi expression sheet". No licence or terms of use is recorded for either. | **Decision:** record the terms that apply to the generated images and confirm the rights to the supplied character sheet. |
@@ -20,7 +21,8 @@ How it was gathered: installed package metadata in `.venv` and `.ai-venv` (`impo
 
 | Component | Version / revision | Licence | Source checked |
 |---|---|---|---|
-| pyswisseph | 2.10.3.2 | AGPL-3.0 | package metadata; GitHub astrorigin/pyswisseph |
+| pyswisseph (wrapper code) | 2.10.3.2 | AGPL-3.0 only (D1b) | installed `LICENSE.txt` and classifier; astrorigin/pyswisseph README "Licensing" |
+| Swiss Ephemeris C library, compiled into pyswisseph | as bundled in pyswisseph 2.10.3.2 | AGPL or Swiss Ephemeris Professional (D1a) | astrorigin/pyswisseph README, which refers to `libswe/LICENSE` |
 | Swiss Ephemeris files `sepl_18.se1`, `semo_18.se1` | aloistr/swisseph 2358368, SHA-256 in `backend/ephe/manifest.json` | AGPL or Swiss Ephemeris Professional (D1) | `backend/ephe/LICENSE` |
 | GeoNames cities500 via geonamescache | 3.0.2 | data CC BY 4.0 (D5); package MIT | `backend/geodata/README.md`; GitHub yaph/geonamescache |
 | GeoNames `admin1CodesASCII.txt` | SHA-256 in `backend/geodata/README.md` | CC BY 4.0 | same |
@@ -46,7 +48,7 @@ Read on 2026-12-05 from each family's `METADATA.pb` and `OFL.txt` in the google/
 | Family | Designer | Licence | Reserved font name | Upstream |
 |---|---|---|---|---|
 | Cormorant Garamond | Christian Thalmann | OFL 1.1 | none | github.com/googlefonts/Cormorant |
-| Inter | Rasmus Andersson | OFL 1.1 | none | github.com/googlefonts/inter |
+| Inter | Rasmus Andersson | OFL 1.1 | none | github.com/rsms/inter, the project named in the copyright line of Google's `OFL.txt` ("The Inter Project Authors (https://github.com/rsms/inter)"). Google's `METADATA.pb` points to its own copy, github.com/googlefonts/inter. |
 | Noto Sans Bengali | Google | OFL 1.1 | none | github.com/notofonts/bengali |
 | Caveat | Impallari Type | OFL 1.1 | none | github.com/googlefonts/caveat |
 | DM Sans | Colophon Foundry | OFL 1.1 | none | github.com/googlefonts/dm-fonts |
@@ -87,9 +89,47 @@ The backend imports only `faster_whisper` from this environment. The rest serve 
 
 Source terms for the panjika glossary are in `SOURCE_REGISTER.md`. The library refuses to serve a quotation unless its source permits reproduction (`backend/knowledge`, tested in `test_a_quotation_needs_permission_to_reproduce_it`). Every shipped passage is an application-authored summary, not a quotation.
 
-## What the public repository distributes
+## What is distributed, and by which route
 
-The weights, the palm-reader code, artwork, `.runtime` data and private profiles are kept out of Git (AGENTS.md). The public GitHub repository therefore distributes Stella's own source and the GeoNames admin1 file. It also distributes the two Swiss Ephemeris files, `backend/ephe/*.se1`, which are tracked and fall under D1.
+### The public GitHub repository (source)
+
+Weights, the palm-reader code, artwork, `.runtime` data and private profiles are kept out of Git (AGENTS.md). The repository distributes Stella's own source, the GeoNames admin1 file (CC BY 4.0, D5) and the two Swiss Ephemeris files `backend/ephe/*.se1` (D1a).
+
+### The public GitHub Pages site
+
+https://mritabhash.github.io/Stella/ is served from the `gh-pages` branch (Pages API: legacy build from `gh-pages` at `/`). Its only commit, d48ee80 at 2026-12-05 11:55 +11:00, says it was built from `main` at 4b41def. Claude did not publish it. Inspected read-only on 2026-12-05:
+
+| What | Files | Size | Licence position |
+|---|---|---|---|
+| Palm-reader model `assets/student_fp16-DNvIvwto.onnx` | 1 | 11.3 MB, SHA-256 e2c9f826676b3aaf0a715f3087fcd4fc0b4dccd8c53de05fd26696a8399f8dd6, identical to `ai/third_party/palm-line-reader/models/student_fp16.onnx` | MIT weights, training-data provenance unresolved (**D2**) |
+| ONNX Runtime Web: `assets/ort-wasm-simd-threaded-qh98TCA_.wasm` (SHA-256 4b884c20…001d) and `assets/ort.wasm.bundle.min-DLiJXddA.js` (4ccd7d81…e3d7) | 2 | 14.9 MB | MIT (onnxruntime-web 1.31.1). No licence text is shipped with it |
+| Chibi expression sheet `art/chibi/*.webp` | 32 | 0.2 MB | No recorded terms (**D4**) |
+| Other artwork: `art/*.png`, `art/rhea`, `art/rig`, `art/stella-collage` | 29 | 63.9 MB | No recorded terms (**D4**) |
+| App code and styles: `index.html`, `rhea.html`, `assets/*.js`, `assets/*.css` | 8 | 0.7 MB | Stella's own code (no licence declared) and the MIT and ISC packages in the bundle. No notices file is shipped |
+
+The scan found no source maps, no tokens or keys, no personal records and no loopback addresses in the published files. The app's own API paths (`/api/characters/stella/...`) are present, as in any build; they reach nothing on GitHub Pages, and the page says so in its banner. Nothing was changed on the site.
+
+### By component class
+
+| Class | Delivered to | Items | Licence position |
+|---|---|---|---|
+| Backend Python packages | Server only | `.venv`, see below | All permissive except pyswisseph (D1b) |
+| Ephemeris data | Server; also in the public repository | `backend/ephe/*.se1` | D1a |
+| GeoNames data | Server; also in the public repository | cities500 via geonamescache, admin1 file | CC BY 4.0, attribution needed (D5) |
+| Browser JavaScript | Every visitor | 75 packages and the vendored palm-reader code in the default build, 74 packages in the release build, counted from the bundle | MIT (73) and ISC (2); texts now shipped in `THIRD_PARTY_NOTICES.txt` |
+| Browser model weights and runtime | Every visitor, in the default build only | palm-reader ONNX model, ONNX Runtime Web | D2; onnxruntime-web's licence text still to be added |
+| Browser fonts | Loaded from Google by every visitor | six families | OFL 1.1 (D3); not in the build |
+| Browser artwork | Every visitor, from `public/` | 61 images | D4 |
+| Server model weights | Server only, never distributed | Qwen3-VL-4B, faster-whisper-small | Apache-2.0 and MIT; not redistributed |
+| Training datasets | Not distributed | palm-reader labels (upstream), none of Stella's own yet | D2 |
+| Knowledge sources | Server; application-authored summaries | `SOURCE_REGISTER.md` | Quotations refused without permission |
+
+## Notices and the release build
+
+- Every build now writes `THIRD_PARTY_NOTICES.txt` beside `index.html` (`scripts/third-party-notices.mjs`). It lists each package and vendored folder that the bundle actually contains, with version, declared licence and full licence text. Packages whose npm folder lacks a licence file take it from `licenses/NAME/`, copied from upstream with the commit recorded in `licenses/README.md`. A package with no licence text found is named in a WARNING at the top of the file and in the build log.
+- `npm run build:release` builds without the palm reader: no ONNX model, no ONNX Runtime, and the palm option attaches the photo without lines and says the feature is not in this build. It needs nothing outside the repository, so it also works from a clean checkout. CI runs it and fails if the palm reader or a missing notice appears.
+- Still open: onnxruntime-web's npm package has no licence file, and github.com/microsoft/onnxruntime answered 404 on 2026-12-05, so its MIT text is not yet kept. The default build therefore warns. The release build does not contain it.
+- Artwork is still copied from `public/` into both builds. Leaving it out would change how the app looks, so it waits for D4.
 
 ## To repeat this check
 

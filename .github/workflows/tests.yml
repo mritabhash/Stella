@@ -42,6 +42,13 @@ jobs:
       - name: Frontend tests
         if: ${{ !cancelled() }}
         run: npm test
+      - name: Release build, from a clean checkout
+        if: ${{ !cancelled() }}
+        # Leaves out the palm reader and its model weights, which are not in the repository (D2).
+        run: |
+          npm run build:release
+          if ls dist/assets | grep -E 'onnx|palmOverlay|ort-wasm'; then echo "The release build contains the palm reader." >&2; exit 1; fi
+          grep -q '^WARNING' dist/THIRD_PARTY_NOTICES.txt && { echo "A licence notice is missing." >&2; exit 1; } || true
       - name: Add placeholders for the palm reader
         if: ${{ !cancelled() }}
         # Its code and model weights are not in the repository. This build checks everything else.

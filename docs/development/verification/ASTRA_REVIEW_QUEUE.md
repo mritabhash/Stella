@@ -185,3 +185,15 @@ Astra has begun reviewing. Her first findings are fixed under AR-006 and her wri
 - Limitations: the disaster procedure cannot know what was deleted after the backup; records deleted before 4f94d9c can return; the record and its copies are not encrypted
 - Verify: rerun your loss drill (delete, empty, replace with another installation's record, put back an older copy), then a restore in both modes
 - Next action: re-review AR-002 with this change
+
+## AR-016: Licence corrections and a release build without the palm reader
+
+- Task, branch: R01-LIC-003, claude/p0-licence-corrections, stacked on claude/erasure-record (see BRANCH_DEPENDENCIES.md for why)
+- Priority: critical. Public distribution and licensing. Addresses the AR-009 and AR-014 findings, which stay open until you re-review them
+- Files: docs/development/LICENSE_REGISTER.md, scripts/third-party-notices.mjs and its test, licenses/, vite.config.js, src/main.jsx (one guard on the palm path), package.json, .github/workflows/tests.yml, docs/development/BRANCH_DEPENDENCIES.md (new)
+- Behaviour: every build ships THIRD_PARTY_NOTICES.txt generated from the bundle. `npm run build:release` drops the palm model, ONNX Runtime and the palm code, and the palm option attaches the photo without lines with a short message. CI runs the release build from a clean checkout
+- Register: pyswisseph listed apart from the Swiss Ephemeris library (it is AGPL-3.0 only; D1 split into D1a and D1b); Inter now links rsms/inter; a distribution inventory, including the GitHub Pages site, which serves the palm model (hash identical to ours), ONNX Runtime and 61 artwork files. No secrets, source maps or personal records were found there; nothing on the site was changed
+- Tests: 387 backend, 22 JavaScript; both builds checked: the release build has no onnx, ort or palm file and no notice warning
+- Limitations: onnxruntime-web's licence text is not yet kept (its repository answered 404), so the default build warns; artwork remains in both builds pending D4; the legal reading of D1b needs a lawyer
+- Verify: compare THIRD_PARTY_NOTICES.txt from `npm run build` with the bundle; check the D1b reading against pyswisseph's sources
+- Next action: the developer decides D1 to D5 and whether the Pages site should keep serving the palm model and artwork

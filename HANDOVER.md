@@ -161,3 +161,13 @@ Next action: the developer decides whether to keep loading fonts from Google (D3
 - Review: AR-015
 
 Next action: the operator copies the erasure record to another disk after each change of procedure; Astra re-reviews AR-002 with AR-015.
+
+## R01-LIC-003 checkpoint: licence corrections, notices and release build, awaiting review
+
+- Agent: Claude Opus 5.5
+- Branch: claude/p0-licence-corrections, stacked on claude/erasure-record. Branch map: docs/development/BRANCH_DEPENDENCIES.md
+- Verify: `.venv/Scripts/python.exe -m pytest -q` (387 passed), `npm test` (22 passed), `npm run build:release` (no onnx, ort or palm file in dist/assets)
+- Completed: Astra's licence findings, THIRD_PARTY_NOTICES.txt in every build, a release build without the palm reader, and an inspection of the public Pages site (palm model and artwork are served; no secrets found)
+- Review: AR-016
+
+Next action: Bengali numeral normalisation (next task), then the moonrise and moonset investigation. The developer decides D1 to D5 and the Pages site.

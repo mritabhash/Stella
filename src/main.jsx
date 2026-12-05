@@ -55,7 +55,9 @@ function App(){
   catch(error){if(current()){setUploadProgress(null);setToast(error?.reason==='type'?'Choose a JPEG, PNG or WebP image.':error?.reason==='size'?'Choose an image under 20 MB.':'Could not read this image. Please try again.')}return}
   if(!current()){return}
   setFiles([{name:file.name,image}]);setUploadProgress(null);
-  if(palm){setStatus('processing');setActivity('palm.segmentation.started');try{const {segmentPalm}=await import('./palmOverlay');const overlay=await segmentPalm(image);if(run===generation.current)setFiles([{name:file.name,image,overlay}])}catch{if(run===generation.current)setToast('Palm lines could not be processed. Try a clear, well-lit palm photo.')}finally{if(run===generation.current){setStatus('idle');setActivity('')}}}
+  if(palm&&!__PALM_READER__)setToast('Palm line reading is not included in this build. The photo is attached without lines.');
+  // A constant condition, so a release build drops the palm reader and its model weights entirely.
+  if(__PALM_READER__)if(palm){setStatus('processing');setActivity('palm.segmentation.started');try{const {segmentPalm}=await import('./palmOverlay');const overlay=await segmentPalm(image);if(run===generation.current)setFiles([{name:file.name,image,overlay}])}catch{if(run===generation.current)setToast('Palm lines could not be processed. Try a clear, well-lit palm photo.')}finally{if(run===generation.current){setStatus('idle');setActivity('')}}}
  }
  function newChat(){stop();setThreadId(null);setPendingGrant(null);setInput('');setEditing(null);setFiles([]);enter()}
  function updateMessages(id,fn){setThreads(ts=>ts.map(t=>t.id===id?{...t,messages:fn(t.messages)}:t))}

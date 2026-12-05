@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
+    "build:release": "vite build --mode release",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node --test src/domain.test.js src/rhea/domain.test.js src/consultation.test.js src/photo.test.js",
+    "test": "node --test src/domain.test.js src/rhea/domain.test.js src/consultation.test.js src/photo.test.js scripts/third-party-notices.test.mjs",
     "dev:all": "node scripts/dev.mjs",
     "test:engine": ".venv\\Scripts\\python.exe -m pytest backend/tests -q"
   },
