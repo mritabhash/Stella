@@ -67,5 +67,5 @@ Nothing here has been independently reviewed. Claude wrote the code and the test
 - Reason for review: it runs on every agent's branch that contains the file
 - Tests: the same commands passed in clean clones of this branch and main; deliberate faults failed
 - Limitations: listed under automatic tests in KNOWN_ISSUES.md
-- Verify: check the first GitHub run after a push
+- Verify: read the first GitHub run, which passed: https://github.com/mritabhash/Stella/actions/runs/47460862115
 - Next action: decide how the palm reader's code should enter the repository. Its upstream is recorded as MIT, but no licence file is in this worktree's copy

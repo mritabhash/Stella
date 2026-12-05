@@ -46,13 +46,13 @@ Next action: Astra reviews AR-002 before anyone receives an invitation, then bui
 
 Next action: a native Bengali speaker and a Panchang expert review the 20 passages. Interpretive rules need a source whose licence permits their use.
 
-## OPS-CI-001 checkpoint: awaiting its first run on GitHub
+## OPS-CI-001 checkpoint: running on GitHub, awaiting review
 
 - Agent: Claude Opus 5.5
-- Branch: claude/continuous-integration, stacked on claude/knowledge-retrieval. Not pushed or merged.
+- Branch: claude/continuous-integration, stacked on claude/knowledge-retrieval. Pushed to origin on December 5 with every commit below it. Not merged.
 - Commit: 99e9b45. It adds only .github/workflows/tests.yml, so it can be cherry-picked onto main.
 - Completed: every push runs the backend, coordination and frontend tests and the production build on a Windows runner.
-- Verified: the workflow's commands passed in fresh clones of this branch and of main at 4b41def. GitHub has not run it yet.
+- Verified: the workflow's commands passed in fresh clones of this branch and of main at 4b41def. The first GitHub run passed at 5f716ec: https://github.com/mritabhash/Stella/actions/runs/47460862115
 - Review: docs/development/verification/ASTRA_REVIEW_QUEUE.md, item AR-005
 
-Next action: push the branch when the developer approves, then check the first run.
+Next action: review AR-001 to AR-005 in order. Other branches are tested once they contain the workflow file.
