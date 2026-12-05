@@ -18,9 +18,9 @@ EXPLANATION = re.compile(
     r"mane ki|\bki\s*\??$|kake bole|bujhiye|kibhabe|\bkeno\b", re.I)
 # A date, place or person asks for a calculated value. An explanation must not answer it.
 CALCULATION = re.compile(
-    r"\d|today|tomorrow|yesterday|tonight|\b(?:now|current|currently)\b|\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|"
+    r"\d|today|tomorrow|yesterday|tonight|\b(?:now|current|currently|next|left|remaining|born)\b|\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|"
     r"\bthis (?:morning|evening|week|month)\b|\b(?:my|our|his|her|their|amar|amader|aj|ajker|ekhon)\b|"
-    r"\b(?:tithi|nakshatra|karana|yoga) (?:of|for|on|at)\b|"
+    r"\b(?:tithi|nakshatra|karana|yoga) (?:of|for|on|at)\b|\w[’']s (?:birth )?(?:tithi|nakshatra|karana|yoga)\b|"
     rf"আজ|আগামী|এখন|গতকাল|পরশু|বর্তমান|আমার|আমাদের|(?<!{LETTER})কাল(?:কের)?(?!{LETTER})", re.I)
 BARE_YOGA = re.compile(
     r"\s*(?:(?:what is|define|explain)(?: the)?(?: meaning of)? (?:a )?yoga|what does yoga mean|yoga mane ki|"

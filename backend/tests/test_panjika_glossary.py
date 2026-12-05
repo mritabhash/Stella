@@ -152,6 +152,7 @@ def test_dated_request_uses_the_engine(question, ask):
 
 @pytest.mark.parametrize("question", [
     "What is the tithi now in Kolkata?", "What is the tithi in Kolkata?", "What is the tithi on Friday?",
+    "What is Rahul's nakshatra?", "What is the next tithi?", "How many tithis are left this year?", "What tithi is it when a child is born? Explain",
     "What is the current karana?", "What is the nakshatra of Rahul?", "What is my nakshatra?",
     "এখন তিথি কী?", "গতকাল তিথি কী?", "কলকাতার তিথি কী?", "এখন করণ কী?",
 ])
