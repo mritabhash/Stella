@@ -164,3 +164,60 @@ def test_definition_does_not_displace_a_chart_request(ask):
     question = "What is a nakshatra? Make a birth chart"
     assert ask(question).text.startswith("For this birth calculation")
     assert "Fixture" in ask(question, profile=PROFILE).text
+
+
+# Cities outside the presets, and calendar yoga (P2-RAG-002)
+
+@pytest.mark.parametrize("question, heading, zone", [
+    ("What is the tithi in Tokyo on 2026-12-03?", "**Tokyo, Japan · 2026-12-03**", "Asia/Tokyo"),
+    ("What is the tithi for 2026-12-03 in New York City?", "**New York City, New York, United States · 2026-12-03**", "America/New_York"),
+    ("What is the tithi in London on 2026-12-03?", "**London · 2026-12-03**", "Europe/London"),
+    # A qualified namesake used to receive the London, England preset.
+    ("What is the tithi in London, Ontario on 2026-12-03?", "**London, Ontario, Canada · 2026-12-03**", "America/Toronto"),
+    ("What is the yoga in Kolkata on 2026-12-03?", "**Kolkata · 2026-12-03**", "Asia/Kolkata"),
+    ("কলকাতার আজকের যোগ কী?", "**Kolkata · ", "Asia/Kolkata"),
+    ("What is today's yoga in Kolkata?", "**Kolkata · ", "Asia/Kolkata"),
+])
+def test_a_named_city_is_calculated_in_its_own_time_zone(question, heading, zone, ask):
+    response = ask(question)
+    assert response.text.startswith(heading) and f"({zone})" in response.text
+    assert response.headers["x-stella-activity"] == "panjika.result.ready"
+
+
+def test_a_city_result_uses_that_citys_coordinates(ask):
+    from datetime import date
+    from backend.engine import calculate
+    from backend.places import search
+    [tokyo] = [p for p in search("Tokyo") if p["exact"]]
+    expected = calculate(date(2026, 12, 3), tokyo["lat"], tokyo["lon"], tokyo["zone"])
+    text = ask("What is the tithi in Tokyo on 2026-12-03?").text
+    assert expected["reference"]["at"] in text and expected["snapshot"]["tithi"] in text
+
+
+def test_an_ambiguous_city_is_never_guessed(ask):
+    response = ask("What is today's tithi in Cambridge?")
+    assert "Which place" in response.text and "Massachusetts" in response.text and "England" in response.text
+    assert "x-stella-activity" not in response.headers
+    assert ask("What is today's tithi in Cambridge, Massachusetts?").text.startswith("**Cambridge, Massachusetts, United States")
+
+
+@pytest.mark.parametrize("question", [
+    "What is the tithi in Tokyo?", "What is the yoga now in Kolkata?",
+    "What is today's tithi in London, Atlantis?", "Today's tithi in Kolkata and in Tokyo",
+])
+def test_incomplete_city_requests_ask_again(question, ask):
+    response = ask(question)
+    assert "YYYY-MM-DD" in response.text and "x-stella-activity" not in response.headers
+
+
+@pytest.mark.parametrize("question", [
+    # Hindi, English and some country names are also aliases of unrelated towns.
+    "What is a tithi in Hindi?", "What is a tithi in English?", "What is a tithi in India?", "What is a tithi in Bangladesh?"])
+def test_languages_and_countries_are_not_cities(question, ask):
+    assert ask(question).headers["x-stella-passages"] == TITHI
+
+
+@pytest.mark.parametrize("question", [
+    "What is today's yoga class?", "What is the yoga for back pain?", "What is the best yoga studio in Kolkata?"])
+def test_exercise_questions_still_reach_ordinary_chat(question, ask):
+    assert ask(question).status_code == 503

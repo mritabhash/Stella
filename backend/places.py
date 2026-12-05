@@ -55,6 +55,17 @@ def database():
         return CACHE
 
 
+@lru_cache(maxsize=1)
+def countries():
+    rows = json.loads((DATA / "countries.json").read_text(encoding="utf8")).values()
+    return frozenset(key(row["name"]) for row in rows)
+
+
+def is_country(name):
+    """Some country names are also aliases of unrelated towns, so a bare one is not a city."""
+    return key(name) in countries()
+
+
 def search(query):
     terms = [key(part) for part in query.split(",") if key(part)]
     if not terms or len(terms[0]) < 2:

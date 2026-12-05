@@ -20,8 +20,9 @@ from pydantic import BaseModel, Field
 from . import accounts
 from .body_limit import BodyLimit
 from .app import TOKEN, DayRequest, day
-from .chart_chat import birth_reply
-from .consultation import BirthProfile, ConsultationState, consult
+from .chart_chat import birth_reply, place_choices
+from .consultation import BirthProfile, ConsultationState, consult, matching_place
+from .places import is_country
 from .chat_quality import repetition_start, system_instruction
 from .answer_verification import verified_chunks
 from .panjika_glossary import glossary_reply
@@ -65,16 +66,46 @@ class Chat(BaseModel):
     conversation_id: str | None = Field(default=None, min_length=1, max_length=100)
 
 
+# A capitalised phrase after in, for or at, up to the next clause.
+NAMED_PLACE = re.compile(r"\b(?i:in|for|at)\s+(?=([^\W\d_a-z][^\d?!।;:]*))")
+CLAUSE = re.compile(r",?\s+(?:on|for|in|at|and|or|today|tomorrow|now|tonight|please|what|which|when|is|how|from)\b.*", re.I | re.S)
+LANGUAGE = re.compile(r"(?:english|bengali|bangla|hindi|sanskrit)\b", re.I)
+
+
+def panjika_places(message):
+    """Every city a message names, as lists of candidates. An unknown qualified city has none.
+
+    The caller calculates only for one city with one candidate. Population never breaks a tie.
+    """
+    found, rest = [], message
+    for match in NAMED_PLACE.finditer(message):
+        phrase = CLAUSE.sub("", match[1]).strip(" ,.'’\"")
+        if not phrase or LANGUAGE.match(phrase) or is_country(phrase):
+            continue
+        preset = matching_place(phrase, PLACES)
+        options = [preset] if preset else [
+            (", ".join(dict.fromkeys(filter(None, (p["name"], p["region"], p["country"])))), p["lat"], p["lon"], p["zone"])
+            for p in place_choices(phrase)]
+        if options or "," in phrase:
+            found.append(options)
+            rest = rest.replace(phrase, " ", 1)
+    found += [[(city, lat, lon, zone)] for city, (names, lat, lon, zone) in PLACES.items() if re.search(names, rest, re.I)]
+    return [options for i, options in enumerate(found) if options not in found[:i]]
+
+
 def daily_reply(message, language, events=None):
     bn = language != "en" or bool(re.search("[অ-হ]", message))
-    places = [p for p in PLACES if re.search(PLACES[p][0], message, re.I)]
+    places = panjika_places(message)
+    if len(places) == 1 and len(places[0]) > 1:
+        names = "\n".join(f"- {option[0]}" for option in places[0][:5])
+        return (("কোন জায়গাটি বোঝাতে চেয়েছেন? অঞ্চল বা দেশের নাম-সহ প্রশ্নটি আবার লিখুন।" if bn else
+                 "Which place do you mean? Please ask again with its region or country.") + "\n\n" + names)
     dates = re.findall(r"\b\d{4}-\d{2}-\d{2}\b", message)
     today = re.search(r"\btoday\b|আজ", message, re.I)
-    if len(places) != 1 or len(dates) + bool(today) != 1:
-        return ("কোন দিনের, কোন শহরের পঞ্জিকা দেখতে চান? তারিখটি YYYY-MM-DD আকারে দিন। শহর হিসেবে কলকাতা, ঢাকা, লন্ডন বা সিডনি বেছে নিতে পারেন।" if bn else
-                "Which date and city should I look up? Use YYYY-MM-DD or today, with Kolkata, Dhaka, London or Sydney.")
-    city = places[0]
-    _, lat, lon, zone = PLACES[city]
+    if len(places) != 1 or not places[0] or len(dates) + bool(today) != 1:
+        return ("কোন দিনের, কোন শহরের পঞ্জিকা দেখতে চান? তারিখটি YYYY-MM-DD আকারে দিন। শহর হিসেবে কলকাতা, ঢাকা, লন্ডন বা সিডনি বেছে নিতে পারেন। অন্য শহরের নাম ইংরেজিতে লিখুন, যেমন in Tokyo, Japan।" if bn else
+                "Which date and city should I look up? Use YYYY-MM-DD or today, and a city such as Kolkata or “in Tokyo, Japan”.")
+    city, lat, lon, zone = places[0][0]
     try:
         when = date.fromisoformat(dates[0]) if dates else datetime.now(ZoneInfo(zone)).date()
         request = DayRequest(date=when, latitude=lat, longitude=lon, timezone=zone)
@@ -214,10 +245,9 @@ async def answer(character, body, x_stella_token):
             raise HTTPException(422,"Invalid or oversized image")
     events = {}
     # Definitions yield to any other requested task and to a named city's calendar.
-    calculation = (plan and set(plan.tasks) - {"panjika", "ordinary"}) or any(
-        re.search(place[0], question, re.I) for place in PLACES.values())
-    definition = glossary_reply(question, body.language, character) if not image and not calculation else None
-    if definition:
+    other_task = plan and set(plan.tasks) - {"panjika", "ordinary"}
+    definition = glossary_reply(question, body.language, character) if not image and not other_task else None
+    if definition and not panjika_places(question):
         text, passages = definition
         # Record ids stay out of the chat text; resolve_citation maps them back to the records.
         headers = {"X-Stella-Passages": ",".join(p.id for p in passages)} if passages else {}
