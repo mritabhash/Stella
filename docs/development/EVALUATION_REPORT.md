@@ -10,3 +10,11 @@ The six-turn Chromium run selected a saved profile, requested its current Dasha 
 The local test suite passed 53 Python tests and 11 JavaScript tests. Fixtures cover interrupted and edited branches, unavailable rules, DST gaps and folds, uncertain birth times, Bengali place aliases, multiple settlements with the same name and ungrounded generated sentences.
 
 The 24-case language benchmark exposed a regression where ordinary conversations were routed to profile clarification. The retained failed run is phase1_final.json. The corrected run is phase1_verified.json, with 24 automated passes, zero transport errors and median total response time 2.346 seconds. Its stricter routing check and citation-excluded script measurement differ from the earlier scoring. A direct score comparison across these rubrics is inappropriate. Reading the responses found awkward Bengali wording and code-switching in grief and personal-address cases. Regional fluency and sensitivity still require independent review. Automated checks exercise specific behaviours and cannot certify all generated claims.
+
+## December 5 Panjika glossary retrieval (P2-RAG-001)
+
+Commit 4381238 on codex/claude-active passed 114 backend tests, 55 of them in backend/tests/test_panjika_glossary.py, and 11 JavaScript tests. The production build completed. The glossary tests use FastAPI's test client against the real chat endpoint with the language model disabled.
+
+Probing the earlier draft found that substring matching answered অতিথি (guest) with Tithi, যোগাযোগ (communication) with Yoga and অনুকরণ (imitation) with Karana. It also gave definitions for “What is yoga exercise?” and “What is the tithi now in Kolkata?”. These are now regression fixtures. Seven deliberate faults in authorization, citation rendering and routing each caused at least one test to fail.
+
+No live browser or live model run was made from this branch. The results cover the listed phrasings and do not establish general retrieval accuracy or Bengali fluency.
