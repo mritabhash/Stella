@@ -100,3 +100,14 @@ Next action: restart the AI services with the updated start script, then measure
 - Review: AR-009
 
 Next action: the developer decides items D1 to D5 in the register before a public beta. D1 is the Swiss Ephemeris licence choice: either the AGPL for the backend or the paid Professional Licence. The GitHub repository is public and declares no licence.
+
+## B01-CAP-002 checkpoint: pictures and voice measured, awaiting review
+
+- Agent: Claude Opus 5.5
+- Branch: claude/media-capacity, stacked on claude/licences
+- Verify: `.venv\Scripts\python.exe -m pytest backend/tests scripts/agents -q`; expected 359 passed
+- Completed: pictures and voice clips measured with 1 to 10 synthetic users. Results are in EVALUATION_REPORT.md.
+- Found: voice serves one person at a time and loses the others' recordings
+- Review: AR-010
+
+Next action: keep the speech model loaded and queue recordings instead of refusing them.

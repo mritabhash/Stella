@@ -74,4 +74,23 @@ Before the change, the model wrote one reply at a time. At 10 users, the median 
 
 A Bengali conversation needs about five times as many model tokens per character as an English one. Before the fix, Bengali conversations above about 8,000 characters failed with “Stella's local model is unavailable” on every later turn. With the oldest turns left out, conversations of seven messages of up to 2,390 characters each were answered. The estimate was compared with the model's own token count for English, Bengali, Banglish, Bengali numerals and emoji.
 
+Images and voice were measured afterwards. See the next section.
+
 Not measured: images, voice transcription, Rhea, the calculation service on port 8001, real network conditions and hours-long use. The model's reply quality under load was not reviewed.
+
+## December 5 pictures and voice under load (B01-CAP-002)
+
+The same script, extended, ran three rounds for each of 1, 3, 5 and 10 users with the model writing two replies at once. Pictures were a 900 × 600 drawing made by the script. Voice clips were a 6-second English sentence spoken by the Windows speech synthesiser. No real person's image or voice was used. The services ran from the working tree at 9647839 plus the uncommitted script changes committed with this report. Results are in evaluation/capacity_media.json.
+
+| Users at once | Picture questions, median complete | Pictures, slowest 5% complete | Voice clips transcribed | Voice clips refused as busy | Transcription time |
+|---|---|---|---|---|---|
+| 1 | 1.6 s | 9.2 s (the first picture) | 3 of 3 | 0 | 6.6 s |
+| 3 | 0.9 s | 3.7 s | 3 of 9 | 6 | 6.6 s |
+| 5 | 2.4 s | 3.9 s | 3 of 15 | 12 | 6.6 s |
+| 10 | 4.7 s | 7.0 s | 3 of 30 | 27 | 6.5 s |
+
+- **Pictures:** all 57 picture questions were answered, and every history held exactly its own user's questions. Peak GPU memory was 6.3 GiB, including other programs, about the same as text alone. The first picture after start took 9 seconds.
+- **Voice:** only one clip is transcribed at a time, and any clip that arrives meanwhile is refused at once with HTTP 429. The app shows that refusal as "Local transcription unavailable", and the recording is lost. Every clip starts a new process that loads the speech model on the CPU. About 9 clips a minute can be transcribed, whatever the number of users. Each transcript heard 13 of the 14 spoken words; "tithi" came back as "tithy".
+- **Mixed:** with 10 users sending text, pictures and voice together, calculations stayed under 0.3 s and conversation and pictures under 5.6 s. 1 of 6 voice clips was transcribed.
+
+Not measured: real photographs, pictures late in a long conversation, Bengali speech, recordings longer than 6 seconds and voice output.

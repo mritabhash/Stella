@@ -123,3 +123,13 @@ Astra has begun reviewing. The two defects reported so far are fixed under AR-00
 - Needs the developer: D1 to D5 in the register. D1, choosing the AGPL or the Swiss Ephemeris Professional Licence, is the main one. D2, the palm model's training photos, is the next
 - Verify: rerun the two commands at the end of the register; check the Swiss Ephemeris and GeoNames terms against their own sites; check the Google Fonts licences, which were not checked
 - Next action: the developer decides D1 to D5
+
+## AR-010: Pictures and voice under load
+
+- Task, branch: B01-CAP-002, claude/media-capacity
+- Priority: medium
+- Files: scripts/measure_capacity.py (image, voice and media workloads), backend/tests/test_capacity_script.py, evaluation/capacity_media.json
+- Found: pictures hold up at 10 users. Voice does not: one recording at a time, others refused and lost, each taking about 6.5 seconds because the speech model reloads every time
+- Tests: 359 Python tests passed. The new tests check that the synthetic picture passes the chat's picture validation and reaches the model
+- Verify: rerun with the command in the script's docstring and `--workloads image voice media`; check the voice finding in the app with two browser tabs
+- Next action: keep the speech model loaded and queue recordings instead of refusing them
