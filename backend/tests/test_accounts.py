@@ -318,7 +318,7 @@ def test_withdrawing_consent_stops_saving_and_keeps_deletion_available():
     assert call("DELETE", f"{CHATS}/{thread}", token).status_code == 204
 
 
-@pytest.mark.parametrize("change", ["interrupt", "delete", "withdraw"])
+@pytest.mark.parametrize("change", ["interrupt", "delete", "withdraw", "withdraw and return"])
 def test_changes_during_a_streamed_reply(change):
     token = register("mitra")
     thread = new_chat(token)
@@ -329,7 +329,7 @@ def test_changes_during_a_streamed_reply(change):
         yield "Second part."
 
     async def run():
-        stream = accounts.recorded(reply(), user["id"], thread, "Question", '{"topic": "dasha"}')
+        stream = accounts.recorded(reply(), user, thread, "Question", '{"topic": "dasha"}')
         assert await anext(stream) == "First part. "
         if change == "interrupt":
             return await stream.aclose()
@@ -337,6 +337,9 @@ def test_changes_during_a_streamed_reply(change):
             call("DELETE", f"{CHATS}/{thread}", token)
         else:
             call("PATCH", "", token, json=dict(save_history=False))
+        if change == "withdraw and return":
+            # The new consent covers later turns, not the one that was under way.
+            call("PATCH", "", token, json=dict(save_history=True))
         assert [chunk async for chunk in stream] == ["Second part."]
 
     asyncio.run(run())
@@ -422,6 +425,55 @@ def test_backup_and_restore(tmp_path):
     with pytest.raises((ValueError, sqlite3.DatabaseError)):
         store.restore(tmp_path / "bad.sqlite")
     assert login("mitra").status_code == 200
+
+
+def test_consent_withdrawn_while_the_answer_is_prepared(monkeypatch):
+    token = register("mitra")
+    thread = new_chat(token)
+    original = conversation.answer
+
+    async def answer(*args):
+        for choice in (False, True):
+            call("PATCH", "", token, json=dict(save_history=choice))
+        return await original(*args)
+    monkeypatch.setattr(conversation, "answer", answer)
+    assert chat("What is a tithi?", token, conversation_id=thread).status_code == 200
+    assert store.query("SELECT * FROM messages") == []
+    monkeypatch.setattr(conversation, "answer", original)
+    chat("What is a karana?", token, conversation_id=thread)
+    assert len(store.query("SELECT * FROM messages")) == 2
+
+
+def test_nothing_is_saved_while_history_is_off():
+    token = register("mitra")
+    thread = new_chat(token)
+    call("PATCH", "", token, json=dict(save_history=False))
+    accounts.record_turn(accounts.authenticate(f"Bearer {token}"), thread, "Question", "Answer", None, False)
+    assert store.query("SELECT * FROM messages") == []
+
+
+def test_repeating_the_same_consent_does_not_lose_a_turn():
+    token = register("mitra")
+    thread = new_chat(token)
+    user = accounts.authenticate(f"Bearer {token}")
+    call("PATCH", "", token, json=dict(save_history=True))
+    accounts.record_turn(user, thread, "Question", "Answer", None, False)
+    assert len(store.query("SELECT * FROM messages")) == 2
+
+
+def test_a_version_1_database_and_backup_are_upgraded(tmp_path, monkeypatch):
+    copy = tmp_path / "version1.sqlite"
+    with monkeypatch.context() as old:
+        old.setattr(store, "MIGRATIONS", store.MIGRATIONS[:1])
+        with store.transaction() as db:
+            db.execute("INSERT INTO users VALUES ('u1', 'mitra', ?, 1, 0)", (accounts.hash_password(PASSWORD),))
+        store.backup(copy)
+    for _ in range(2):  # The live file first, then the restored backup.
+        token = login("mitra").json()["token"]
+        assert call("GET", "", token).json()["save_history"] is True
+        assert chat("What is a tithi?", token, conversation_id=new_chat(token)).status_code == 200
+        assert len(store.query("SELECT * FROM messages")) == 2
+        store.restore(copy)
 
 
 def test_a_failed_migration_leaves_the_previous_schema(monkeypatch):

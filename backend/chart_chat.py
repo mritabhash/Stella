@@ -6,7 +6,7 @@ from fastapi import HTTPException
 from pydantic import ValidationError
 
 from .app import BirthRequest, natal
-from .places import search
+from .places import clean, familiar_cities, search
 
 CHART = re.compile(r"birth\s*chart|natal|ascendant|janma\s*(?:kundali|chok)|jonmo\s*chok|জন্মছক|জন্মকুণ্ডলী|লগ্ন", re.I)
 DASHA = re.compile(r"dasha|dosha period|দশা", re.I)
@@ -62,7 +62,9 @@ def birth_reply(turns, language, places, token, events=None):
                 return None
     dates = DATE.findall(message)
     clocks = CLOCK.findall(message)
-    cities = [city for city,p in places.items() if re.search(p[0],message,re.I)]
+    mentioned = {city for _, _, city in familiar_cities(clean("। ".join(inputs)), places)}
+    # A doubtful mention is asked about, even beside a clear one.
+    cities = [] if None in mentioned else list(mentioned)
     if query:
         choices = place_choices(query)
         if len(choices)!=1:

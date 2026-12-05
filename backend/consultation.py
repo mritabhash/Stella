@@ -9,6 +9,7 @@ from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .app import BirthRequest, natal
+from .places import QUALIFIERS
 from .chart_chat import CLOCK, DIGITS
 from .planner import explicit_plan
 
@@ -45,12 +46,9 @@ UNCERTAIN = re.compile(r"approx|around|roughly|unknown|between|আনুমা�
 def matching_place(place, places):
     # Accept a city with its known country qualifier. A different country's
     # namesake must never silently inherit the preset coordinates.
-    countries = {"Kolkata":{"india","west bengal","ভারত","পশ্চিমবঙ্গ"},
-                 "Dhaka":{"bangladesh","বাংলাদেশ"}, "Sydney":{"australia","nsw","new south wales"},
-                 "London":{"england","uk","united kingdom"}}
     city, *qualifiers = [part.strip().casefold() for part in place.split(",")]
     for label, (aliases, lat, lon, zone) in places.items():
-        if re.fullmatch(aliases,city,re.I) and all(q in countries.get(label,set()) for q in qualifiers):
+        if re.fullmatch(aliases,city,re.I) and all(q in QUALIFIERS.get(label,()) for q in qualifiers):
             return label, lat, lon, zone
     return None
 

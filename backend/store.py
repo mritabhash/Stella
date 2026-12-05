@@ -38,6 +38,8 @@ MIGRATIONS = (
             consultation TEXT, incomplete INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL)""",
         "CREATE INDEX messages_conversation ON messages(conversation_id, id)",
     ),
+    # Counts withdrawals of history consent, so a turn cannot be saved under a later consent.
+    ("ALTER TABLE users ADD COLUMN withdrawals INTEGER NOT NULL DEFAULT 0",),
 )
 
 

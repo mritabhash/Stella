@@ -255,9 +255,10 @@ def account(user: User):
 
 @router.patch("")
 def update_account(body: Preferences, user: User):
-    """Turning history off stops saving immediately. Existing conversations stay until deleted."""
+    """Turning history off stops saving immediately, including replies under way. Existing conversations stay until deleted."""
     with store.transaction() as db:
-        db.execute("UPDATE users SET save_history = ? WHERE id = ?", (body.save_history, user["id"]))
+        db.execute("UPDATE users SET save_history = ?, withdrawals = withdrawals + ? WHERE id = ?",
+                   (body.save_history, not body.save_history, user["id"]))
     return {"username": user["username"], "save_history": body.save_history, "created": user["created"]}
 
 
@@ -409,11 +410,15 @@ def require_writable(user, character, conversation_id):
         raise HTTPException(409, "This conversation is full. Please start a new one.")
 
 
-def record_turn(user_id, conversation_id, question, answer, consultation, incomplete):
-    """Save one exchange, unless the user deleted the conversation or withdrew consent meanwhile."""
+def record_turn(user, conversation_id, question, answer, consultation, incomplete):
+    """Save one exchange, unless the user deleted the conversation or withdrew consent meanwhile.
+
+    ``user`` is the row read when the request began. Consent given again since then covers only later turns.
+    """
     with store.transaction() as db:
         if not db.execute("""SELECT 1 FROM conversations c JOIN users u ON u.id = c.user_id
-                             WHERE c.id = ? AND u.id = ? AND u.save_history""", (conversation_id, user_id)).fetchone():
+                             WHERE c.id = ? AND u.id = ? AND u.save_history AND u.withdrawals = ?""",
+                          (conversation_id, user["id"], user["withdrawals"])).fetchone():
             return
         add = "INSERT INTO messages (conversation_id, role, content, consultation, incomplete, created) VALUES (?, ?, ?, ?, ?, ?)"
         db.execute(add, (conversation_id, "user", question, None, 0, now()))
@@ -422,7 +427,7 @@ def record_turn(user_id, conversation_id, question, answer, consultation, incomp
         db.execute("UPDATE conversations SET updated = ? WHERE id = ?", (now(), conversation_id))
 
 
-async def recorded(chunks, user_id, conversation_id, question, consultation):
+async def recorded(chunks, user, conversation_id, question, consultation):
     """Relay a reply unchanged and save the part that was produced, even if the reader leaves."""
     answer, finished = [], False
     try:
@@ -432,7 +437,7 @@ async def recorded(chunks, user_id, conversation_id, question, consultation):
         finished = True
     finally:
         try:
-            record_turn(user_id, conversation_id, question, "".join(answer), consultation if finished else None, not finished)
+            record_turn(user, conversation_id, question, "".join(answer), consultation if finished else None, not finished)
         except sqlite3.Error as error:
             # The reply was already delivered. Log the failure without any private content.
             log.error("Could not save a conversation turn: %s", type(error).__name__)

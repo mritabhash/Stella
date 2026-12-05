@@ -1,5 +1,6 @@
 """Offline, ID-based birthplace resolution from GeoNames populated places."""
 import json
+import re
 import sqlite3
 import tempfile
 import unicodedata
@@ -10,6 +11,8 @@ from threading import Lock
 
 import geonamescache
 import ijson
+
+from .knowledge import WORD, forms, words
 
 
 DATA = Path(geonamescache.__file__).parent / "data"
@@ -86,3 +89,62 @@ def search(query):
 def resolve(ident):
     with closing(sqlite3.connect(database())) as db:
         return db.execute("SELECT name,lat,lon,zone FROM place WHERE id=?", (ident,)).fetchone()
+
+
+# Cities recognised by name anywhere in a message
+
+QUALIFIERS = {
+    "Kolkata": ("india", "west bengal", "ভারত", "পশ্চিমবঙ্গ"), "Dhaka": ("bangladesh", "বাংলাদেশ"),
+    "Sydney": ("australia", "nsw", "new south wales"), "London": ("england", "uk", "united kingdom")}
+# Words that join a city to the word beyond them, which is then checked instead.
+JOINING = frozenset(words("in at on for of and or the a s m আর ও এবং বা জন্য"))
+# Words that cannot be part of a place name. Any other word beside a city might change which place is meant.
+ORDINARY = frozenset(words("""
+    what whats which when is are was be i am my me we you please kindly tell give show find get calculate check look up
+    today tonight now tomorrow date day time city place calendar daily current using with about want need know live living can could would
+    panjika panjiqa ponjika panchang panchanga tithi nakshatra yoga karana sunrise
+    birth born birthplace chart natal dasha ascendant make am pm hello hi stella english bengali bangla hindi
+    te aj aaj ajke ajker ekhon ki er amar bolo bolun dao din
+    আজ আজকে আজকের এখন এখনকার কী কি কোন কত থাকি বলো বলুন বলবেন দাও দিন দেখাও দেখান চাই আমি আমার আমাকে তারিখ সময় শহর বাংলায়
+    পঞ্জিকা পঞ্জীকা তিথি নক্ষত্র যোগ করণ সূর্যোদয় জন্ম জন্মছক জন্মকুণ্ডলী জন্মসময় জন্মতারিখ জন্মস্থান লগ্ন দশা নমস্কার"""))
+
+
+def clean(text):
+    """Text whose words and positions agree with the word matching used here."""
+    return unicodedata.normalize("NFC", unicodedata.normalize("NFKC", text))
+
+
+def stands_alone(text, start, end):
+    """Whether the words around ``text[start:end]`` are ordinary ones that cannot rename the place."""
+    # A full stop before a lower-case word may be a slip inside a place name: london. ontario.
+    sentence_ends = r"[?!।]|\.(?!\s*[a-z])"
+    before = WORD.findall(re.split(sentence_ends, text[:start])[-1])
+    after = WORD.findall(re.split(sentence_ends, text[end:], maxsplit=1)[0])
+    for side in (reversed(before), after):
+        word = next((w for w in map(str.casefold, side) if w not in JOINING), None)
+        if word and not word.isdigit() and not forms(word) & ORDINARY:
+            return False
+    return True
+
+
+def familiar_cities(text, presets):
+    """``(start, end, label)`` for each preset city in cleaned text.
+
+    The label is None when the wording may mean another place, such as London Ontario, New London
+    or Londonderry. The caller must then ask instead of using the preset.
+    """
+    found = []
+    for match in WORD.finditer(text):
+        word = match[0].casefold()
+        for label, (names, *_) in presets.items():
+            names = set(names.split("|"))
+            if not any(name in word for name in names):
+                continue
+            # Banglish case endings join the city name: kolkatay, kolkatate.
+            exact = forms(word) & names or any(word == name + end for name in names for end in ("y", "te", "e"))
+            end = match.end()
+            for qualifier in QUALIFIERS.get(label, ()):
+                known = re.compile(r"[\s,]+" + re.escape(clean(qualifier)) + r"(?![\w\u0980-\u09ff])", re.I).match(text, match.end())
+                end = max(end, known.end() if known else 0)
+            found.append((match.start(), end, label if exact and stands_alone(text, match.start(), end) else None))
+    return found

@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 from backend import panjika_glossary as glossary
 from backend.app import TOKEN
-from backend.conversation import app
+from backend.conversation import app, daily_reply
 from backend.panjika_glossary import CLARIFY_BN, CLARIFY_EN, PASSAGES, glossary_reply, resolve_citation, retrieve
 
 LINK = "[IMD · Rashtriya Panchanga](https://packolkata.imd.gov.in/panchang/en/explanation)"
@@ -209,6 +209,48 @@ def test_an_ambiguous_city_is_never_guessed(ask):
 def test_incomplete_city_requests_ask_again(question, ask):
     response = ask(question)
     assert "YYYY-MM-DD" in response.text and "x-stella-activity" not in response.headers
+
+
+@pytest.mark.parametrize("question", [
+    "today's tithi in london, ontario", "Today's tithi in London Ontario", "Today's London, Ontario tithi",
+    "London (Ontario) tithi today", "Today's New London tithi", "What is today's tithi for new london?",
+    "today's tithi in londonderry", "today's tithi in london. ontario", "Kolkata tithi today? Or london ontario", "Today's tithi in Sydney Nova Scotia", "today's tithi in tokyo, not kolkata",
+    "Today's tithi in Zzyzxville near Kolkata", "Today's tithi in Tokyo and Paris", "Today's tithi in Tokyo and paris",
+    "Today's tithi from London to Paris", "Today's tithi in london in ontario", "today's tithi in tokyo and in kolkata",
+    "লন্ডন, অন্টারিওর আজকের তিথি", "লন্ডন অন্টারিও আজকের তিথি কী?", "নিউ লন্ডনের আজকের তিথি", "আজকের তিথি টোকিও, কলকাতা নয়",
+])
+def test_a_familiar_city_never_stands_in_for_another_place(question, ask):
+    assert "YYYY-MM-DD" in daily_reply(question, "en")
+    # Chat may ask for something else first, but it must not calculate.
+    response = ask(question)
+    assert response.text.rstrip().endswith((".", "?", "।")) and "x-stella-activity" not in response.headers
+
+
+@pytest.mark.parametrize("question, city", [
+    ("today's tithi kolkata", "Kolkata"), ("Kolkata's tithi today", "Kolkata"), ("aj kolkatay tithi ki today", "Kolkata"),
+    ("Today's tithi in kolkata, india", "Kolkata"), ("Today's tithi in Kolkata West Bengal", "Kolkata"),
+    ("Today's tithi in London, UK", "London"), ("Today's tithi in London United Kingdom", "London"),
+    ("Give me the Dhaka panjika for today", "Dhaka"), ("What is today's tithi in Kolkata, please?", "Kolkata"),
+    ("Today's tithi in Kolkata and what is the nakshatra", "Kolkata"), ("I am in Sydney. Today's tithi?", "Sydney"),
+    ("I live in Kolkata. What is today's tithi?", "Kolkata"), ("আজ কলকাতায় কোন তিথি?", "Kolkata"),
+    ("Today's tithi and nakshatra in Tokyo, please", "Tokyo, Japan"),
+    ("কলকাতার আজকের তিথি কী?", "Kolkata"), ("আজ ঢাকায় তিথি কী?", "Dhaka"), ("আজ লন্ডনে তিথি কী?", "London"),
+    ("আজকের সিডনির পঞ্জিকা", "Sydney"), ("কলকাতা, ভারত আজকের তিথি", "Kolkata"),
+])
+def test_ordinary_city_wording_still_works(question, city, ask):
+    assert ask(question).text.startswith(f"**{city} · ")
+
+
+@pytest.mark.parametrize("place, known", [
+    ("in London, Ontario", False), ("london ontario", False), ("New London", False), ("Londonderry", False),
+    ("near Kolkata", False), ("Kolkata? Or london ontario?", False), ("লন্ডন অন্টারিও", False),
+    ("Kolkata", True), ("in London, England", True), ("at Dhaka", True), ("কলকাতায়", True)])
+def test_a_birth_chart_is_not_moved_to_a_familiar_city(place, known, ask):
+    for question in (f"Birth chart 1990-01-01 10:00 {place}", f"Birth chart {place} 1990-01-01 10:00"):
+        response = ask(question)
+        assert ("x-stella-activity" in response.headers) is known
+        if not known:
+            assert "birthplace" in response.text or "জন্মস্থান" in response.text
 
 
 @pytest.mark.parametrize("question", [

@@ -22,7 +22,7 @@ from .body_limit import BodyLimit
 from .app import TOKEN, DayRequest, day
 from .chart_chat import birth_reply, place_choices
 from .consultation import BirthProfile, ConsultationState, consult, matching_place
-from .places import is_country
+from .places import clean, familiar_cities, is_country, stands_alone
 from .chat_quality import repetition_start, system_instruction
 from .answer_verification import verified_chunks
 from .panjika_glossary import glossary_reply
@@ -73,11 +73,12 @@ LANGUAGE = re.compile(r"(?:english|bengali|bangla|hindi|sanskrit)\b", re.I)
 
 
 def panjika_places(message):
-    """Every city a message names, as lists of candidates. An unknown qualified city has none.
+    """Every city a message names, as lists of candidates. An unknown or doubtful city has none.
 
     The caller calculates only for one city with one candidate. Population never breaks a tie.
     """
-    found, rest = [], message
+    message = clean(message)
+    found, spans = [], []
     for match in NAMED_PLACE.finditer(message):
         phrase = CLAUSE.sub("", match[1]).strip(" ,.'’\"")
         if not phrase or LANGUAGE.match(phrase) or is_country(phrase):
@@ -87,9 +88,12 @@ def panjika_places(message):
             (", ".join(dict.fromkeys(filter(None, (p["name"], p["region"], p["country"])))), p["lat"], p["lon"], p["zone"])
             for p in place_choices(phrase)]
         if options or "," in phrase:
-            found.append(options)
-            rest = rest.replace(phrase, " ", 1)
-    found += [[(city, lat, lon, zone)] for city, (names, lat, lon, zone) in PLACES.items() if re.search(names, rest, re.I)]
+            start = message.index(phrase, match.start(1))
+            spans.append((start, start + len(phrase)))
+            found.append(options if stands_alone(message, *spans[-1]) else [])
+    for start, end, city in familiar_cities(message, PLACES):
+        if not any(a <= start < b for a, b in spans):
+            found.append([(city, *PLACES[city][1:])] if city else [])
     return [options for i, options in enumerate(found) if options not in found[:i]]
 
 
@@ -140,7 +144,7 @@ async def chat(character: str, body: Chat, x_stella_token: str = Header(default=
     if body.conversation_id:
         state = response.headers.get("X-Stella-Consultation")
         response.body_iterator = accounts.recorded(
-            response.body_iterator, user["id"], body.conversation_id, body.messages[-1].content,
+            response.body_iterator, user, body.conversation_id, body.messages[-1].content,
             base64.urlsafe_b64decode(state).decode() if state else None)
     return response
 
