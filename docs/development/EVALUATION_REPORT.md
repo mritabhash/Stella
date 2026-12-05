@@ -127,3 +127,21 @@ scripts/measure_image_tokens.py sent drawn pictures, prepared as the chat servic
 The service shrinks every picture to fit 1024 × 1024, so no picture takes more than 1,026 tokens. The allowance of 1,100 used when trimming long conversations is therefore enough. A test now checks it against this file, and another checks that large pictures are shrunk before the model sees them.
 
 A 1024 × 1024 picture was then sent through the chat endpoint to the real model after six earlier messages of 600 and 2,390 characters, in Bengali, English and Bengali numerals. All six were answered. In the longest Bengali conversations only the question itself fit beside the picture; in English three of seven messages did. The quality of the replies was not reviewed. One Bengali reply did not describe the picture, and others called a red square "ice".
+
+## December 5 photos shrunk in the browser (B01-IMG-002)
+
+The app now prepares a chosen photo before sending it (src/photo.js). A photo that already fits 1024 × 1024 and 2 MB is sent unchanged, byte for byte. A larger one is shrunk to fit 1024 × 1024, the size the service already reduced it to before the model saw it. It is saved as lossless PNG, or as JPEG at quality 95 only when the PNG would be over 2 MB; the service itself re-encodes every picture as JPEG at quality 85. The photo's own orientation is applied. Files up to 20 MB can now be chosen.
+
+Checked in Chrome through the Vite dev server with photos drawn in the browser:
+
+| Photo chosen | Sent |
+|---|---|
+| 4032 × 3024 JPEG, grainy, 4.8 MB | 1024 × 768 PNG, 1.2 MB |
+| 3024 × 4032 JPEG, grainy, 4.8 MB | 768 × 1024 PNG, 1.2 MB |
+| 1170 × 2532 screenshot PNG, 2.1 MB | 473 × 1024 PNG, 0.24 MB |
+| 6000 × 1600 panorama JPEG, 2.2 MB | 1024 × 273 PNG, 0.34 MB |
+| 800 × 600 JPEG, 0.07 MB | unchanged, the same bytes |
+| 1000 × 1000 PNG of pure noise, 2.9 MB | 1000 × 1000 JPEG, 0.83 MB |
+| 1600 × 800 JPEG tagged to be turned 90° | 512 × 1024, turned the right way |
+
+Shrinking took about 1.2 seconds a photo, 2.5 for the noise picture. Through the app's attach button, a 4.7 MB phone photo that was refused before is now attached as 1024 × 768. Not checked: Safari, Firefox, phones, real camera photos, and sending to the model through the app.

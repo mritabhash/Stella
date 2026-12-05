@@ -154,3 +154,13 @@ Astra has begun reviewing. The two defects reported so far are fixed under AR-00
 - Tests: 376 Python tests passed. Setting the allowance to 900 failed two tests
 - Verify: rerun the script under a GPU reservation; send a real phone photo in the app
 - Next action: decide whether the app should shrink photos before sending them
+
+## AR-013: Photos shrunk in the browser
+
+- Task, branch: B01-IMG-002, claude/photo-resize, stacked on claude/image-allowance
+- Priority: medium. It changes what the app sends with a picture, and the palm reader now receives the shrunk photo
+- Files: src/photo.js (new), src/photo.test.js (new), `prepareImage` in src/main.jsx, package.json (test list)
+- Behaviour: photos up to 20 MB are accepted. One that already fits is sent byte for byte; a larger one is shrunk to fit 1024 × 1024 and saved losslessly, or as JPEG at quality 95 if that is too large. The refusal messages now say 20 MB and give the reason
+- Tests: 19 JavaScript tests and the build passed. Each of 6 deliberately broken rules failed a test. Checked in Chrome with drawn photos, a rotated photo and the attach button
+- Verify: attach a real phone photo on Safari and an Android phone; check that the palm reader still finds lines on a shrunk photo
+- Next action: review the interface wording with the design owner

@@ -132,3 +132,13 @@ Next action: restart the chat service so it uses the new worker.
 - Review: AR-012
 
 Next action: decide whether the app should shrink photos before sending them.
+
+## B01-IMG-002 checkpoint: photos shrunk in the browser, awaiting review
+
+- Agent: Claude Opus 5.5
+- Branch: claude/photo-resize, stacked on claude/image-allowance
+- Verify: `npm test` (19 passed) and `npm run build`
+- Completed: phone photos up to 20 MB are accepted and shrunk to the size the model sees, losslessly where possible. Small photos are sent unchanged.
+- Review: AR-013
+
+Next action: check on Safari and a phone, and check the palm reader with a shrunk photo.

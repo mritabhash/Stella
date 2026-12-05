@@ -8,6 +8,7 @@ import CollageHome,{BookNavigation,goToReadings} from './CollageHome';
 import Panjika from './Panjika';
 import ChatWorkspace from './ChatWorkspace';
 import {useChatAudio} from './useChatAudio';
+import {preparePhoto} from './photo';
 import {consultationHistory, consultationInput, readConsultation, scopedBranch} from './consultation';
 const art='/art/';
 const uid=()=>crypto.randomUUID();
@@ -48,14 +49,13 @@ function App(){
  function enter(){window.scrollTo({top:0,behavior:'auto'});setView('chat');setNavOpen(false)}
  async function prepareImage(file,palm=false){
   if(!file)return;
-  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>2*1024*1024){setToast('Choose a JPEG, PNG or WebP image under 2 MB.');return}
-  imageReader.current?.abort();const reader=new FileReader();imageReader.current=reader;const run=generation.current;
-  setUploadProgress(0);reader.onprogress=e=>{if(e.lengthComputable)setUploadProgress(Math.round(e.loaded/e.total*100))};
-  reader.onerror=()=>{setToast('Could not read this image. Please try again.');setUploadProgress(null)};
-  reader.onload=async()=>{if(run!==generation.current){setUploadProgress(null);return}
-   const image=String(reader.result);setFiles([{name:file.name,image}]);setUploadProgress(null);
-   if(palm){setStatus('processing');setActivity('palm.segmentation.started');try{const {segmentPalm}=await import('./palmOverlay');const overlay=await segmentPalm(image);if(run===generation.current)setFiles([{name:file.name,image,overlay}])}catch{if(run===generation.current)setToast('Palm lines could not be processed. Try a clear, well-lit palm photo.')}finally{if(run===generation.current){setStatus('idle');setActivity('')}}}
-  };reader.readAsDataURL(file);
+  const choice={};imageReader.current=choice;const run=generation.current;const current=()=>imageReader.current===choice&&run===generation.current;
+  setUploadProgress(0);let image;
+  try{image=(await preparePhoto(file)).image}
+  catch(error){if(current()){setUploadProgress(null);setToast(error?.reason==='type'?'Choose a JPEG, PNG or WebP image.':error?.reason==='size'?'Choose an image under 20 MB.':'Could not read this image. Please try again.')}return}
+  if(!current()){return}
+  setFiles([{name:file.name,image}]);setUploadProgress(null);
+  if(palm){setStatus('processing');setActivity('palm.segmentation.started');try{const {segmentPalm}=await import('./palmOverlay');const overlay=await segmentPalm(image);if(run===generation.current)setFiles([{name:file.name,image,overlay}])}catch{if(run===generation.current)setToast('Palm lines could not be processed. Try a clear, well-lit palm photo.')}finally{if(run===generation.current){setStatus('idle');setActivity('')}}}
  }
  function newChat(){stop();setThreadId(null);setPendingGrant(null);setInput('');setEditing(null);setFiles([]);enter()}
  function updateMessages(id,fn){setThreads(ts=>ts.map(t=>t.id===id?{...t,messages:fn(t.messages)}:t))}
