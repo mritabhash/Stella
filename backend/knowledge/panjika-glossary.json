@@ -1,6 +1,6 @@
 {
   "collection": "panjika-glossary",
-  "version": 2,
+  "version": 3,
   "characters": ["stella"],
   "context": ["panjika", "panchang", "panchanga", "jyotish", "astrology", "astrological", "পঞ্জিকা", "পঞ্জীকা", "পঞ্চাঙ্গ", "জ্যোতিষ"],
   "passages": [
@@ -117,12 +117,12 @@
       "bn": "সর্বভারতীয় নিরয়ণ সৌর পঞ্জিকায় প্রতিটি মাসের দিনসংখ্যা নির্দিষ্ট। ভারত সরকার ২০০৪ সালের ১৪ এপ্রিল এটি চালু করে। সেদিন ছিল ১ বৈশাখ ৫১০৫ কল্যব্দ। উদ্দেশ্য ছিল, বিভিন্ন অঞ্চলের আলাদা সৌর পঞ্জিকার জায়গায় ধীরে ধীরে এটি চালু করা।"
     },
     {
-      "id": "panjika-glossary:day-from-sunrise", "concept": "the day counted from sunrise", "revision": 1,
+      "id": "panjika-glossary:day-from-sunrise", "concept": "the day counted from sunrise", "revision": 2,
       "source": "imd-rashtriya-panchang-explanation", "locator": "Sunrise system of reckoning the day",
       "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
-      "aliases": ["day begin", "day start", "day sunrise", "দিন শুরু", "দিন সূর্যোদয়"], "ambiguous": true,
-      "en": "The Rashtriya Panchang counts a day from one sunrise to the next. A tithi that ends after midnight but before sunrise is therefore listed under the earlier day, with times such as 25h for 1 am.",
-      "bn": "রাষ্ট্রীয় পঞ্চাঙ্গে এক সূর্যোদয় থেকে পরের সূর্যোদয় পর্যন্ত একটি দিন ধরা হয়। তাই মাঝরাতের পরে কিন্তু সূর্যোদয়ের আগে কোনও তিথি শেষ হলে তা আগের দিনেই লেখা থাকে। যেমন, রাত ১টা লেখা হয় ২৫টা হিসেবে।"
+      "aliases": ["day begin", "day start", "day sunrise", "দিন শুরু", "দিন সূর্যোদয়", "সূর্য ওঠা তিথি শেষ", "সূর্যোদয় আগে তিথি শেষ"], "ambiguous": true,
+      "en": "The Rashtriya Panchang counts a day from one sunrise to the next at its Central Station in India, not at the reader’s own location. A tithi that ends after midnight but before sunrise is therefore listed under the earlier day, with times such as 25h for 1 am.",
+      "bn": "রাষ্ট্রীয় পঞ্চাঙ্গে ভারতের নির্দিষ্ট কেন্দ্রীয় স্থানের এক সূর্যোদয় থেকে পরের সূর্যোদয় পর্যন্ত একটি দিন ধরা হয়, পাঠকের নিজের জায়গার সূর্যোদয় নয়। তাই মাঝরাতের পরে কিন্তু সূর্যোদয়ের আগে কোনও তিথি শেষ হলে তা আগের দিনেই লেখা থাকে। যেমন, রাত ১টা লেখা হয় ২৫টা হিসেবে।"
     },
     {
       "id": "panjika-glossary:ahoratra", "concept": "ahoratra", "revision": 1,
@@ -133,12 +133,12 @@
       "bn": "কোনও তিথি, নক্ষত্র বা যোগ এক সূর্যোদয় থেকে পরের সূর্যোদয়ের মধ্যে শেষ না হলে পঞ্চাঙ্গে “অহোরাত্র” লেখা হয়। অর্থাৎ সেটি সারা দিন ও রাত জুড়ে থাকে।"
     },
     {
-      "id": "panjika-glossary:same-instant", "concept": "tithi ends at one instant everywhere", "revision": 1,
+      "id": "panjika-glossary:same-instant", "concept": "tithi ends at one instant everywhere", "revision": 2,
       "source": "imd-rashtriya-panchang-explanation", "locator": "Ending moments of tithi, nakshatra, yoga and karana",
       "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
       "aliases": ["tithi same everywhere", "tithi everywhere", "tithi same time", "tithi different place", "tithi different city", "tithi different country", "tithi depend location", "তিথি সব জায়গা", "তিথি সব দেশ", "তিথি একই সময়"],
-      "en": "A tithi, nakshatra, yoga or karana ends at the same instant everywhere on Earth. The local clock time differs by time zone, and the sunrise used to assign it to a day differs by place.",
-      "bn": "তিথি, নক্ষত্র, যোগ বা করণ পৃথিবীর সব জায়গায় একই মুহূর্তে শেষ হয়। তবে সময় অঞ্চল অনুযায়ী ঘড়ির সময় আলাদা হয়। যে সূর্যোদয় ধরে দিন ঠিক করা হয়, সেটিও জায়গা অনুযায়ী বদলায়।"
+      "en": "A tithi, nakshatra, yoga or karana ends at the same instant everywhere on Earth. Almanacs that calculate differently may still print different times. The local clock time differs by time zone, and the sunrise used to assign it to a day differs by place.",
+      "bn": "তিথি, নক্ষত্র, যোগ বা করণ পৃথিবীর সব জায়গায় একই মুহূর্তে শেষ হয়। তবে গণনার পদ্ধতি আলাদা হলে দুটি পঞ্জিকার সময় আলাদা হতে পারে। আর সময় অঞ্চল অনুযায়ী ঘড়ির সময় আলাদা হয়। যে সূর্যোদয় ধরে দিন ঠিক করা হয়, সেটিও জায়গা অনুযায়ী বদলায়।"
     },
     {
       "id": "panjika-glossary:sunrise", "concept": "how the Rashtriya Panchang defines sunrise", "revision": 1,
@@ -149,20 +149,20 @@
       "bn": "সূর্যের উপরের প্রান্ত দিগন্তে দেখা দেওয়ার মুহূর্তকে রাষ্ট্রীয় পঞ্চাঙ্গে সূর্যোদয় ধরা হয়। প্রতিসরণের জন্য ৩১′ এবং সূর্যের ব্যাসার্ধের জন্য ১৬′ ধরা হয়। তাই তখন সূর্যের কেন্দ্র দিগন্তের ৪৭′ নীচে থাকে।"
     },
     {
-      "id": "panjika-glossary:moon-age", "concept": "age of the Moon", "revision": 1,
+      "id": "panjika-glossary:moon-age", "concept": "age of the Moon", "revision": 2,
       "source": "imd-rashtriya-panchang-explanation", "locator": "Moon’s age",
       "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
       "aliases": ["moon age", "চাঁদ বয়স", "চন্দ্র বয়স"], "ambiguous": true,
-      "en": "In a Panchang, the Moon’s age is the number of mean solar days since the last new moon. The Rashtriya Panchang gives it at sunrise.",
-      "bn": "পঞ্চাঙ্গে চাঁদের বয়স মানে শেষ অমাবস্যার পর কত গড় সৌরদিন কেটেছে। রাষ্ট্রীয় পঞ্চাঙ্গে সূর্যোদয়ের সময়ের বয়স দেওয়া হয়।"
+      "en": "In a Panchang, the Moon’s age is the number of mean solar days since the last new moon. The Rashtriya Panchang gives it at sunrise at its Central Station in India.",
+      "bn": "পঞ্চাঙ্গে চাঁদের বয়স মানে শেষ অমাবস্যার পর কত গড় সৌরদিন কেটেছে। রাষ্ট্রীয় পঞ্চাঙ্গে ভারতের নির্দিষ্ট কেন্দ্রীয় স্থানের সূর্যোদয়ের সময়ের বয়স দেওয়া হয়।"
     },
     {
-      "id": "panjika-glossary:ahargana", "concept": "Kali ahargana", "revision": 1,
+      "id": "panjika-glossary:ahargana", "concept": "Kali ahargana", "revision": 2,
       "source": "imd-rashtriya-panchang-explanation", "locator": "Kali ahargana and Julian day",
       "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
       "aliases": ["ahargana", "ahargan", "অহর্গণ"],
-      "en": "Kali ahargana is a running count of days since the midnight between 17 and 18 February 3102 BCE in the Julian calendar, the starting point of the Kali Era.",
-      "bn": "জুলিয়ান পঞ্জিকার খ্রিস্টপূর্ব ৩১০২ সালের ১৭ ও ১৮ ফেব্রুয়ারির মাঝরাত থেকে কল্যব্দের শুরু ধরা হয়। তখন থেকে মোট যত দিন কেটেছে, সেই সংখ্যাই কলি অহর্গণ।"
+      "en": "Kali ahargana is a running count of days from the starting point of the Kali Era: midnight, Indian Standard Time, between 17 and 18 February 3102 BCE in the Julian calendar. The Rashtriya Panchang gives the count at midnight Indian Standard Time.",
+      "bn": "জুলিয়ান পঞ্জিকার খ্রিস্টপূর্ব ৩১০২ সালের ১৭ ও ১৮ ফেব্রুয়ারির মাঝরাত (ভারতীয় প্রমাণ সময়) থেকে কল্যব্দের শুরু ধরা হয়। তখন থেকে মোট যত দিন কেটেছে, সেই সংখ্যাই কলি অহর্গণ। রাষ্ট্রীয় পঞ্চাঙ্গে ভারতীয় প্রমাণ সময় মাঝরাতের হিসাব দেওয়া হয়।"
     }
   ]
 }

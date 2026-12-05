@@ -2,8 +2,12 @@
 import asyncio
 import base64
 import json
+import os
 import sqlite3
+import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import httpx
 import pytest
@@ -468,12 +472,184 @@ def test_a_version_1_database_and_backup_are_upgraded(tmp_path, monkeypatch):
         with store.transaction() as db:
             db.execute("INSERT INTO users VALUES ('u1', 'mitra', ?, 1, 0)", (accounts.hash_password(PASSWORD),))
         store.backup(copy)
-    for _ in range(2):  # The live file first, then the restored backup.
+    for upgraded in (True, False):  # The live file first, then the restored backup, where history starts off.
         token = login("mitra").json()["token"]
-        assert call("GET", "", token).json()["save_history"] is True
+        assert call("GET", "", token).json()["save_history"] is upgraded
         assert chat("What is a tithi?", token, conversation_id=new_chat(token)).status_code == 200
         assert len(store.query("SELECT * FROM messages")) == 2
         store.restore(copy)
+
+
+def test_a_restore_does_not_undo_later_deletions_or_consent(tmp_path):
+    mitra, rao = register("mitra"), register("rao")
+    register("leaver")
+    leaver = login("leaver").json()["token"]
+    kept, dropped, other = new_chat(mitra), new_chat(mitra), new_chat(rao)
+    for token, thread in ((mitra, kept), (mitra, kept), (mitra, dropped), (rao, other)):
+        chat("What is a tithi?", token, conversation_id=thread)
+    profiles = [call("POST", "/profiles", mitra, json=BIRTH).json()["id"] for _ in range(2)]
+    copy = tmp_path / "copy.sqlite"
+    store.backup(copy)
+
+    first, _, third, _ = [m["id"] for m in call("GET", f"{CHATS}/{kept}", mitra).json()["messages"]]
+    assert call("DELETE", f"{CHATS}/{kept}/messages/{third}", mitra).status_code == 204
+    call("DELETE", f"{CHATS}/{dropped}", mitra)
+    call("DELETE", f"/profiles/{profiles[0]}", mitra)
+    assert call("POST", "/delete", leaver, json=dict(password=PASSWORD)).status_code == 204
+    call("PATCH", "", mitra, json=dict(save_history=False))
+    chat("What is a karana?", rao, conversation_id=other)
+    newest = store.query("SELECT max(id) FROM messages")[0][0]
+
+    previous, changed, record_found = store.restore(copy)
+    assert changed == dict(user=1, profile=1, conversation=1, message=2, password=0) and record_found
+    assert login("leaver").status_code == 401
+    mitra, rao = (login(name).json()["token"] for name in ("mitra", "rao"))
+    assert [p["id"] for p in call("GET", "/profiles", mitra).json()] == profiles[1:]
+    assert call("GET", f"{CHATS}/{dropped}", mitra).status_code == 404
+    assert [m["id"] for m in call("GET", f"{CHATS}/{kept}", mitra).json()["messages"]] == [first, first + 1]
+    assert len(call("GET", f"{CHATS}/{other}", rao).json()["messages"]) == 2  # Another user's history is complete.
+    for token in (mitra, rao):
+        assert call("GET", "", token).json()["save_history"] is False
+
+    # Message ids are not reused, so a later restore cannot mistake a new message for an erased one.
+    assert chat("What is a yoga in the panjika?", mitra, conversation_id=new_chat(mitra)).status_code == 200
+    assert store.query("SELECT max(id) FROM messages")[0][0] == newest + 2
+    later = tmp_path / "later.sqlite"
+    store.backup(later)
+    assert store.restore(later)[1]["message"] == 0
+    # The replaced database is kept until the operator deletes it.
+    with sqlite3.connect(previous) as db:
+        assert db.execute("SELECT count(*) FROM messages").fetchone()[0] == 6
+    db.close()
+
+
+def test_a_password_replaced_after_the_backup_stays_replaced(tmp_path):
+    register("mitra")
+    register("rao")
+    copy, later = tmp_path / "copy.sqlite", tmp_path / "later.sqlite"
+    store.backup(copy)
+    changed = "a different long password"
+    call("POST", "/reset", json=dict(code=accounts.issue_code("mitra"), password=changed))
+    store.backup(later)
+    assert store.restore(later)[1]["password"] == 0  # This backup already has the new password.
+    assert login("mitra", changed).status_code == 200
+    assert store.restore(copy)[1]["password"] == 1
+    for password in (PASSWORD, changed, ""):
+        assert login("mitra", password).status_code == 401
+    assert login("rao").status_code == 200
+    assert call("POST", "/reset", json=dict(code=accounts.issue_code("mitra"), password=PASSWORD)).status_code == 200
+    assert login("mitra").status_code == 200
+    # That reset replaced the password in the second backup too.
+    assert store.restore(later)[1]["password"] == 1
+
+
+def test_a_refused_deletion_is_not_recorded():
+    mitra, rao = register("mitra"), register("rao")
+    thread, profile = new_chat(mitra), call("POST", "/profiles", mitra, json=BIRTH).json()["id"]
+    chat("What is a tithi?", mitra, conversation_id=thread)
+    message = store.query("SELECT min(id) FROM messages")[0][0]
+    for path in (f"/profiles/{profile}", f"{CHATS}/{thread}", f"{CHATS}/{thread}/messages/{message}"):
+        assert call("DELETE", path, rao).status_code == 404
+    assert call("POST", "/delete", mitra, json=dict(password="wrong password")).status_code == 401
+    assert store.query("SELECT * FROM erasure.erased") == []
+
+
+@pytest.mark.parametrize("damage", [
+    "DROP TABLE profiles", "ALTER TABLE messages DROP COLUMN incomplete", "DROP INDEX conversations_owner",
+    "PRAGMA user_version = 1", "PRAGMA user_version = 99", "CREATE TRIGGER t AFTER INSERT ON users BEGIN DELETE FROM users; END"])
+def test_a_backup_with_the_wrong_schema_is_refused(tmp_path, damage):
+    token = register("mitra")
+    copy = tmp_path / "copy.sqlite"
+    store.backup(copy)
+    with sqlite3.connect(copy) as db:
+        db.execute(damage)
+    db.close()
+    with pytest.raises(ValueError):
+        store.restore(copy)
+    assert call("GET", "", token).status_code == 200
+
+
+def test_a_restore_that_fails_midway_changes_nothing(tmp_path, monkeypatch):
+    token = register("mitra")
+    copy = tmp_path / "copy.sqlite"
+    store.backup(copy)
+
+    def fail(*_):
+        raise sqlite3.OperationalError("disk full")
+    monkeypatch.setattr(store, "prepare_restore", fail)
+    with pytest.raises(sqlite3.OperationalError):
+        store.restore(copy)
+    assert call("GET", "", token).status_code == 200
+    assert not [p.name for p in tmp_path.iterdir() if "restor" in p.name]
+
+
+def test_codes_in_a_backup_do_not_work_after_a_restore(tmp_path):
+    register("mitra")
+    invite, reset = accounts.issue_code(), accounts.issue_code("mitra")
+    copy = tmp_path / "copy.sqlite"
+    store.backup(copy)
+    store.restore(copy)
+    assert call("POST", "/register", json=dict(invite=invite, username="rao", password=PASSWORD)).status_code == 403
+    assert call("POST", "/reset", json=dict(code=reset, password=PASSWORD)).status_code == 403
+
+
+def test_a_journal_left_by_the_old_database_is_not_applied_to_the_new_one(tmp_path, monkeypatch):
+    register("mitra")
+    copy = tmp_path / "copy.sqlite"
+    store.backup(copy)
+    original, journal = store.open_database, Path(f"{store.DB_PATH}-journal")
+    journal.write_bytes(b"left over")
+
+    def unreadable(path=None):
+        if path is None:
+            raise sqlite3.DatabaseError("damaged")
+        return original(path)
+    with monkeypatch.context() as damaged:
+        damaged.setattr(store, "open_database", unreadable)
+        previous, _, _ = store.restore(copy)
+    assert not journal.exists() and Path(f"{previous}-journal").read_bytes() == b"left over"
+    assert login("mitra").status_code == 200
+
+
+def test_a_damaged_database_can_be_replaced(tmp_path):
+    register("mitra")
+    copy = tmp_path / "copy.sqlite"
+    store.backup(copy)
+    store.DB_PATH.write_bytes(b"damaged" * 1000)
+    Path(f"{store.DB_PATH}-journal").write_bytes(b"left over")
+    previous, _, _ = store.restore(copy)
+    assert previous.read_bytes().startswith(b"damaged") and not Path(f"{store.DB_PATH}-journal").exists()
+    assert login("mitra").status_code == 200
+
+
+def test_the_operator_commands_restore_in_separate_processes(tmp_path):
+    def operator(*args):
+        return subprocess.run([sys.executable, "scripts/manage_accounts.py", *map(str, args)], capture_output=True, text=True,
+                              cwd=Path(__file__).parents[2], env={**os.environ, "STELLA_ACCOUNTS_DB": str(store.DB_PATH)})
+    token = register("mitra")
+    thread = new_chat(token)
+    copy = tmp_path / "copy.sqlite"
+    assert operator("backup", copy).returncode == 0
+    call("DELETE", f"{CHATS}/{thread}", token)
+    done = operator("restore", copy, "--replace-all-accounts")
+    assert done.returncode == 0 and "1 conversations" in done.stdout and "before-restore" in done.stdout
+    assert not done.stderr and call("GET", "", token).status_code == 401
+    assert call("GET", f"{CHATS}/{thread}", login("mitra").json()["token"]).status_code == 404
+    # Losing the erasure record is reported, because deleted records may then return.
+    store.erasure_path().unlink()
+    done = operator("restore", copy, "--replace-all-accounts")
+    assert done.returncode == 0 and "WARNING: no erasure record" in done.stderr
+
+
+def test_replies_finishing_together_cannot_pass_the_message_limit(monkeypatch):
+    monkeypatch.setattr(accounts, "MAX_MESSAGES", 4)
+    token = register("mitra")
+    thread = new_chat(token)
+    user = accounts.authenticate(f"Bearer {token}")
+    accounts.require_writable(user, "stella", thread)
+    for _ in range(3):  # All three were admitted before any was saved.
+        accounts.record_turn(user, thread, "Question", "Answer", None, False)
+    assert len(store.query("SELECT * FROM messages")) == 4
 
 
 def test_a_failed_migration_leaves_the_previous_schema(monkeypatch):

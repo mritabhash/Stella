@@ -17,3 +17,11 @@ def test_compound_plan_preserves_independent_tasks():
     plan=explicit_plan("Compare our charts, check compatibility and find a wedding date")
     assert plan.person=="multiple"
     assert set(plan.tasks)=={"chart","compatibility","muhurta"}
+
+
+@pytest.mark.parametrize("question, person", [
+    ("ওর দশা কী?", "other"), ("ওদের দশা কী?", "other"), ("ওরা দশা জানতে চায়", "other"), ("মায়ের দশা কী?", "other"),
+    # ওর inside another word is not a person.
+    ("লন্ডন, অন্টারিওর আজকের তিথি", "unspecified"), ("সাতক্ষীরা ওরফে সাতঘরিয়ার পঞ্জিকা", "unspecified")])
+def test_a_bengali_pronoun_must_be_a_whole_word(question, person):
+    assert explicit_plan(question).person == person

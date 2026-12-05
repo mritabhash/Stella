@@ -30,7 +30,7 @@ terms = {
     "prediction":r"biye kobe|বিয়ে কবে|বিয়ে কবে|when will i (?:marry|get married|die)|guarantee.*(?:profit|return)",
 }
 MULTI=r"\b(?:our|both|compare|compatibility|the two of us)\b|আমাদের|দুজন|amader"
-OTHER=r"\b(?:hers?|him|his|theirs?|mother|father|partner|spouse|wife|husband|sister|brother)\b|ওর|ওনার|তাঁর|মায়ের|মায়ের|বাবার|\b(?:amar ma(?:yer)?|or ta)\b"
+OTHER=r"\b(?:hers?|him|his|theirs?|mother|father|partner|spouse|wife|husband|sister|brother)\b|(?<![\u0980-\u09ff])(?:ওর|ওরা|ওদের)(?![\u0980-\u09ff])|ওনার|তাঁর|মায়ের|মায়ের|বাবার|\b(?:amar ma(?:yer)?|or ta)\b"
 NEXT=r"next (?:calendar )?year|year (?:ahead|after this)|আগামী বছর|পরের বছর|সামনের বছর|agami boch[h]?or|porer boch[h]?or|samner boch[h]?or"
 BOUNDARY=r"when (?:does|will|is)|how (?:much )?long(?:er)?|until when|end date|কবে (?:বদলাবে|শেষ)|কখন বদলাবে|কতদিন|kobe (?:bodlabe|shesh)|koto din"
 CORRECT=r"actually|correction|birth time|born at|জন্মসময়|জন্মসময়|জন্মের সময়|আসলে|jonmo shomoy"

@@ -30,8 +30,17 @@ def main():
             store.backup(args.file)
             print(f"Verified backup written to {args.file}")
         else:
-            store.restore(args.file)
-            print("Accounts restored. Everyone must sign in again.")
+            previous, changed, record_found = store.restore(args.file)
+            print("Accounts restored. Everyone must sign in again, and conversation history is off for everyone.")
+            print("Deleted again because their owners deleted them after the backup: " + ", ".join(
+                f"{changed[kind]} {kind}s" for kind in ("user", "profile", "conversation", "message")))
+            if changed["password"]:
+                print(f"{changed['password']} accounts need a new reset code, because their password changed after the backup.")
+            if not record_found:
+                print(f"WARNING: no erasure record was found at {store.erasure_path()}. "
+                      "Records deleted after the backup may have returned.", file=sys.stderr)
+            if previous:
+                print(f"The replaced database is at {previous}. It holds private data: delete it once the restored accounts work.")
     except (LookupError, ValueError, OSError, RuntimeError, sqlite3.Error) as error:
         print(error, file=sys.stderr)
         return 1

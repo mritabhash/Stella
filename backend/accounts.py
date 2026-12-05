@@ -64,7 +64,7 @@ def hash_password(password):
 
 
 def password_matches(password, stored):
-    if stored is None:  # An unknown user costs the same work as a known one.
+    if not stored:  # An unknown user, or a password withdrawn by a restore, costs the same work as a known one.
         _scrypt(password, bytes(16), *SCRYPT)
         return False
     _, n, r, p, salt, expected = stored.split("$")
@@ -220,6 +220,7 @@ def reset_password(body: Reset):
             raise HTTPException(403, "This reset code is invalid or has expired.")
         user_id = code["user_id"]
         db.execute("UPDATE users SET password = ? WHERE id = ?", (password, user_id))
+        store.password_changed(db, user_id, password)
         db.execute("DELETE FROM codes WHERE user_id = ?", (user_id,))
         db.execute("DELETE FROM sessions WHERE user_id = ?", (user_id,))
         db.execute("DELETE FROM attempts WHERE username = (SELECT username FROM users WHERE id = ?)", (user_id,))
@@ -267,6 +268,7 @@ def delete_account(body: Confirmation, user: User):
     check_password(user["username"], body.password)
     with store.transaction() as db:
         db.execute("DELETE FROM users WHERE id = ?", (user["id"],))
+        store.erase(db, "user", [user["id"]])
 
 
 @router.get("/export")
@@ -317,6 +319,7 @@ def delete_profile(profile_id: str, user: User):
     with store.transaction() as db:
         if not db.execute("DELETE FROM profiles WHERE id = ? AND user_id = ?", (profile_id, user["id"])).rowcount:
             raise HTTPException(404, "Profile not found.")
+        store.erase(db, "profile", [profile_id])
 
 
 # Conversation history
@@ -373,6 +376,7 @@ def delete_conversation(character: Character, conversation_id: str, user: User):
         if not db.execute("DELETE FROM conversations WHERE id = ? AND user_id = ? AND character = ?",
                           (conversation_id, user["id"], character)).rowcount:
             raise HTTPException(404, "Conversation not found.")
+        store.erase(db, "conversation", [conversation_id])
 
 
 @router.delete("/characters/{character}/conversations/{conversation_id}/messages/{message_id}", status_code=204)
@@ -384,7 +388,10 @@ def delete_messages_from(character: Character, conversation_id: str, message_id:
                             (message_id, conversation_id, user["id"], character)).fetchone()
         if not target:
             raise HTTPException(404, "Message not found.")
-        db.execute("DELETE FROM messages WHERE conversation_id = ? AND id >= ?", (conversation_id, message_id))
+        later = (conversation_id, message_id)
+        store.erase(db, "message", [row["id"] for row in db.execute(
+            "SELECT id FROM messages WHERE conversation_id = ? AND id >= ?", later).fetchall()])
+        db.execute("DELETE FROM messages WHERE conversation_id = ? AND id >= ?", later)
 
 
 # Chat integration
@@ -419,6 +426,9 @@ def record_turn(user, conversation_id, question, answer, consultation, incomplet
         if not db.execute("""SELECT 1 FROM conversations c JOIN users u ON u.id = c.user_id
                              WHERE c.id = ? AND u.id = ? AND u.save_history AND u.withdrawals = ?""",
                           (conversation_id, user["id"], user["withdrawals"])).fetchone():
+            return
+        # Several replies can pass require_writable together, so the limit is enforced again here.
+        if db.execute("SELECT count(*) FROM messages WHERE conversation_id = ?", (conversation_id,)).fetchone()[0] > MAX_MESSAGES - 2:
             return
         add = "INSERT INTO messages (conversation_id, role, content, consultation, incomplete, created) VALUES (?, ?, ?, ?, ?, ?)"
         db.execute(add, (conversation_id, "user", question, None, 0, now()))

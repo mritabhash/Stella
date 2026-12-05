@@ -1,6 +1,13 @@
-"""Versioned SQLite storage for private account data. Every row belongs to one user."""
+"""Versioned SQLite storage for private account data. Every row belongs to one user.
+
+A second file beside the database, the erasure record, lists the ids of deleted records. Backups
+do not contain it, so restoring one cannot bring back what its owner deleted. It holds no content.
+"""
+import hashlib
 import os
+import shutil
 import sqlite3
+import time
 from contextlib import closing, contextmanager
 from pathlib import Path
 
@@ -63,19 +70,43 @@ def migrate(db):
         raise
 
 
-def open_database():
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    db = sqlite3.connect(DB_PATH, timeout=10, isolation_level=None)
+def erasure_path():
+    return DB_PATH.with_name(DB_PATH.stem + "-erased.sqlite")
+
+
+def open_database(path=None):
+    path = Path(path or DB_PATH)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(path, timeout=10, isolation_level=None)
     try:
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys = ON")
+        migrate(db)
+        # Attached, so a deletion and its record are committed together.
+        db.execute("ATTACH ? AS erasure", (str(erasure_path()),))
+        # An id, or for a password the digest of the hash now in use.
+        db.execute("""CREATE TABLE IF NOT EXISTS erasure.erased (
+            kind TEXT NOT NULL, id TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '', PRIMARY KEY (kind, id))""")
         # Overwrite deleted personal data instead of leaving it in free pages.
         db.execute("PRAGMA secure_delete = ON")
-        migrate(db)
     except BaseException:
         db.close()
         raise
     return db
+
+
+def erase(db, kind, ids):
+    """Record deletions inside the transaction that makes them."""
+    db.executemany("INSERT OR IGNORE INTO erasure.erased (kind, id) VALUES (?, ?)", [(kind, str(i)) for i in ids])
+
+
+def fingerprint(password_hash):
+    return hashlib.sha256(password_hash.encode()).hexdigest()
+
+
+def password_changed(db, user_id, password_hash):
+    """An older password in a backup must not work again after a reset."""
+    db.execute("INSERT OR REPLACE INTO erasure.erased VALUES ('password', ?, ?)", (user_id, fingerprint(password_hash)))
 
 
 @contextmanager
@@ -100,13 +131,20 @@ def read_only(path):
     return sqlite3.connect(f"{Path(path).resolve().as_uri()}?mode=ro", uri=True)
 
 
+def schema(db):
+    return {tuple(row) for row in db.execute("SELECT type, name, sql FROM main.sqlite_master WHERE name NOT LIKE 'sqlite_%'")}
+
+
 def verify(path):
-    """Raise unless ``path`` is an intact account database this version can read."""
-    with closing(read_only(path)) as db:
+    """Raise unless ``path`` is an intact account database with exactly the schema its version should have."""
+    with closing(read_only(path)) as db, closing(sqlite3.connect(":memory:")) as expected:
         if db.execute("PRAGMA integrity_check").fetchone()[0] != "ok" or db.execute("PRAGMA foreign_key_check").fetchone():
             raise ValueError("The database failed its integrity check.")
-        tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
-        if not {"users", "sessions", "codes"} <= tables or not 1 <= db.execute("PRAGMA user_version").fetchone()[0] <= len(MIGRATIONS):
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+        for statements in MIGRATIONS[:version]:
+            for statement in statements:
+                expected.execute(statement)
+        if not 1 <= version <= len(MIGRATIONS) or schema(db) != schema(expected):
             raise ValueError("This is not an account database supported by this version of Stella.")
 
 
@@ -120,12 +158,69 @@ def backup(target):
     verify(target)
 
 
+def message_sequence(db):
+    row = db.execute("SELECT seq FROM main.sqlite_sequence WHERE name = 'messages'").fetchone()
+    return row[0] if row else 0
+
+
+def prepare_restore(db, last_message):
+    """Apply later deletions and password resets to a copy of a backup, and withdraw what a backup cannot vouch for."""
+    with_ids = "SELECT id FROM erasure.erased WHERE kind = ?"
+    db.execute("BEGIN IMMEDIATE")
+    removed = {}
+    for kind, table in (("user", "users"), ("profile", "profiles"), ("conversation", "conversations")):
+        removed[kind] = db.execute(f"DELETE FROM {table} WHERE id IN ({with_ids})", (kind,)).rowcount
+    removed["message"] = db.execute(
+        f"DELETE FROM messages WHERE CAST(id AS TEXT) IN ({with_ids})", ("message",)).rowcount
+    removed["password"] = 0
+    for user_id, current in db.execute("SELECT id, detail FROM erasure.erased WHERE kind = 'password'").fetchall():
+        row = db.execute("SELECT password FROM users WHERE id = ?", (user_id,)).fetchone()
+        if row and fingerprint(row["password"]) != current:
+            # An empty hash matches no password. The operator issues a reset code.
+            removed["password"] += db.execute("UPDATE users SET password = '' WHERE id = ?", (user_id,)).rowcount
+    db.execute("DELETE FROM sessions")
+    db.execute("DELETE FROM codes")
+    db.execute("UPDATE users SET save_history = 0, withdrawals = withdrawals + 1")
+    # A new message must never receive the id of an erased one.
+    erased = db.execute("SELECT max(CAST(id AS INTEGER)) FROM erasure.erased WHERE kind = 'message'").fetchone()[0] or 0
+    last = max(last_message, erased, message_sequence(db))
+    db.execute("DELETE FROM main.sqlite_sequence WHERE name = 'messages'")
+    db.execute("INSERT INTO main.sqlite_sequence (name, seq) VALUES ('messages', ?)", (last,))
+    db.execute("COMMIT")
+    return removed
+
+
 def restore(source):
-    """Replace the live contents with a verified backup. Stop the service first."""
+    """Replace the live accounts with a verified backup. Stop the service first.
+
+    The new file is prepared and checked beside the live one, then swapped in. Returns the path of the
+    replaced database or None, how many records later deletions and password resets changed, and
+    whether an erasure record was there to apply.
+    """
     verify(source)
-    with closing(read_only(source)) as saved, closing(open_database()) as live:
-        saved.backup(live)
-        migrate(live)
-        # Sessions and codes revoked since the backup must not become valid again.
-        live.execute("DELETE FROM sessions")
-        live.execute("DELETE FROM codes")
+    record_found = erasure_path().exists()
+    stamp = f"{time.strftime('%Y%m%d-%H%M%S')}-{os.urandom(2).hex()}"
+    staged, previous = (DB_PATH.with_name(f"{DB_PATH.stem}-{name}-{stamp}.sqlite") for name in ("restoring", "before-restore"))
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    journal = Path(f"{DB_PATH}-journal")
+    last_message = 0
+    if DB_PATH.exists():
+        try:
+            with closing(open_database()) as live:
+                last_message = message_sequence(live)
+        except (sqlite3.DatabaseError, RuntimeError):
+            pass  # A damaged database is a reason to restore. It is still kept below.
+    try:
+        with closing(read_only(source)) as saved, closing(sqlite3.connect(staged)) as copy:
+            saved.backup(copy)
+        with closing(open_database(staged)) as db:
+            removed = prepare_restore(db, last_message)
+        verify(staged)
+        if DB_PATH.exists():
+            shutil.copy2(DB_PATH, previous)
+        if journal.exists():  # It belongs to the replaced file and must not be applied to the new one.
+            os.replace(journal, f"{previous}-journal")
+        os.replace(staged, DB_PATH)
+    finally:
+        staged.unlink(missing_ok=True)
+    return (previous if previous.exists() else None), removed, record_found

@@ -161,6 +161,23 @@ def test_underspecified_calculation_asks_for_inputs(question, ask):
     assert "YYYY-MM-DD" in response.text and "x-stella-passages" not in response.headers
 
 
+@pytest.mark.parametrize("question", [
+    "What is the Christmas Eve tithi?", "What is the Diwali nakshatra?", "What is the tithi during Christmas?", "What is Diwali tithi?",
+    "What is the tithi when Diwali starts?", "What is the New Year tithi?", "What is the Onam tithi?", "Explain the Janmashtami tithi",
+    "দুর্গাপুজোর তিথি কী?", "জন্মদিনের তিথি কী?", "বড়দিনের তিথি কী?",
+])
+def test_a_named_day_asks_for_its_date_instead_of_defining_the_term(question, ask):
+    response = ask(question)
+    assert "YYYY-MM-DD" in response.text and "x-stella-passages" not in response.headers
+
+
+@pytest.mark.parametrize("question", [
+    "What is the Panjika tithi?", "What is the meaning of the word tithi?", "What is the relationship between karana and tithi?",
+    "Explain the idea behind a tithi", "What is the Vedic nakshatra?"])
+def test_describing_the_term_is_still_a_definition(question, ask):
+    assert "x-stella-passages" in ask(question).headers
+
+
 def test_definition_does_not_displace_a_chart_request(ask):
     question = "What is a nakshatra? Make a birth chart"
     assert ask(question).text.startswith("For this birth calculation")

@@ -1,5 +1,5 @@
 {
-  "note": "Each case is [question, expected concept ids]. An empty list means no passage may be returned. Claude wrote both sets. Tune with development only. Once held_out has been used to choose a change, write a new one.",
+  "note": "Each case is [question, expected concept ids]. An empty list means no passage may be returned. Claude wrote both sets, except the last seven development questions, which come from Astra's passage audit and were added after retrieval_results.json was recorded. Tune with development only. Once held_out has been used to choose a change, write a new one.",
   "development": [
     ["What is a tithi?", ["tithi"]],
     ["What does nakshatra mean?", ["nakshatra"]],
@@ -42,7 +42,14 @@
     ["How are you?", []],
     ["আপনি কেমন আছেন?", []],
     ["What is the national calendar of Japan?", []],
-    ["Why do I feel sad?", []]
+    ["Why do I feel sad?", []],
+    ["Tell me about the epoch of Kali ahargana.", ["ahargana"]],
+    ["How is a movable karana different from a fixed karana?", ["karana-kinds"]],
+    ["Ahoratra mane ki?", ["ahoratra"]],
+    ["সূর্য ওঠার আগে তিথি শেষ হলে কোন দিনের পঞ্জিকায় দেখি?", ["day-from-sunrise"]],
+    ["What is the tithi at the coming winter solstice?", []],
+    ["What is the Christmas Eve tithi?", []],
+    ["What is the Moon’s age at my next birthday?", []]
   ],
   "held_out": [
     ["Could you explain what tithis are?", ["tithi"]],

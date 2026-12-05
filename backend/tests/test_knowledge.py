@@ -144,7 +144,7 @@ def test_an_exclusion_is_matched_as_spelled(load):
 # The shipped collection
 
 def test_the_shipped_library_loads_without_errors():
-    assert LIBRARY.errors == {} and LIBRARY.versions == {"panjika-glossary": 2}
+    assert LIBRARY.errors == {} and LIBRARY.versions == {"panjika-glossary": 3}
 
 
 def test_no_shipped_passage_reaches_another_character():
@@ -159,6 +159,14 @@ def test_no_shipped_passage_reaches_another_character():
 def test_development_questions(question, expected):
     reply = glossary_reply(question, "en", "stella")
     assert [p.id.split(":")[1] for p in (reply[1] if reply else [])] == expected
+
+
+def test_location_and_time_zone_qualifiers_are_stated():
+    # Corrections from Astra's passage audit, in both languages.
+    for concept, en, bn in (("day-from-sunrise", "Central Station", "কেন্দ্রীয় স্থান"), ("moon-age", "Central Station", "কেন্দ্রীয় স্থান"),
+                            ("ahargana", "Indian Standard Time", "ভারতীয় প্রমাণ সময়")):
+        passage = LIBRARY.passages["panjika-glossary:" + concept]
+        assert en in passage.en and bn in passage.bn and passage.revision == 2
 
 
 def test_a_new_concept_is_answered_by_the_endpoint_without_a_model(monkeypatch):
