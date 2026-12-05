@@ -224,3 +224,15 @@ Astra has begun reviewing. Her first findings are fixed under AR-006 and her wri
 - Verify: check the altitude reasoning in the report; compare more Drik days, ideally a printed Panjika
 - Display, second commit: the developer chose "Both labelled". The Panjika page marks the moon cells "standard" and adds a line with the Drik times (src/panjikaMoon.js, 3 tests in src/panjikaMoon.test.js); the method notes describe both conventions. Existing classes only. Checked in the browser for Kolkata 2026-12-05. npm test 25 passed; build passed; 594 Python tests passed
 - Next action: the design owner may review the wording and placement of the moon line
+
+## AR-019: Artwork rights register
+
+- Task, branch: P0-ART-001, claude/p0-artwork-rights, stacked on claude/p1-astronomy-accuracy
+- Priority: Priority Zero item D4. Licensing; no code path of the app changes
+- Report: docs/development/ARTWORK_REGISTER.md; per-file record docs/development/ARTWORK_REGISTER.json (61 images)
+- Finding: the 29 PNGs carry C2PA manifests naming ChatGPT gpt-image, OpenAI Media Service API, certificates issued to OpenAI OpCo, LLC, created 2026-12-02 to 2026-12-03. The 32 chibi WebP sprites carry no metadata; their source sheet (SHA-256 83d3bdb6…) is not in the repository, and the PNG sheet in the prototype workspace is a different file with no metadata. The build and the Pages site serve exactly the registered 61 files. `rhea-face-v2.png` is published but unused; 16 images are used only by the art library page
+- Change: scripts/artwork_register.py (new: --write, --check), backend/tests/test_artwork_register.py (new, 4 tests on synthetic images; each of four guards broken in turn made a test fail)
+- Tests: 598 Python tests passed
+- Limitations: C2PA signatures are read, not verified; usage is found by text search; CI cannot run --check because public/ is untracked
+- Verify: run the script yourself; check the C2PA reading against a validator such as c2patool if available
+- Next action: the developer decides D4a to D4d

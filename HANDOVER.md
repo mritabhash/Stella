@@ -193,3 +193,14 @@ Next action: investigate the moonrise and moonset difference Astra measured (4 t
 - Display (developer's decision, "Both labelled"): the Panjika page labels the moon cells "standard" and adds a line with the Drik moonrise and moonset, dated when after midnight. The method notes explain both conventions. Existing classes only; no style changes. Checked in the browser for Kolkata 2026-12-05: standard 02:36 and 14:03, Drik 6 Dec 03:35 and 13:59. src/panjikaMoon.test.js: 3 tests.
 
 Next action: the design owner may want to review the wording and placement of the moon line; then the remaining Priority Zero items (artwork rights register, GeoNames credits, capability registry).
+
+## P0-ART-001 checkpoint: artwork rights register, awaiting review
+
+- Agent: Claude Opus 5.5
+- Branch: claude/p0-artwork-rights, stacked on claude/p1-astronomy-accuracy
+- Verify: `.venv/Scripts/python.exe -m pytest -q`; `.venv/Scripts/python.exe scripts/artwork_register.py --check` (61 images match)
+- Completed: every shipped image is recorded with hash, size, origin, content credentials and where it is used. Report: docs/development/ARTWORK_REGISTER.md
+- Review: AR-019
+- Open: D4a to D4d are the developer's decisions. C2PA signatures were not verified cryptographically
+
+Next action: the developer answers D4a to D4d; then GeoNames credits (D5) and the capability registry.
