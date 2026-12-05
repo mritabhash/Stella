@@ -1,6 +1,6 @@
 # Astra review queue
 
-Astra has begun reviewing. The two defects reported so far are fixed under AR-006, and no item has been approved yet. Claude wrote the code and the tests. The commits are stacked, so review and merge them in this order. Full backend suite: 167 passed at 3e0692b 242 at dcc924e 298 at fc5673d and 343 at 4f94d9c.
+Astra has begun reviewing. Her first findings are fixed under AR-006 and her written reports under AR-007. No item has been approved yet. Claude wrote the code and the tests. The commits are stacked, so review and merge them in this order. Full backend suite: 167 passed at 3e0692b, 242 at dcc924e, 298 at fc5673d, 343 at 4f94d9c and 376 at a69967a, with 19 JavaScript tests.
 
 ## AR-001: Glossary retrieval
 
@@ -112,7 +112,7 @@ Astra has begun reviewing. The two defects reported so far are fixed under AR-00
 - Note: 1e2e5da was committed with two failing tests, corrected in 636e535. Review them together
 - Limitations: listed under long conversations in KNOWN_ISSUES.md
 - Verify: send an image in a long conversation; restart services with the new start script and check GPU memory
-- Next action: review, then measure images and voice under load
+- Next action: review. Pictures and voice were measured afterwards under AR-010
 
 ## AR-009: Licence register
 
@@ -132,7 +132,7 @@ Astra has begun reviewing. The two defects reported so far are fixed under AR-00
 - Found: pictures hold up at 10 users. Voice does not: one recording at a time, others refused and lost, each taking about 6.5 seconds because the speech model reloads every time
 - Tests: 359 Python tests passed. The new tests check that the synthetic picture passes the chat's picture validation and reaches the model
 - Verify: rerun with the command in the script's docstring and `--workloads image voice media`; check the voice finding in the app with two browser tabs
-- Next action: keep the speech model loaded and queue recordings instead of refusing them
+- Next action: review. The voice problem it found is fixed under AR-011
 
 ## AR-011: Voice queue
 
@@ -153,7 +153,7 @@ Astra has begun reviewing. The two defects reported so far are fixed under AR-00
 - Found: the largest picture takes 1,026 tokens, under the 1,100 allowed. Most phone photos never reach Stella because the app refuses files over 2 MB, and a 4032 × 3024 photo is over the service's 12-million-pixel limit
 - Tests: 376 Python tests passed. Setting the allowance to 900 failed two tests
 - Verify: rerun the script under a GPU reservation; send a real phone photo in the app
-- Next action: decide whether the app should shrink photos before sending them
+- Next action: review. Photos are now shrunk in the browser under AR-013
 
 ## AR-013: Photos shrunk in the browser
 
