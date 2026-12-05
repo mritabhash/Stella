@@ -56,3 +56,14 @@ Next action: a native Bengali speaker and a Panchang expert review the 20 passag
 - Review: docs/development/verification/ASTRA_REVIEW_QUEUE.md, item AR-005
 
 Next action: review AR-001 to AR-005 in order. Other branches are tested once they contain the workflow file.
+
+## REVIEW-FIX-001 checkpoint: Astra's two findings fixed, awaiting re-review
+
+- Agent: Claude Opus 5.5
+- Branch: claude/review-fixes, stacked on claude/continuous-integration. Not pushed or merged.
+- Commit: fc5673d
+- Verify: `.venv\Scripts\python.exe -m pytest backend/tests scripts/agents -q`; expected 300 passed
+- Fixed: a reply under way when history consent was withdrawn can no longer be saved under a later consent. A familiar city no longer stands in for another place, in the daily Panjika or in birth charts.
+- Database: schema version 2. Version 1 files and backups upgrade when opened. Code from before fc5673d refuses an upgraded file, so back up first if you may need to go back.
+
+Still open from Astra's review: the account restore drill, an independent Panchang comparison, and a factual review of each of the 20 passages. Claude wrote that code and text, so someone else should do these.

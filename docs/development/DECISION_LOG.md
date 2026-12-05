@@ -25,3 +25,11 @@ Alternatives: SQLite full-text search splits Bengali words at vowel signs. Only 
 Revisit when the library holds long passages or many sources, where word lists stop being practical. Rerun scripts/evaluate_retrieval.py with new held-out questions first.
 
 Consequences: each new concept needs its own word lists. Changes take effect after a restart.
+
+## City names in free text (provisional, REVIEW-FIX-001)
+
+Problem: a preset city's coordinates were used wherever its name appeared, even inside the name of another place.
+
+Decision: use a city only when the words beside it are on a short list of ordinary question words. Otherwise ask.
+
+Alternative: a list of words that signal another place, such as “new” or “Ontario”, would miss every name not on it. The cost of the chosen rule is an extra question for some clear requests.

@@ -1,6 +1,6 @@
 # Astra review queue
 
-Nothing here has been independently reviewed. Claude wrote the code and the tests. The commits are stacked, so review and merge them in this order. Full backend suite: 167 passed at 3e0692b and 242 at dcc924e.
+Astra has begun reviewing. The two defects reported so far are fixed under AR-006, and no item has been approved yet. Claude wrote the code and the tests. The commits are stacked, so review and merge them in this order. Full backend suite: 167 passed at 3e0692b 242 at dcc924e and 298 at fc5673d.
 
 ## AR-001: Glossary retrieval
 
@@ -69,3 +69,16 @@ Nothing here has been independently reviewed. Claude wrote the code and the test
 - Limitations: listed under automatic tests in KNOWN_ISSUES.md
 - Verify: read the first GitHub run, which passed: https://github.com/mritabhash/Stella/actions/runs/47460862115
 - Next action: decide how the palm reader's code should enter the repository. Its upstream is recorded as MIT, but no licence file is in this worktree's copy
+
+## AR-006: Fixes for Astra's first findings
+
+- Task, branch, commit: REVIEW-FIX-001, claude/review-fixes, fc5673d
+- Priority: high. Review it together with AR-002 and AR-003, which it corrects
+- Subsystem and files: backend/accounts.py, backend/store.py, backend/places.py, backend/conversation.py, backend/chart_chat.py, backend/consultation.py
+- Consent race: turning history off and on again during a reply saved that turn. Each withdrawal is now counted, and a turn is saved only if the count is the same as when its request began
+- Wrong city: “in London Ontario”, “New London” and “in tokyo, not kolkata” used a preset city, and “in Tokyo and Paris” dropped Paris. “Birth chart … in London, Ontario” used London, England. A city is now used only when the nearest words on each side are ordinary question words; otherwise Stella asks
+- Tests: 300 Python tests passed; the new cases failed before the fix; each of 15 deliberately broken guards failed a test
+- Limitations: listed under city wording in KNOWN_ISSUES.md
+- Verify: try new place wordings in all three languages; change consent repeatedly during a live streamed reply
+- Still open: the account restore drill, an independent Panchang comparison, and a passage-by-passage factual review
+- Check in the restore drill: restoring a backup also restores the consent setting it contains, so history can be on again for someone who turned it off after the backup. Decide whether a restore should turn history off for everyone

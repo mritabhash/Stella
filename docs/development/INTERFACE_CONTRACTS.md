@@ -14,7 +14,7 @@ Vite proxies `/api/account` and adds the local service credential. Signed-in cal
 | POST /api/account/renew | none | new token |
 | POST /api/account/logout | none; `?everywhere=true` ends all sessions | 204 |
 | GET /api/account | none | username, save_history, created |
-| PATCH /api/account | save_history | same as GET |
+| PATCH /api/account | save_history | same as GET. Turning history off also stops replies under way from being saved, even if it is turned on again |
 | GET /api/account/export | none | account, profiles and conversations |
 | POST /api/account/delete | password | 204; removes the account and all its records |
 | GET, POST /api/account/profiles | birth profile without an id | list, or 201 profile |

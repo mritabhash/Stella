@@ -48,3 +48,7 @@ Concept matching scored 42 of 42 on the development questions, but it was tuned 
 ## December 5 automatic tests (OPS-CI-001)
 
 The commands in .github/workflows/tests.yml were run in order in two fresh clones with new Python and Node installations of the packages. At 99e9b45, 244 Python tests (242 backend, 2 coordination) and 11 JavaScript tests passed and the build completed. At main 4b41def, 61 Python and 11 JavaScript tests passed and the build completed. A deliberate permission fault and a missing import made the backend tests, frontend tests and build steps fail. These were local runs on the development machine. The first GitHub run, at 5f716ec, then passed in 82 seconds with 244 Python and 11 JavaScript tests and a completed build: https://github.com/mritabhash/Stella/actions/runs/47460862115
+
+## December 5 fixes after Astra's review (REVIEW-FIX-001)
+
+Astra reported a consent race and a wrong-city fallback. Both were reproduced before any change. The new regression tests failed on the old code, and 300 Python tests (298 backend, 2 coordination) passed at fc5673d. Fifteen deliberate faults in the new checks were tried. Three first went unnoticed, tests were added, and all 15 now cause a failure. No live browser, live model or GitHub run was made for this commit.

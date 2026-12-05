@@ -9,7 +9,7 @@ Accounts (B01-AUTH-001, not independently reviewed):
 - Someone who knows a username can block its sign-in for 15 minutes with five wrong passwords.
 - The chat limit is counted in one process and resets when that process restarts.
 - The database and its backups are not encrypted. Protect them with Windows account permissions and disk encryption.
-- Restoring an old backup brings back accounts and conversations deleted after it was made.
+- Restoring an old backup brings back accounts and conversations deleted after it was made, and the history setting each user had then.
 - If a browser stores the bearer token, a script injection bug could expose it. Decide where to keep it when the sign-in screen is built.
 
 Daily Panjika: cities outside Kolkata, Dhaka, London and Sydney must be written in English after "in", "for" or "at", with a capital letter. "Now" asks for a date, because the daily result describes sunrise rather than the current moment.
@@ -27,3 +27,9 @@ Automatic tests (OPS-CI-001):
 - The frontend does not build from a fresh clone. src/palmOverlay.js imports the palm reader's code and model weights from ai/third_party, which is not in the repository. The workflow uses placeholders for those two files, so it does not check the palm reader.
 - The artwork in public/ is not in the repository either. A build from a clone succeeds, but its pages have no images.
 - The workflow does not cover the language model, voice, GPU or a real browser.
+
+City wording (REVIEW-FIX-001):
+
+- Only the nearest words on each side of a city are checked. A second place elsewhere in the message, in lower case or in Bengali, can still be missed. The reply always names the city it used.
+- Stella now asks again for some clear requests, such as “my aunt in Kolkata”, because an unfamiliar word beside a city might change which place is meant.
+- The planner reads the ওর inside words such as অন্টারিওর as “his” or “her” and asks whose profile to use.
