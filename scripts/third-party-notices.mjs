@@ -31,7 +31,13 @@ export function describe(folder, root) {
  };
 }
 
-export function render(entries) {
+// Data the local services use and show to the user, credited here as well as beside the data (CC BY 4.0 asks for it).
+export function dataCredits(root) {
+ const file = join(root, 'backend', 'geodata', 'attribution.json');
+ return existsSync(file) ? [JSON.parse(readFileSync(file, 'utf8'))] : [];
+}
+
+export function render(entries, data = []) {
  const missing = entries.filter(entry => !entry.texts.length).map(entry => entry.name);
  const parts = [
   'Third-party notices for this build of Stella.',
@@ -43,6 +49,8 @@ export function render(entries) {
   parts.push('='.repeat(78), `${entry.name} ${entry.version}`, `Declared licence: ${entry.licence}`, '');
   for (const {name, text} of entry.texts) parts.push(`--- ${name} ---`, text, '');
  }
+ if (data.length) parts.push('='.repeat(78), 'Data used by Stella\'s local services (not part of this build)', '');
+ for (const item of data) parts.push(`${item.name} · ${item.url}`, item.text, `Licence: ${item.licence.name}, ${item.licence.url}`, `Changes: ${item.changes}`, item.warranty, '');
  return parts.join('\n') + '\n';
 }
 
@@ -61,7 +69,7 @@ export default function thirdPartyNotices() {
    const entries = [...folders].sort().map(folder => describe(folder, root));
    const missing = entries.filter(entry => !entry.texts.length).map(entry => entry.name);
    if (missing.length) this.warn(`No licence file found for ${missing.join(', ')}; THIRD_PARTY_NOTICES.txt says so.`);
-   this.emitFile({type: 'asset', fileName: 'THIRD_PARTY_NOTICES.txt', source: render(entries)});
+   this.emitFile({type: 'asset', fileName: 'THIRD_PARTY_NOTICES.txt', source: render(entries, dataCredits(root))});
   },
  };
 }

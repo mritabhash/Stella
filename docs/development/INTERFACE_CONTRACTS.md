@@ -52,3 +52,28 @@ Validation errors contain type, location and message, without the submitted valu
 - `panjika_moon`: `null` when the place has no sunrise that day, otherwise `{moonrise, moonset, day_start, day_end, convention}`. Times are ISO 8601 in the place's time zone, and `moonrise` or `moonset` is `null` when it does not happen inside the Panjika day. The day runs from sunrise to the next sunrise, so a time may carry the next date. The convention is the Moon's centre on the true horizon without refraction, which reproduces Drik Panchang's published times.
 
 The Panjika page shows both, labelled (the developer's decision): the moon cells are marked "standard" and a line below gives the Drik times from `panjika_moon` (src/panjikaMoon.js).
+
+## Credits for GeoNames data (P0-GEO-001, D5)
+
+Place names, coordinates and time zones come from GeoNames, which is licensed under CC BY 4.0. GeoNames asks for credit "with a link or another reference to GeoNames". CC BY 4.0 section 3(a) asks anyone sharing the data to:
+- name GeoNames;
+- name the licence and give a link to it;
+- say whether the data was changed;
+- keep the warranty disclaimer.
+
+Section 3(a)(2) allows doing this through a link to a page that carries the information.
+
+**Source of the credit.** `backend/geodata/attribution.json` is the one source. It holds `{id, name, url, text, licence: {name, url}, changes, warranty, used_for}`.
+- `GET /api/characters/stella/places` returns it as `attribution` beside `places`. `places` is unchanged.
+- Every build writes it at the end of `THIRD_PARTY_NOTICES.txt`, which is served at the site root as `/THIRD_PARTY_NOTICES.txt`.
+
+**What the app must show.** The design owner decides where and how it looks; Claude has not changed any screen. Wherever GeoNames data is shown, a credit must be visible or one link away. The credit names GeoNames and links to `attribution.url`, names the licence and links to `attribution.licence.url`, and includes `changes` and `warranty`. A link to `/THIRD_PARTY_NOTICES.txt`, or to a credits page showing `attribution.text`, `changes` and `warranty`, satisfies the link route.
+
+GeoNames data currently appears in:
+- **Birthplace search** (`src/BirthProfileFields.jsx`). The result list shows no credit. After a place is chosen, "GeoNames" appears beside the time zone, without either link.
+- **Chat answers that name a city or birthplace** (Panjika and birth charts). These show no credit. The response does not yet say which data it used. Marking such replies, for example with a response header, is an open backend item.
+- **A saved profile's place.** The place is shown as the user saved it.
+
+**Not affected.** The GitHub Pages site has no backend, so it shows no GeoNames data. The repository redistributes the unmodified `admin1CodesASCII.txt`; `backend/geodata/README.md` credits GeoNames and links the licence beside it.
+
+The credit text is English only. A Bengali version needs a reviewed translation.

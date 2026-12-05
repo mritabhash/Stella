@@ -10,6 +10,16 @@ def ask(*texts):
     return response.text
 
 
+def test_place_search_results_carry_the_geonames_credit():
+    response=TestClient(app).get("/api/characters/stella/places?q=Kolkata",headers={"x-stella-token":TOKEN})
+    body=response.json()
+    assert response.status_code==200 and body["places"]
+    credit=body["attribution"]
+    assert credit["name"]=="GeoNames" and credit["url"]=="https://www.geonames.org/"
+    assert credit["licence"]=={"name":"CC BY 4.0","url":"https://creativecommons.org/licenses/by/4.0/"}
+    assert credit["changes"] and credit["warranty"] and "GeoNames" in credit["text"] and "CC BY 4.0" in credit["text"]
+
+
 def test_explicit_birthplace_uses_geonames():
     assert "Ascendant" in ask("Birth chart, born in Tokyo, Japan on 1999-12-02 at 14:30")
 

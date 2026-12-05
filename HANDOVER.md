@@ -204,3 +204,14 @@ Next action: the design owner may want to review the wording and placement of th
 - Open: D4a to D4d are the developer's decisions. C2PA signatures were not verified cryptographically
 
 Next action: the developer answers D4a to D4d; then GeoNames credits (D5) and the capability registry.
+
+## P0-GEO-001 checkpoint: GeoNames credits, awaiting review
+
+- Agent: Claude Opus 5.5
+- Branch: claude/p0-geonames-credits, stacked on claude/p0-artwork-rights
+- Verify: `.venv/Scripts/python.exe -m pytest -q` (599 passed); `npm test` (26 passed); `npm run build:release`, then read the end of dist/THIRD_PARTY_NOTICES.txt
+- Completed: one source for the GeoNames credit, returned with place results and written into every build's notices. The screen contract is in INTERFACE_CONTRACTS.md
+- Review: AR-020
+- Open: showing the credit on screen (design owner); marking chat answers that use GeoNames; a Bengali credit text
+
+Next action: the capability registry, the last Priority Zero item.

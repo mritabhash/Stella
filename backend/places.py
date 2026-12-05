@@ -19,6 +19,8 @@ DATA = Path(geonamescache.__file__).parent / "data"
 REGIONS = Path(__file__).parent / "geodata/admin1CodesASCII.txt"
 CACHE = Path(__file__).resolve().parents[1] / ".runtime/places-v1-geonamescache-3.0.2.sqlite"
 BUILD_LOCK = Lock()
+# GeoNames data is under CC BY 4.0: anything that shows it must credit GeoNames (INTERFACE_CONTRACTS.md, "Credits").
+ATTRIBUTION = json.loads((Path(__file__).parent / "geodata/attribution.json").read_text(encoding="utf-8"))
 
 
 def key(value):

@@ -364,5 +364,5 @@ def birthplace_search(q: str, x_stella_token: str = Header(default=""), authoriz
         accounts.authenticate(authorization)
     if not 2 <= len(q.strip()) <= 150:
         raise HTTPException(422, "Enter 2–150 characters.")
-    from .places import search
-    return {"places":search(q)}
+    from .places import ATTRIBUTION, search
+    return {"places":search(q),"attribution":ATTRIBUTION}

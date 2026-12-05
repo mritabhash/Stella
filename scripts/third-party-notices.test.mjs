@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
-import {owner, describe, render} from './third-party-notices.mjs';
+import {owner, describe, render, dataCredits} from './third-party-notices.mjs';
 
 const root = join(process.cwd());
 
@@ -21,6 +21,14 @@ test('a package without a licence file is named in a warning, not left out', () 
  assert.match(text, /WARNING: no licence file was found for bare\./);
  assert.match(text, /kept 1\.0\.0\nDeclared licence: MIT\n\n--- LICENSE ---\nMIT License/);
  assert.match(text, /bare 2\.0\.0/);
+});
+
+test('GeoNames is credited with its licence, link and changes', () => {
+ const text = render([], dataCredits(root));
+ assert.match(text, /GeoNames · https:\/\/www\.geonames\.org\//);
+ assert.match(text, /Licence: CC BY 4\.0, https:\/\/creativecommons\.org\/licenses\/by\/4\.0\//);
+ assert.match(text, /Changes: .*does not change the values/);
+ assert.match(text, /as is, without warranty/);
 });
 
 test('licence texts kept in licenses/ are used when the package has none', () => {

@@ -1,0 +1,10 @@
+{
+ "id": "geonames",
+ "name": "GeoNames",
+ "url": "https://www.geonames.org/",
+ "text": "Place names, coordinates and time zones from GeoNames (https://www.geonames.org/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+ "licence": {"name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"},
+ "changes": "Stella uses the cities500 extract as packaged by geonamescache 3.0.2, and admin1CodesASCII.txt. It copies names, alternative names, coordinates, time zones and populations into a local search index, adding region and country names. It does not change the values.",
+ "warranty": "GeoNames provides the data as is, without warranty of accuracy, timeliness or completeness.",
+ "used_for": ["birthplace search", "places named in chat for the Panjika and birth charts", "the place saved in a birth profile"]
+}

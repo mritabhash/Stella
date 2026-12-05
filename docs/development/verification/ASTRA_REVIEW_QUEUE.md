@@ -236,3 +236,14 @@ Astra has begun reviewing. Her first findings are fixed under AR-006 and her wri
 - Limitations: C2PA signatures are read, not verified; usage is found by text search; CI cannot run --check because public/ is untracked
 - Verify: run the script yourself; check the C2PA reading against a validator such as c2patool if available
 - Next action: the developer decides D4a to D4d
+
+## AR-020: GeoNames credits
+
+- Task, branch: P0-GEO-001, claude/p0-geonames-credits, stacked on claude/p0-artwork-rights
+- Priority: Priority Zero item D5. Licensing; shared interface (place search response)
+- Change: backend/geodata/attribution.json (new) holds the credit, licence, changes and warranty. `GET /api/characters/stella/places` adds `attribution` and leaves `places` unchanged. scripts/third-party-notices.mjs writes the credit into THIRD_PARTY_NOTICES.txt. INTERFACE_CONTRACTS.md gains "Credits for GeoNames data"
+- Sources: https://www.geonames.org/export/ ("give credit to GeoNames ... with a link or another reference"); CC BY 4.0 legal code, section 3(a), read on 2026-12-05
+- Tests: one new endpoint test and one new notices test; npm test 26 passed; release build passed; 599 Python tests passed
+- Limitations: no screen shows the full credit yet (design owner); chat answers that use GeoNames places do not mark it; the credit is English only
+- Verify: that the `changes` sentence is accurate against backend/places.py `database()`
+- Next action: the design owner places the credit; the backend can then mark chat answers that use GeoNames
