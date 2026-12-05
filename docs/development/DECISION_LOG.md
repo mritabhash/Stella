@@ -33,3 +33,13 @@ Problem: a preset city's coordinates were used wherever its name appeared, even 
 Decision: use a city only when the words beside it are on a short list of ordinary question words. Otherwise ask.
 
 Alternative: a list of words that signal another place, such as “new” or “Ontario”, would miss every name not on it. The cost of the chosen rule is an extra question for some clear requests.
+
+## Restoring accounts (provisional, REVIEW-FIX-002)
+
+Problem: a backup returned deleted records, old consent and replaced passwords.
+
+Decision: follow Astra's beta decision to restore with history off and keep a durable record of deletions outside the backup. The record is a second SQLite file, attached to every connection so that a deletion and its record are committed together. It holds random ids and password fingerprints, not content.
+
+Alternative: editing each backup after every deletion would fail for copies stored elsewhere.
+
+Consequences: losing the erasure record weakens the guarantee, so it must be kept apart from the backups and never replaced by an older copy.

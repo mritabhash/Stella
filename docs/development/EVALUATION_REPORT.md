@@ -52,3 +52,7 @@ The commands in .github/workflows/tests.yml were run in order in two fresh clone
 ## December 5 fixes after Astra's review (REVIEW-FIX-001)
 
 Astra reported a consent race and a wrong-city fallback. Both were reproduced before any change. The new regression tests failed on the old code, and 300 Python tests (298 backend, 2 coordination) passed at fc5673d. Fifteen deliberate faults in the new checks were tried. Three first went unnoticed, tests were added, and all 15 now cause a failure. No live browser, live model or GitHub run was made for this commit.
+
+## December 5 fixes after Astra's written reports (REVIEW-FIX-002)
+
+At 4f94d9c, 345 Python tests (343 backend, 2 coordination) passed. Twenty deliberate faults were tried. Three first went unnoticed, tests were added, and all 20 now cause a failure. The passage corrections were checked against the saved copy of the IMD page. The held-out retrieval questions gave the same four misses as before. No live browser, live model or GitHub run was made for this commit.

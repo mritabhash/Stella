@@ -9,7 +9,8 @@ Accounts (B01-AUTH-001, not independently reviewed):
 - Someone who knows a username can block its sign-in for 15 minutes with five wrong passwords.
 - The chat limit is counted in one process and resets when that process restarts.
 - The database and its backups are not encrypted. Protect them with Windows account permissions and disk encryption.
-- Restoring an old backup brings back accounts and conversations deleted after it was made, and the history setting each user had then.
+- Restoring accounts: deletions are reapplied from the erasure record. Anything deleted before 4f94d9c, or while that file was missing, can return. The restore command warns when the file is missing.
+- Restoring accounts: profile corrections and new accounts made after the backup are lost. Backups and the replaced database still contain deleted data until the operator deletes those files.
 - If a browser stores the bearer token, a script injection bug could expose it. Decide where to keep it when the sign-in screen is built.
 
 Daily Panjika: cities outside Kolkata, Dhaka, London and Sydney must be written in English after "in", "for" or "at", with a capital letter. "Now" asks for a date, because the daily result describes sunrise rather than the current moment.
@@ -32,4 +33,5 @@ City wording (REVIEW-FIX-001):
 
 - Only the nearest words on each side of a city are checked. A second place elsewhere in the message, in lower case or in Bengali, can still be missed. The reply always names the city it used.
 - Stella now asks again for some clear requests, such as “my aunt in Kolkata”, because an unfamiliar word beside a city might change which place is meant.
-- The planner reads the ওর inside words such as অন্টারিওর as “his” or “her” and asks whose profile to use.
+
+Named days (REVIEW-FIX-002): Stella recognises common English and Bengali festival and occasion names. Others, such as দোলপূর্ণিমা, can still get a definition of the term in Bengali. She cannot look up festival dates, so she asks for the date.

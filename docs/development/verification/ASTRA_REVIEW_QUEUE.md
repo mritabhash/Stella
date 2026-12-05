@@ -1,6 +1,6 @@
 # Astra review queue
 
-Astra has begun reviewing. The two defects reported so far are fixed under AR-006, and no item has been approved yet. Claude wrote the code and the tests. The commits are stacked, so review and merge them in this order. Full backend suite: 167 passed at 3e0692b 242 at dcc924e and 298 at fc5673d.
+Astra has begun reviewing. The two defects reported so far are fixed under AR-006, and no item has been approved yet. Claude wrote the code and the tests. The commits are stacked, so review and merge them in this order. Full backend suite: 167 passed at 3e0692b 242 at dcc924e 298 at fc5673d and 343 at 4f94d9c.
 
 ## AR-001: Glossary retrieval
 
@@ -82,3 +82,20 @@ Astra has begun reviewing. The two defects reported so far are fixed under AR-00
 - Verify: try new place wordings in all three languages; change consent repeatedly during a live streamed reply
 - Still open: the account restore drill, an independent Panchang comparison, and a passage-by-passage factual review
 - Check in the restore drill: restoring a backup also restores the consent setting it contains, so history can be on again for someone who turned it off after the backup. Decide whether a restore should turn history off for everyone
+
+## AR-007: Fixes for Astra's restore review and passage audit
+
+- Task, branch, commit: REVIEW-FIX-002, claude/review-fixes-2, 4f94d9c
+- Priority: high
+- Subsystem and files: backend/store.py, backend/accounts.py, scripts/manage_accounts.py, backend/knowledge/panjika-glossary.json, backend/panjika_glossary.py, backend/planner.py
+- Consent: a restore turns history off for everyone
+- Deletions: deleting an account, profile, conversation or message also records its id in a separate file, in the same transaction. A restore deletes those records again. Message ids are never reused
+- Passwords: if a password was reset after the backup, the old one does not work after a restore. The account needs a new reset code
+- Schema: a backup must match its version's schema exactly. The new database is prepared and checked in a separate file, then swapped in. The replaced database is kept, and the command prints its path
+- Message limit: checked again when a turn is saved. A turn over the limit is not saved, and the reply itself is unaffected
+- Passages: the Central Station is named in day-from-sunrise and moon-age, and Indian Standard Time in ahargana, in both languages. same-instant says that almanacs may calculate differently
+- Routing: a named day, such as “the Christmas Eve tithi”, asks for a date and city. Astra's Bengali question about a tithi ending before sunrise finds its passage
+- Tests: 345 Python tests passed; each of 20 deliberately broken guards failed a test. The operator commands were also tested in separate processes
+- Limitations: listed under restoring accounts in KNOWN_ISSUES.md
+- Verify: rerun the restore drill; check the new Bengali sentences; decide whether the erasure record is durable enough for the beta
+- scripts/review_restore_drill.py expects the deleted conversation to return, so it will now fail at that check

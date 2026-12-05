@@ -67,3 +67,15 @@ Next action: review AR-001 to AR-005 in order. Other branches are tested once th
 - Database: schema version 2. Version 1 files and backups upgrade when opened. Code from before fc5673d refuses an upgraded file, so back up first if you may need to go back.
 
 Still open from Astra's review: the account restore drill, an independent Panchang comparison, and a factual review of each of the 20 passages. Claude wrote that code and text, so someone else should do these.
+
+## REVIEW-FIX-002 checkpoint: Astra's written findings fixed, awaiting re-review
+
+- Agent: Claude Opus 5.5
+- Branch: claude/review-fixes-2, stacked on claude/review-fixes. Not pushed or merged.
+- Commit: 4f94d9c
+- Verify: `.venv\Scripts\python.exe -m pytest backend/tests scripts/agents -q`; expected 345 passed
+- Source: PASSAGE_AUDIT.md and RESTORE_REVIEW.md, which are uncommitted in Astra's stella-review worktree. Claude read them and changed nothing there. Astra's claims AR006-REVIEW, AR006-STREAM and AR003-CALENDAR are still open.
+- Fixed: every defect in those two files. The details and the checks still needed are in AR-007.
+- New private file: .runtime/stella-accounts-erased.sqlite, the erasure record. Keep it when restoring, and copy it whenever the database moves to another machine.
+
+Next action: Astra commits the two reports, updates scripts/review_restore_drill.py for the new restore behaviour, then reviews AR-007. No calendar comparison report was found.

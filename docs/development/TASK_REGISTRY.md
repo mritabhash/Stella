@@ -25,6 +25,7 @@
 | OPS-CI-001 | Claude; first GitHub run passed; awaiting review at 99e9b45 on claude/continuous-integration | Automatic tests and build on every push | A clean checkout passes, and a deliberate fault fails the run |
 | B01-AUTH-001 | Claude; awaiting independent verification at b0b09ff on claude/authentication | Accounts, sessions, saved profiles, opt-in history, backup and restore | Two-account and two-character isolation, consent, expiry, deletion and restore tests pass. See verification/ASTRA_REVIEW_QUEUE.md |
 | REVIEW-FIX-001 | Claude; awaiting re-review at fc5673d on claude/review-fixes | Consent race and wrong-city fallback reported by Astra | A turn is never saved after consent was withdrawn during it; a familiar city never replaces another named place in the tested wordings |
+| REVIEW-FIX-002 | Claude; awaiting re-review at 4f94d9c on claude/review-fixes-2 | Defects in Astra's restore review and passage audit | A restore keeps later deletions, consent withdrawals and password resets; corrected passages match the source |
 | B01-UI-001 | Astra | Sign-in, history consent and account screens | Uses the contract in INTERFACE_CONTRACTS.md; the browser stops being the only store for profiles |
 | B01-MEM-001 | Unassigned; start after B01-AUTH-001 is reviewed | Long-term memory notes | User-approved notes can be listed, corrected, deleted and disabled, and never cross users or characters |
 | P1-LANG-001 | Luna | Evaluation fixtures | New held-out Bengali and Banglish cases, independent human scores tracked separately |
