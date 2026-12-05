@@ -151,3 +151,13 @@ Next action: check on Safari and a phone, and check the palm reader with a shrun
 - Review: AR-014
 
 Next action: the developer decides whether to keep loading fonts from Google (D3).
+
+## REVIEW-FIX-003 checkpoint: erasure record loss fixed, awaiting re-review
+
+- Agent: Claude Opus 5.5
+- Branch: claude/erasure-record, stacked on claude/font-licences
+- Verify: `.venv/Scripts/python.exe -m pytest -q` (387 passed) and `npm test` (19 passed)
+- Completed: Astra's AR-002 finding. A lost or replaced erasure record now closes the accounts instead of being recreated empty, and a restore refuses an unverifiable record. New operator command `copy-erasure-record` and disaster flag `--without-verified-erasure-record`. Database schema version 3.
+- Review: AR-015
+
+Next action: the operator copies the erasure record to another disk after each change of procedure; Astra re-reviews AR-002 with AR-015.

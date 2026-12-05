@@ -145,3 +145,9 @@ Checked in Chrome through the Vite dev server with photos drawn in the browser:
 | 1600 × 800 JPEG tagged to be turned 90° | 512 × 1024, turned the right way |
 
 Shrinking took about 1.2 seconds a photo, 2.5 for the noise picture. Through the app's attach button, a 4.7 MB phone photo that was refused before is now attached as 1024 × 768. Not checked: Safari, Firefox, phones, real camera photos, and sending to the model through the app.
+
+## December 5 erasure record loss (REVIEW-FIX-003)
+
+Astra's loss drill was repeated as tests. With the record deleted, emptied, replaced by another installation's record or by an older copy of its own, the accounts answer 503 and the files are left untouched; nothing is recreated. Restores refuse a backup of other accounts or one newer than the record, before anything is replaced; the operator command exits with 2 and the database bytes are unchanged. A current copy put back is accepted. The disaster procedure withdraws every password.
+
+64 account tests passed, 387 backend tests in all, and 19 JavaScript tests. Ten guards were broken one at a time; each made a test fail. Three did not at first, because an earlier check caught the same case. Those tests were changed so that each check alone stands between the case and success.

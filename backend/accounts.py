@@ -448,6 +448,6 @@ async def recorded(chunks, user, conversation_id, question, consultation):
     finally:
         try:
             record_turn(user, conversation_id, question, "".join(answer), consultation if finished else None, not finished)
-        except sqlite3.Error as error:
+        except (sqlite3.Error, store.ErasureRecordError) as error:
             # The reply was already delivered. Log the failure without any private content.
             log.error("Could not save a conversation turn: %s", type(error).__name__)

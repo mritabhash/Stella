@@ -1,6 +1,6 @@
 # Astra review queue
 
-Astra has begun reviewing. Her first findings are fixed under AR-006 and her written reports under AR-007. No item has been approved yet. Claude wrote the code and the tests. The commits are stacked, so review and merge them in this order. Full backend suite: 167 passed at 3e0692b, 242 at dcc924e, 298 at fc5673d, 343 at 4f94d9c and 376 at a69967a, with 19 JavaScript tests.
+Astra has begun reviewing. Her first findings are fixed under AR-006 and her written reports under AR-007. No item has been approved yet. Claude wrote the code and the tests. The commits are stacked, so review and merge them in this order. Full backend suite: 167 passed at 3e0692b, 242 at dcc924e, 298 at fc5673d, 343 at 4f94d9c, 376 at a69967a and 387 on claude/erasure-record, with 19 JavaScript tests.
 
 ## AR-001: Glossary retrieval
 
@@ -173,3 +173,15 @@ Astra has begun reviewing. Her first findings are fixed under AR-006 and her wri
 - Found: all six families are under the SIL Open Font License 1.1 and none reserves its name, so self-hosting is allowed. The privacy question of loading them from Google remains a decision
 - Verify: compare the table with each family's page on fonts.google.com
 - Next action: the developer decides whether to keep loading fonts from Google
+
+## AR-015: Erasure record loss (re-review of AR-002)
+
+- Task, branch: REVIEW-FIX-003, claude/erasure-record, stacked on claude/font-licences
+- Priority: high. Privacy: deleted records must not return after a restore
+- Finding: Astra's restore review showed that deleting or replacing `.runtime/stella-accounts-erased.sqlite` let the service create an empty record, after which a restore brought deleted people back
+- Files: backend/store.py (schema version 3, `erasure_link`), backend/accounts.py, backend/conversation.py (503 handler), scripts/manage_accounts.py, backend/tests/test_accounts.py
+- Behaviour: the record carries an identity and a change count; the accounts database stores the same pair, and both are counted in one transaction. Opening refuses a missing, blank, foreign or older record, and account endpoints answer 503. A restore checks the backup and record before anything is replaced, and refuses a backup of other accounts or newer than the record. `copy-erasure-record` makes a checked copy. `--without-verified-erasure-record` is the disaster procedure: every password is withdrawn and a warning says deleted records may return. A database from before this change adopts a present record, never a missing one
+- Tests: 64 account tests, 387 backend and 19 JavaScript passed. Each of 10 deliberately broken guards failed a test, after three tests were tightened so that the identity and both backup checks are each needed
+- Limitations: the disaster procedure cannot know what was deleted after the backup; records deleted before 4f94d9c can return; the record and its copies are not encrypted
+- Verify: rerun your loss drill (delete, empty, replace with another installation's record, put back an older copy), then a restore in both modes
+- Next action: re-review AR-002 with this change

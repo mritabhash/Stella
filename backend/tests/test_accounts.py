@@ -500,8 +500,8 @@ def test_a_restore_does_not_undo_later_deletions_or_consent(tmp_path):
     chat("What is a karana?", rao, conversation_id=other)
     newest = store.query("SELECT max(id) FROM messages")[0][0]
 
-    previous, changed, record_found = store.restore(copy)
-    assert changed == dict(user=1, profile=1, conversation=1, message=2, password=0) and record_found
+    previous, changed = store.restore(copy)
+    assert changed == dict(user=1, profile=1, conversation=1, message=2, password=0)
     assert login("leaver").status_code == 401
     mitra, rao = (login(name).json()["token"] for name in ("mitra", "rao"))
     assert [p["id"] for p in call("GET", "/profiles", mitra).json()] == profiles[1:]
@@ -600,15 +600,19 @@ def test_a_journal_left_by_the_old_database_is_not_applied_to_the_new_one(tmp_pa
     original, journal = store.open_database, Path(f"{store.DB_PATH}-journal")
     journal.write_bytes(b"left over")
 
-    def unreadable(path=None):
+    def unreadable(path=None, **options):
         if path is None:
             raise sqlite3.DatabaseError("damaged")
-        return original(path)
+        return original(path, **options)
     with monkeypatch.context() as damaged:
         damaged.setattr(store, "open_database", unreadable)
-        previous, _, _ = store.restore(copy)
+        # An unreadable database cannot vouch for the erasure record, so only the disaster procedure restores.
+        with pytest.raises(store.ErasureRecordError):
+            store.restore(copy)
+        assert journal.exists()
+        previous, _ = store.restore(copy, verified=False)
     assert not journal.exists() and Path(f"{previous}-journal").read_bytes() == b"left over"
-    assert login("mitra").status_code == 200
+    assert login("mitra").status_code == 401  # The disaster procedure withdraws every password.
 
 
 def test_a_damaged_database_can_be_replaced(tmp_path):
@@ -617,8 +621,12 @@ def test_a_damaged_database_can_be_replaced(tmp_path):
     store.backup(copy)
     store.DB_PATH.write_bytes(b"damaged" * 1000)
     Path(f"{store.DB_PATH}-journal").write_bytes(b"left over")
-    previous, _, _ = store.restore(copy)
+    with pytest.raises(store.ErasureRecordError):
+        store.restore(copy)
+    previous, changed = store.restore(copy, verified=False)
     assert previous.read_bytes().startswith(b"damaged") and not Path(f"{store.DB_PATH}-journal").exists()
+    assert changed["password"] == 1 and login("mitra").status_code == 401
+    assert call("POST", "/reset", json=dict(code=accounts.issue_code("mitra"), password=PASSWORD)).status_code == 200
     assert login("mitra").status_code == 200
 
 
@@ -635,10 +643,22 @@ def test_the_operator_commands_restore_in_separate_processes(tmp_path):
     assert done.returncode == 0 and "1 conversations" in done.stdout and "before-restore" in done.stdout
     assert not done.stderr and call("GET", "", token).status_code == 401
     assert call("GET", f"{CHATS}/{thread}", login("mitra").json()["token"]).status_code == 404
-    # Losing the erasure record is reported, because deleted records may then return.
+    # Without its erasure record, a restore is refused before anything changes.
+    record = tmp_path / "record-copy.sqlite"
+    assert operator("copy-erasure-record", record).returncode == 0
     store.erasure_path().unlink()
+    before = store.DB_PATH.read_bytes()
     done = operator("restore", copy, "--replace-all-accounts")
-    assert done.returncode == 0 and "WARNING: no erasure record" in done.stderr
+    assert done.returncode == 2 and "Nothing was changed" in done.stderr and "missing" in done.stderr
+    assert store.DB_PATH.read_bytes() == before
+    # Putting back the latest copy is enough.
+    store.erasure_path().write_bytes(record.read_bytes())
+    assert operator("restore", copy, "--replace-all-accounts").returncode == 0
+    # The disaster procedure restores anyway, withdraws every password and says so.
+    store.erasure_path().unlink()
+    done = operator("restore", copy, "--replace-all-accounts", "--without-verified-erasure-record")
+    assert done.returncode == 0 and "WARNING: restored without a verified erasure record" in done.stderr
+    assert login("mitra").status_code == 401
 
 
 def test_replies_finishing_together_cannot_pass_the_message_limit(monkeypatch):
@@ -664,3 +684,156 @@ def test_a_newer_database_is_refused(monkeypatch):
     monkeypatch.setattr(store, "MIGRATIONS", ())
     with pytest.raises(RuntimeError):
         store.query("SELECT 1")
+
+
+# The erasure record must belong to these accounts and be current (Astra's account re-review).
+
+def deleted_profile_and_reset(tmp_path):
+    """A backup, then a deleted profile and a password reset that only the erasure record remembers."""
+    token = register("mitra")
+    profile = call("POST", "/profiles", token, json=BIRTH).json()["id"]
+    copy = tmp_path / "copy.sqlite"
+    store.backup(copy)
+    call("DELETE", f"/profiles/{profile}", token)
+    call("POST", "/reset", json=dict(code=accounts.issue_code("mitra"), password="a different long password"))
+    return copy
+
+
+def test_a_lost_record_is_not_silently_recreated_by_an_ordinary_read(tmp_path):
+    # Astra's drill: lose the record, read the accounts, then restore the old backup.
+    copy = deleted_profile_and_reset(tmp_path)
+    store.erasure_path().unlink()
+    response = TestClient(conversation.app, raise_server_exceptions=False).post(
+        "/api/account/login", headers={"x-stella-token": TOKEN}, json=dict(username="mitra", password=PASSWORD))
+    assert response.status_code == 503 and "unavailable" in response.text
+    with pytest.raises(store.ErasureRecordError):
+        store.query("SELECT 1")
+    assert not store.erasure_path().exists()
+    before = store.DB_PATH.read_bytes()
+    with pytest.raises(store.ErasureRecordError, match="missing"):
+        store.restore(copy)
+    assert store.DB_PATH.read_bytes() == before and not store.erasure_path().exists()
+
+
+def test_an_older_copy_of_the_record_is_refused(tmp_path):
+    token = register("mitra")
+    profile = call("POST", "/profiles", token, json=BIRTH).json()["id"]
+    copy, old = tmp_path / "copy.sqlite", tmp_path / "old-record.sqlite"
+    store.backup(copy)
+    store.copy_record(old)
+    call("DELETE", f"/profiles/{profile}", token)
+    store.erasure_path().write_bytes(old.read_bytes())
+    with pytest.raises(store.ErasureRecordError, match="older copy"):
+        store.query("SELECT 1")
+    with pytest.raises(store.ErasureRecordError):
+        store.restore(copy)
+
+
+def test_a_current_copy_of_the_record_can_be_put_back(tmp_path):
+    copy = deleted_profile_and_reset(tmp_path)
+    kept = tmp_path / "record.sqlite"
+    store.copy_record(kept)
+    with pytest.raises(FileExistsError):
+        store.copy_record(kept)
+    store.erasure_path().unlink()
+    store.erasure_path().write_bytes(kept.read_bytes())
+    _, changed = store.restore(copy)
+    assert changed["profile"] == 1 and changed["password"] == 1
+    assert login("mitra").status_code == 401 and login("mitra", "a different long password").status_code == 401
+
+
+@pytest.mark.parametrize("replacement", ["blank", "empty file", "other accounts"])
+def test_a_replaced_record_is_refused_and_left_untouched(tmp_path, monkeypatch, replacement):
+    copy = deleted_profile_and_reset(tmp_path)
+    record = store.erasure_path()
+    if replacement == "other accounts":
+        with monkeypatch.context() as other:
+            other.setattr(store, "DB_PATH", tmp_path / "other" / "accounts.sqlite")
+            rao = register("rao")
+            for _ in range(5):  # More changes than ours, so only its identity gives it away.
+                call("DELETE", f"/profiles/{call('POST', '/profiles', rao, json=BIRTH).json()['id']}", rao)
+            elsewhere = store.erasure_path().read_bytes()
+        record.write_bytes(elsewhere)
+    else:
+        record.unlink()
+        if replacement == "blank":
+            sqlite3.connect(record).execute("CREATE TABLE unrelated (x)").connection.close()
+        else:
+            record.write_bytes(b"")
+    contents = record.read_bytes()
+    with pytest.raises(store.ErasureRecordError):
+        store.query("SELECT 1")
+    with pytest.raises(store.ErasureRecordError):
+        store.restore(copy)
+    assert record.read_bytes() == contents
+
+
+def test_a_backup_of_other_accounts_or_newer_than_the_record_is_refused(tmp_path):
+    copy = deleted_profile_and_reset(tmp_path)
+    for change, reason in (("UPDATE erasure_link SET record = 'another installation'", "belongs to another erasure record"),
+                           ("UPDATE erasure_link SET sequence = sequence + 100", "newer than the erasure record")):
+        changed = tmp_path / "changed.sqlite"
+        changed.write_bytes(copy.read_bytes())
+        with sqlite3.connect(changed) as db:
+            db.execute(change)
+        db.close()
+        with pytest.raises(store.ErasureRecordError, match=reason):
+            store.restore(changed)
+        changed.unlink()
+    assert login("mitra", "a different long password").status_code == 200
+
+
+def test_the_disaster_procedure_withdraws_every_password(tmp_path):
+    copy = deleted_profile_and_reset(tmp_path)
+    register("rao")
+    # With the record present, its deletions are still applied, but its freshness is unknown.
+    _, changed = store.restore(copy, verified=False)
+    assert changed["profile"] == 1 and changed["password"] == 1
+    for name, password in (("mitra", PASSWORD), ("mitra", "a different long password")):
+        assert login(name, password).status_code == 401
+    # With the record lost, a new one is started, and the accounts work again after resets.
+    store.erasure_path().unlink()
+    _, changed = store.restore(copy, verified=False)
+    assert changed["profile"] == 0 and store.erasure_path().exists()
+    assert call("POST", "/reset", json=dict(code=accounts.issue_code("mitra"), password=PASSWORD)).status_code == 200
+    assert login("mitra").status_code == 200
+    store.backup(tmp_path / "after.sqlite")
+    assert store.restore(tmp_path / "after.sqlite")[1]["password"] == 0
+
+
+def test_the_disaster_procedure_refuses_another_installations_record(tmp_path, monkeypatch):
+    copy = deleted_profile_and_reset(tmp_path)
+    with monkeypatch.context() as other:
+        other.setattr(store, "DB_PATH", tmp_path / "other" / "accounts.sqlite")
+        register("rao")
+        elsewhere = store.erasure_path().read_bytes()
+    store.erasure_path().write_bytes(elsewhere)
+    with pytest.raises(store.ErasureRecordError, match="other accounts"):
+        store.restore(copy, verified=False)
+
+
+def test_a_database_from_before_record_identities_adopts_its_record_but_never_a_missing_one(monkeypatch, tmp_path):
+    with monkeypatch.context() as old:
+        old.setattr(store, "MIGRATIONS", store.MIGRATIONS[:2])
+        register("mitra")
+    assert login("mitra").status_code == 200  # Upgraded, and linked to the record already beside it.
+    assert store.query("SELECT count(*) FROM erasure_link")[0][0] == 1
+
+    monkeypatch.setattr(store, "DB_PATH", tmp_path / "second" / "accounts.sqlite")
+    with monkeypatch.context() as old:
+        old.setattr(store, "MIGRATIONS", store.MIGRATIONS[:2])
+        register("rao")
+    store.erasure_path().unlink()
+    with pytest.raises(store.ErasureRecordError):
+        store.query("SELECT 1")
+
+
+def test_every_deletion_and_reset_counts_in_the_record_and_the_database():
+    token = register("mitra")
+    profile = call("POST", "/profiles", token, json=BIRTH).json()["id"]
+    def counts():
+        return store.query("SELECT sequence FROM erasure.ledger")[0][0], store.query("SELECT sequence FROM erasure_link")[0][0]
+    start = counts()
+    call("DELETE", f"/profiles/{profile}", token)
+    call("POST", "/reset", json=dict(code=accounts.issue_code("mitra"), password="a different long password"))
+    assert counts() == (start[0] + 2, start[1] + 2) and start[0] == start[1]

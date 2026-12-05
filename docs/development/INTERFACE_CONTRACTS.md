@@ -42,4 +42,4 @@ Validation errors contain type, location and message, without the submitted valu
 
 - `STELLA_REQUIRE_LOGIN=1` refuses anonymous chat, transcription and place search on port 8100. The default is off for local development.
 - `STELLA_ACCOUNTS_DB` changes the database path. The default is .runtime/stella-accounts.sqlite.
-- `.venv/Scripts/python.exe scripts/manage_accounts.py invite`, `reset USERNAME`, `backup FILE`, or `restore FILE --replace-all-accounts`. Stop the chat service before restoring. Restoring signs everyone out, turns history off and reapplies later deletions from `.runtime/stella-accounts-erased.sqlite`.
+- `.venv/Scripts/python.exe scripts/manage_accounts.py invite`, `reset USERNAME`, `backup FILE`, `copy-erasure-record FILE`, or `restore FILE --replace-all-accounts [--without-verified-erasure-record]`. A refused restore prints "Nothing was changed." and exits with 2. While the erasure record is missing or does not match, account endpoints answer 503. Stop the chat service before restoring. Restoring signs everyone out, turns history off and reapplies later deletions from `.runtime/stella-accounts-erased.sqlite`.

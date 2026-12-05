@@ -17,7 +17,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
-from . import accounts, speech
+from . import accounts, speech, store
 from .body_limit import BodyLimit
 from .app import TOKEN, DayRequest, day
 from .chart_chat import birth_reply, place_choices
@@ -37,6 +37,13 @@ app.add_middleware(BodyLimit)
 async def invalid_request(_, error):
     # FastAPI's default response echoes submitted values, which can include passwords and birth details.
     return JSONResponse({"detail": [{key: item[key] for key in ("type", "loc", "msg")} for item in error.errors()]}, 422)
+
+
+@app.exception_handler(store.ErasureRecordError)
+async def accounts_closed(_, error):
+    # The accounts stay closed until an operator puts back the erasure record or restores.
+    accounts.log.error("Accounts are closed: %s", error)
+    return JSONResponse({"detail": "Accounts are unavailable. Please try again later."}, 503)
 
 
 PLACES = {

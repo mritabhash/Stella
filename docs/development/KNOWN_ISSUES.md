@@ -9,7 +9,7 @@ Accounts (B01-AUTH-001, not independently reviewed):
 - Someone who knows a username can block its sign-in for 15 minutes with five wrong passwords.
 - The chat limit is counted in one process and resets when that process restarts.
 - The database and its backups are not encrypted. Protect them with Windows account permissions and disk encryption.
-- Restoring accounts: deletions are reapplied from the erasure record. Anything deleted before 4f94d9c, or while that file was missing, can return. The restore command warns when the file is missing.
+- Restoring accounts: deletions are reapplied from the erasure record. The accounts database and the record now name each other and count changes together, so a lost, blank, replaced or older record stops the accounts (503) and refuses a restore instead of being recreated empty. Keep copies made with `copy-erasure-record` on another disk. If every copy is lost, `restore --without-verified-erasure-record` withdraws all passwords, and records deleted after the backup can return; the operator must reconcile them with their owners. Anything deleted before 4f94d9c can still return.
 - Restoring accounts: profile corrections and new accounts made after the backup are lost. Backups and the replaced database still contain deleted data until the operator deletes those files.
 - If a browser stores the bearer token, a script injection bug could expose it. Decide where to keep it when the sign-in screen is built.
 

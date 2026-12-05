@@ -32,6 +32,7 @@
 | B01-VOICE-001 | Claude; awaiting review on claude/voice-queue | Keep the speech model loaded and queue recordings | Recordings that arrive together are all transcribed, in order, by one loaded model; a stopped, stuck or abandoned transcription never answers another recording |
 | B01-IMG-001 | Claude; awaiting review on claude/image-allowance | Room a picture takes in the model | The trimming allowance covers every measured picture; a picture after a long Bengali conversation is answered |
 | B01-IMG-002 | Claude; awaiting review on claude/photo-resize | Shrink large photos in the browser | Phone photos are accepted; a photo that fits is sent unchanged; a shrunk photo is no smaller than what the model sees and keeps its orientation |
+| REVIEW-FIX-003 | Claude; awaiting re-review on claude/erasure-record | Erasure record loss reported by Astra under AR-002 | A lost, replaced or older erasure record is never silently recreated; restore refuses it unless the disaster procedure is chosen |
 | R01-LIC-002 | Claude; awaiting review on claude/font-licences | Licences of the six web fonts | Each family's licence is read from its source and recorded |
 | B01-UI-001 | Astra | Sign-in, history consent and account screens | Uses the contract in INTERFACE_CONTRACTS.md; the browser stops being the only store for profiles |
 | B01-MEM-001 | Unassigned; start after B01-AUTH-001 is reviewed | Long-term memory notes | User-approved notes can be listed, corrected, deleted and disabled, and never cross users or characters |
