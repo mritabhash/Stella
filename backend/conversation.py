@@ -145,6 +145,17 @@ async def chat(character: str, body: Chat, x_stella_token: str = Header(default=
     return response
 
 
+def definition_response(question, language, character):
+    """A sourced explanation, or None. A named city makes the question a calculation."""
+    definition = glossary_reply(question, language, character)
+    if not definition or panjika_places(question):
+        return None
+    text, passages = definition
+    # Record ids stay out of the chat text; resolve_citation maps them back to the records.
+    headers = {"X-Stella-Passages": ",".join(p.id for p in passages)} if passages else {}
+    return StreamingResponse(iter([text]), media_type="text/plain", headers=headers)
+
+
 async def answer(character, body, x_stella_token):
     """Route one authorised request to the engines, the glossary or the language model."""
     if body.messages[-1].role != "user":
@@ -163,6 +174,10 @@ async def answer(character, body, x_stella_token):
         manual=birth_reply(body.messages,body.language,PLACES,x_stella_token,manual_events)
         if manual is not None:
             return StreamingResponse(iter([manual]),media_type="text/plain",headers=manual_events)
+        # A glossary term needs no model call to classify it.
+        definition = definition_response(question, body.language, character)
+        if definition:
+            return definition
         plan=await resolve_plan(question,matching_context,x_stella_token)
     bn=body.language!="en" or bool(re.search("[অ-হ]",question))
     unavailable=[t for t in (plan.tasks if plan else []) if t in ("muhurta","compatibility","festival","prediction")]
@@ -246,12 +261,9 @@ async def answer(character, body, x_stella_token):
     events = {}
     # Definitions yield to any other requested task and to a named city's calendar.
     other_task = plan and set(plan.tasks) - {"panjika", "ordinary"}
-    definition = glossary_reply(question, body.language, character) if not image and not other_task else None
-    if definition and not panjika_places(question):
-        text, passages = definition
-        # Record ids stay out of the chat text; resolve_citation maps them back to the records.
-        headers = {"X-Stella-Passages": ",".join(p.id for p in passages)} if passages else {}
-        return StreamingResponse(iter([text]), media_type="text/plain", headers=headers)
+    definition = definition_response(question, body.language, character) if not image and not other_task else None
+    if definition:
+        return definition
     result = birth_reply(body.messages, body.language, PLACES, x_stella_token, events) if not image else None
     if result is not None:
         return StreamingResponse(iter([result+("\n\n"+partial if partial else "")]), media_type="text/plain",headers=events)

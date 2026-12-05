@@ -1,0 +1,168 @@
+{
+  "collection": "panjika-glossary",
+  "version": 2,
+  "characters": ["stella"],
+  "context": ["panjika", "panchang", "panchanga", "jyotish", "astrology", "astrological", "পঞ্জিকা", "পঞ্জীকা", "পঞ্চাঙ্গ", "জ্যোতিষ"],
+  "passages": [
+    {
+      "id": "panjika-glossary:tithi", "concept": "tithi", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Details of the Panchang, tithi",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["tithi", "তিথি"],
+      "en": "Tithi measures the Moon’s progress relative to the Sun. Each 12° of gain completes one tithi.",
+      "bn": "সূর্যের তুলনায় চাঁদ ১২° এগোলে একটি তিথি শেষ হয়।"
+    },
+    {
+      "id": "panjika-glossary:nakshatra", "concept": "nakshatra", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Details of the Panchang, nakshatra",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["nakshatra", "নক্ষত্র", "জন্মনক্ষত্র"],
+      "en": "The sidereal zodiac has 27 equal divisions. The Moon’s position in one of them identifies its nakshatra.",
+      "bn": "নিরয়ণ রাশিচক্রের ২৭টি সমান ভাগের যে ভাগে চাঁদ থাকে, সেটিই তখন চাঁদের নক্ষত্র।"
+    },
+    {
+      "id": "panjika-glossary:karana", "concept": "karana", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Details of the Panchang, karana",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["karana", "koron", "করণ"], "excludes": ["কারক", "koran"],
+      "en": "A karana spans half a tithi, or 6° of the Moon’s gain on the Sun.",
+      "bn": "এক তিথির অর্ধেক হল এক করণ। এই সময়ে সূর্যের তুলনায় চাঁদ ৬° এগোয়।"
+    },
+    {
+      "id": "panjika-glossary:yoga", "concept": "yoga", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Details of the Panchang, yoga",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["yoga", "যোগ"], "ambiguous": true,
+      "en": "Panjika yoga uses the sum of the sidereal longitudes of the Sun and Moon, divided into 27 equal sectors.",
+      "bn": "সূর্য ও চাঁদের নিরয়ণ দ্রাঘিমা যোগ করে দেখা হয় ফলটি ২৭টি সমান ভাগের কোনটিতে পড়ছে। তা থেকেই পঞ্জিকার যোগ পাওয়া যায়।"
+    },
+    {
+      "id": "panjika-glossary:five-elements", "concept": "five elements of the panchanga", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Details of the Panchang, first paragraph",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["panchanga", "panchang", "panjika", "পঞ্চাঙ্গ", "পঞ্জিকা", "পঞ্জীকা"], "general": true,
+      "en": "A panchanga, or Panjika, records five elements for each day: the weekday, tithi, nakshatra, yoga and karana. The Rashtriya Panchang also gives sunrise, sunset and national festivals.",
+      "bn": "পঞ্চাঙ্গ বা পঞ্জিকায় প্রতিদিনের পাঁচটি অঙ্গ থাকে: বার, তিথি, নক্ষত্র, যোগ ও করণ। রাষ্ট্রীয় পঞ্চাঙ্গে সূর্যোদয়, সূর্যাস্ত ও জাতীয় উৎসবও দেওয়া থাকে।"
+    },
+    {
+      "id": "panjika-glossary:karana-kinds", "concept": "repeating and fixed karanas", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Details of the Panchang, karana",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["fixed karana", "sthira karana", "repeating karana", "recurring karana", "kind karana", "type karana", "many karana", "স্থির করণ", "করণ প্রকার", "করণ ধরন", "কয়টি করণ", "কয়টা করণ"],
+      "en": "There are 11 karanas. Seven repeat in order from the second half of Shukla Pratipada to the first half of Krishna Chaturdashi. Four fixed karanas fill the remaining half-tithis around the new moon.",
+      "bn": "মোট ১১টি করণ আছে। শুক্ল প্রতিপদের দ্বিতীয়ার্ধ থেকে কৃষ্ণ চতুর্দশীর প্রথমার্ধ পর্যন্ত সাতটি করণ পরপর ফিরে আসে। অমাবস্যার আশেপাশের বাকি অর্ধতিথিগুলিতে থাকে চারটি স্থির করণ।"
+    },
+    {
+      "id": "panjika-glossary:lunar-month", "concept": "lunar month", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Details of the Panchang, tithi",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["lunar month", "চান্দ্রমাস", "চান্দ্র মাস"],
+      "en": "A lunar month runs from the end of one new moon to the end of the next, or from the end of one full moon to the end of the next.",
+      "bn": "এক অমাবস্যার শেষ থেকে পরের অমাবস্যার শেষ, অথবা এক পূর্ণিমার শেষ থেকে পরের পূর্ণিমার শেষ পর্যন্ত সময়কে চান্দ্রমাস বলে।"
+    },
+    {
+      "id": "panjika-glossary:amanta", "concept": "amanta month reckoning", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Lunar month names in the daily text",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["amanta", "amanto", "sukladi", "shukladi", "অমান্ত", "শুক্লাদি"],
+      "en": "In the amanta system, a lunar month is counted from the day after the new moon. The Rashtriya Panchang uses it, and names each month after the sidereal solar month in which that new moon falls.",
+      "bn": "অমান্ত রীতিতে অমাবস্যার পরের দিন থেকে চান্দ্রমাস গোনা হয়। রাষ্ট্রীয় পঞ্চাঙ্গ এই রীতি মানে। ওই অমাবস্যা যে নিরয়ণ সৌরমাসে পড়ে, তার নামেই চান্দ্রমাসের নাম হয়।"
+    },
+    {
+      "id": "panjika-glossary:ayanamsa", "concept": "ayanamsa", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Ayanamsa and the initial point",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["ayanamsa", "ayanamsha", "ayanangsha", "ayanansh", "অয়নাংশ"],
+      "en": "Ayanamsa is the gap between two starting points for measuring longitude: the moving vernal equinox and a point fixed among the stars. The Rashtriya Panchang takes it as zero at the vernal equinox of 285 CE and uses its slowly increasing value for nakshatra and yoga.",
+      "bn": "দ্রাঘিমা মাপার দুটি সূচনাবিন্দু আছে: চলমান মহাবিষুব বিন্দু এবং তারাদের সাপেক্ষে স্থির একটি বিন্দু। এদের ব্যবধানই অয়নাংশ। রাষ্ট্রীয় পঞ্চাঙ্গে ২৮৫ খ্রিস্টাব্দের মহাবিষুবে এর মান শূন্য ধরা হয়, আর নক্ষত্র ও যোগের হিসাবে এর ক্রমবর্ধমান মান ব্যবহার করা হয়।"
+    },
+    {
+      "id": "panjika-glossary:nirayana", "concept": "nirayana or sidereal measurement", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Ayanamsa and the initial point",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["nirayana", "nirayan", "sidereal zodiac", "sidereal longitude", "নিরয়ণ"],
+      "en": "Nirayana, or sidereal, longitude is measured from a point fixed among the stars. This is why the nakshatras keep a permanent relationship with the fixed stars.",
+      "bn": "তারাদের সাপেক্ষে স্থির একটি বিন্দু থেকে যে দ্রাঘিমা মাপা হয়, তাকে নিরয়ণ দ্রাঘিমা বলে। তাই স্থির তারাদের সঙ্গে নক্ষত্রগুলির সম্পর্ক বদলায় না।"
+    },
+    {
+      "id": "panjika-glossary:sayana", "concept": "sayana or tropical measurement", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Ayanamsa and the saura months",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["sayana", "tropical zodiac", "tropical longitude", "সায়ন"],
+      "en": "Sayana, or tropical, longitude is measured from the vernal equinox. Solar months reckoned this way stay in step with the seasons.",
+      "bn": "মহাবিষুব বিন্দু থেকে যে দ্রাঘিমা মাপা হয়, তাকে সায়ন দ্রাঘিমা বলে। এই হিসাবে গোনা সৌরমাস ঋতুর সঙ্গে মিলে চলে।"
+    },
+    {
+      "id": "panjika-glossary:national-calendar", "concept": "National Calendar of India", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "First two paragraphs",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["indian national calendar", "national calendar india", "saka calendar", "shaka calendar", "saka era", "shaka era", "শকাব্দ", "ভারত জাতীয় পঞ্জিকা", "ভারতীয় জাতীয় পঞ্জিকা"],
+      "en": "India’s National Calendar uses the Saka Era and follows the seasonal solar year. The Government of India introduced it on 22 March 1957, which was 1 Chaitra 1879.",
+      "bn": "ভারতের জাতীয় পঞ্জিকা শকাব্দ ব্যবহার করে এবং ঋতুনির্ভর সৌরবছর মেনে চলে। ভারত সরকার ১৯৫৭ সালের ২২ মার্চ এটি চালু করে। সেদিন ছিল ১ চৈত্র ১৮৭৯ শকাব্দ।"
+    },
+    {
+      "id": "panjika-glossary:national-leap-year", "concept": "leap years in the National Calendar of India", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Second paragraph and the table of months",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["indian national calendar leap year", "national calendar india leap year", "saka leap year", "shaka leap year", "শকাব্দ অধিবর্ষ", "শকাব্দ লিপইয়ার"],
+      "en": "To find a leap year in India’s National Calendar, add 78 to the Saka year. It is a leap year if the sum is divisible by 4, except that a multiple of 100 must be divisible by 400. Chaitra then has 31 days and begins on 21 March.",
+      "bn": "শকাব্দের সঙ্গে ৭৮ যোগ করুন। যোগফল ৪ দিয়ে বিভাজ্য হলে সেটি অধিবর্ষ। তবে যোগফল ১০০-র গুণিতক হলে ৪০০ দিয়েও বিভাজ্য হতে হবে। অধিবর্ষে চৈত্র মাস ৩১ দিনের হয় এবং ২১ মার্চ শুরু হয়।"
+    },
+    {
+      "id": "panjika-glossary:nirayana-calendar", "concept": "All-India Nirayana Solar Calendar", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "First paragraph",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["nirayana calendar", "nirayana solar calendar", "kali era", "নিরয়ণ পঞ্জিকা", "নিরয়ণ সৌর পঞ্জিকা", "কল্যব্দ"],
+      "en": "The All-India Nirayana Solar Calendar is a sidereal calendar with fixed month lengths. The Government of India introduced it on 14 April 2004, which was 1 Vaisakha 5105 of the Kali Era, intending it to replace differing regional solar calendars over time.",
+      "bn": "সর্বভারতীয় নিরয়ণ সৌর পঞ্জিকায় প্রতিটি মাসের দিনসংখ্যা নির্দিষ্ট। ভারত সরকার ২০০৪ সালের ১৪ এপ্রিল এটি চালু করে। সেদিন ছিল ১ বৈশাখ ৫১০৫ কল্যব্দ। উদ্দেশ্য ছিল, বিভিন্ন অঞ্চলের আলাদা সৌর পঞ্জিকার জায়গায় ধীরে ধীরে এটি চালু করা।"
+    },
+    {
+      "id": "panjika-glossary:day-from-sunrise", "concept": "the day counted from sunrise", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Sunrise system of reckoning the day",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["day begin", "day start", "day sunrise", "দিন শুরু", "দিন সূর্যোদয়"], "ambiguous": true,
+      "en": "The Rashtriya Panchang counts a day from one sunrise to the next. A tithi that ends after midnight but before sunrise is therefore listed under the earlier day, with times such as 25h for 1 am.",
+      "bn": "রাষ্ট্রীয় পঞ্চাঙ্গে এক সূর্যোদয় থেকে পরের সূর্যোদয় পর্যন্ত একটি দিন ধরা হয়। তাই মাঝরাতের পরে কিন্তু সূর্যোদয়ের আগে কোনও তিথি শেষ হলে তা আগের দিনেই লেখা থাকে। যেমন, রাত ১টা লেখা হয় ২৫টা হিসেবে।"
+    },
+    {
+      "id": "panjika-glossary:ahoratra", "concept": "ahoratra", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Ending moments of tithi, nakshatra, yoga and karana",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["ahoratra", "ahoratro", "অহোরাত্র"],
+      "en": "“Ahoratra” means that a tithi, nakshatra or yoga covers the whole Panchang day: it does not end between one sunrise and the next.",
+      "bn": "কোনও তিথি, নক্ষত্র বা যোগ এক সূর্যোদয় থেকে পরের সূর্যোদয়ের মধ্যে শেষ না হলে পঞ্চাঙ্গে “অহোরাত্র” লেখা হয়। অর্থাৎ সেটি সারা দিন ও রাত জুড়ে থাকে।"
+    },
+    {
+      "id": "panjika-glossary:same-instant", "concept": "tithi ends at one instant everywhere", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Ending moments of tithi, nakshatra, yoga and karana",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["tithi same everywhere", "tithi everywhere", "tithi same time", "tithi different place", "tithi different city", "tithi different country", "tithi depend location", "তিথি সব জায়গা", "তিথি সব দেশ", "তিথি একই সময়"],
+      "en": "A tithi, nakshatra, yoga or karana ends at the same instant everywhere on Earth. The local clock time differs by time zone, and the sunrise used to assign it to a day differs by place.",
+      "bn": "তিথি, নক্ষত্র, যোগ বা করণ পৃথিবীর সব জায়গায় একই মুহূর্তে শেষ হয়। তবে সময় অঞ্চল অনুযায়ী ঘড়ির সময় আলাদা হয়। যে সূর্যোদয় ধরে দিন ঠিক করা হয়, সেটিও জায়গা অনুযায়ী বদলায়।"
+    },
+    {
+      "id": "panjika-glossary:sunrise", "concept": "how the Rashtriya Panchang defines sunrise", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Calculation of sunrise and sunset",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["sunrise defined", "sunrise definition", "sunrise calculated", "sunset defined", "sunset calculated", "sunrise panchang", "সূর্যোদয় হিসাব", "সূর্যোদয় গণনা", "সূর্যাস্ত হিসাব"],
+      "en": "The Rashtriya Panchang takes sunrise as the moment the Sun’s upper edge appears on the horizon. It allows 31′ for refraction and 16′ for the Sun’s radius, so the Sun’s centre is then 47′ below the horizon.",
+      "bn": "সূর্যের উপরের প্রান্ত দিগন্তে দেখা দেওয়ার মুহূর্তকে রাষ্ট্রীয় পঞ্চাঙ্গে সূর্যোদয় ধরা হয়। প্রতিসরণের জন্য ৩১′ এবং সূর্যের ব্যাসার্ধের জন্য ১৬′ ধরা হয়। তাই তখন সূর্যের কেন্দ্র দিগন্তের ৪৭′ নীচে থাকে।"
+    },
+    {
+      "id": "panjika-glossary:moon-age", "concept": "age of the Moon", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Moon’s age",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["moon age", "চাঁদ বয়স", "চন্দ্র বয়স"], "ambiguous": true,
+      "en": "In a Panchang, the Moon’s age is the number of mean solar days since the last new moon. The Rashtriya Panchang gives it at sunrise.",
+      "bn": "পঞ্চাঙ্গে চাঁদের বয়স মানে শেষ অমাবস্যার পর কত গড় সৌরদিন কেটেছে। রাষ্ট্রীয় পঞ্চাঙ্গে সূর্যোদয়ের সময়ের বয়স দেওয়া হয়।"
+    },
+    {
+      "id": "panjika-glossary:ahargana", "concept": "Kali ahargana", "revision": 1,
+      "source": "imd-rashtriya-panchang-explanation", "locator": "Kali ahargana and Julian day",
+      "authorship": "application-authored summary", "checked": "2026-12-05", "expert_review": null, "bengali_review": null, "enabled": true,
+      "aliases": ["ahargana", "ahargan", "অহর্গণ"],
+      "en": "Kali ahargana is a running count of days since the midnight between 17 and 18 February 3102 BCE in the Julian calendar, the starting point of the Kali Era.",
+      "bn": "জুলিয়ান পঞ্জিকার খ্রিস্টপূর্ব ৩১০২ সালের ১৭ ও ১৮ ফেব্রুয়ারির মাঝরাত থেকে কল্যব্দের শুরু ধরা হয়। তখন থেকে মোট যত দিন কেটেছে, সেই সংখ্যাই কলি অহর্গণ।"
+    }
+  ]
+}

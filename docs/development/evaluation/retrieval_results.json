@@ -1,0 +1,504 @@
+{
+ "note": "scripts/evaluate_retrieval.py --embed --held-out, run on 2026-12-05 on the CPU. The held-out questions were first run here and nothing was changed afterwards.",
+ "collections": {
+  "panjika-glossary": 2
+ },
+ "passages": 20,
+ "embedding_threshold": 0.7,
+ "hybrid_threshold": 0.95,
+ "embedding_ranking": {
+  "development": {
+   "questions": 27,
+   "top1": 14,
+   "top3": 17
+  },
+  "held_out": {
+   "questions": 31,
+   "top1": 15,
+   "top3": 24
+  }
+ },
+ "results": {
+  "development": {
+   "concept": {
+    "exact": 42,
+    "found": 29,
+    "wrong": 0,
+    "false_answers": 0,
+    "questions": 42,
+    "answerable": 29,
+    "median_ms": 0.37,
+    "max_ms": 0.49,
+    "misses": []
+   },
+   "embedding": {
+    "exact": 22,
+    "found": 13,
+    "wrong": 10,
+    "false_answers": 4,
+    "questions": 42,
+    "answerable": 29,
+    "median_ms": 14.89,
+    "max_ms": 18.72,
+    "misses": [
+     {
+      "question": "What does nakshatra mean?",
+      "expected": [
+       "nakshatra"
+      ],
+      "got": []
+     },
+     {
+      "question": "নক্ষত্রের মানে কী?",
+      "expected": [
+       "nakshatra"
+      ],
+      "got": [
+       "nirayana-calendar"
+      ]
+     },
+     {
+      "question": "nokkhotro mane ki?",
+      "expected": [
+       "nakshatra"
+      ],
+      "got": [
+       "ayanamsa"
+      ]
+     },
+     {
+      "question": "koron mane ki?",
+      "expected": [
+       "karana"
+      ],
+      "got": []
+     },
+     {
+      "question": "তিথি আর করণ কী?",
+      "expected": [
+       "tithi",
+       "karana"
+      ],
+      "got": [
+       "same-instant"
+      ]
+     },
+     {
+      "question": "পঞ্জিকা কী?",
+      "expected": [
+       "five-elements"
+      ],
+      "got": [
+       "nirayana-calendar"
+      ]
+     },
+     {
+      "question": "ponjika mane ki?",
+      "expected": [
+       "five-elements"
+      ],
+      "got": []
+     },
+     {
+      "question": "Explain the amanta system",
+      "expected": [
+       "amanta"
+      ],
+      "got": []
+     },
+     {
+      "question": "What is ayanamsa?",
+      "expected": [
+       "ayanamsa"
+      ],
+      "got": []
+     },
+     {
+      "question": "সায়ন মানে কী?",
+      "expected": [
+       "sayana"
+      ],
+      "got": [
+       "nirayana-calendar"
+      ]
+     },
+     {
+      "question": "What is the difference between sayana and nirayana?",
+      "expected": [
+       "nirayana",
+       "sayana"
+      ],
+      "got": [
+       "nirayana"
+      ]
+     },
+     {
+      "question": "What is the Saka era?",
+      "expected": [
+       "national-calendar"
+      ],
+      "got": []
+     },
+     {
+      "question": "শকাব্দ কী?",
+      "expected": [
+       "national-calendar"
+      ],
+      "got": [
+       "nirayana"
+      ]
+     },
+     {
+      "question": "When does the Panjika day start?",
+      "expected": [
+       "day-from-sunrise"
+      ],
+      "got": []
+     },
+     {
+      "question": "What does ahoratra mean?",
+      "expected": [
+       "ahoratra"
+      ],
+      "got": []
+     },
+     {
+      "question": "What is Kali ahargana?",
+      "expected": [
+       "ahargana"
+      ],
+      "got": []
+     },
+     {
+      "question": "What is yoga exercise?",
+      "expected": [],
+      "got": [
+       "yoga"
+      ]
+     },
+     {
+      "question": "অতিথি মানে কী?",
+      "expected": [],
+      "got": [
+       "karana-kinds"
+      ]
+     },
+     {
+      "question": "করণ কারক কী?",
+      "expected": [],
+      "got": [
+       "karana-kinds"
+      ]
+     },
+     {
+      "question": "What is a leap year?",
+      "expected": [],
+      "got": [
+       "national-leap-year"
+      ]
+     }
+    ]
+   },
+   "hybrid": {
+    "exact": 42,
+    "found": 29,
+    "wrong": 0,
+    "false_answers": 0,
+    "questions": 42,
+    "answerable": 29,
+    "median_ms": 0.4,
+    "max_ms": 15.71,
+    "misses": []
+   }
+  },
+  "held_out": {
+   "concept": {
+    "exact": 43,
+    "found": 27,
+    "wrong": 2,
+    "false_answers": 0,
+    "questions": 47,
+    "answerable": 31,
+    "median_ms": 0.39,
+    "max_ms": 0.56,
+    "misses": [
+     {
+      "question": "What is the new-moon-ending month system called?",
+      "expected": [
+       "amanta"
+      ],
+      "got": []
+     },
+     {
+      "question": "Why do sidereal and tropical positions differ?",
+      "expected": [
+       "ayanamsa"
+      ],
+      "got": []
+     },
+     {
+      "question": "Why does a tithi after midnight belong to the previous day?",
+      "expected": [
+       "day-from-sunrise"
+      ],
+      "got": [
+       "tithi"
+      ]
+     },
+     {
+      "question": "Does a tithi end at the same moment in London and Kolkata?",
+      "expected": [
+       "same-instant"
+      ],
+      "got": [
+       "tithi"
+      ]
+     }
+    ]
+   },
+   "embedding": {
+    "exact": 24,
+    "found": 11,
+    "wrong": 16,
+    "false_answers": 3,
+    "questions": 47,
+    "answerable": 31,
+    "median_ms": 14.74,
+    "max_ms": 17.26,
+    "misses": [
+     {
+      "question": "Could you explain what tithis are?",
+      "expected": [
+       "tithi"
+      ],
+      "got": []
+     },
+     {
+      "question": "তিথি ব্যাপারটা একটু বুঝিয়ে বলো",
+      "expected": [
+       "tithi"
+      ],
+      "got": [
+       "karana-kinds"
+      ]
+     },
+     {
+      "question": "tithi ta ki?",
+      "expected": [
+       "tithi"
+      ],
+      "got": [
+       "national-calendar"
+      ]
+     },
+     {
+      "question": "What's a nakshatra?",
+      "expected": [
+       "nakshatra"
+      ],
+      "got": []
+     },
+     {
+      "question": "nokhotro kake bole?",
+      "expected": [
+       "nakshatra"
+      ],
+      "got": []
+     },
+     {
+      "question": "নক্ষত্র কাকে বলে?",
+      "expected": [
+       "nakshatra"
+      ],
+      "got": [
+       "karana-kinds"
+      ]
+     },
+     {
+      "question": "Tell me about karanas",
+      "expected": [
+       "karana"
+      ],
+      "got": [
+       "karana-kinds"
+      ]
+     },
+     {
+      "question": "পঞ্জিকায় যোগ বলতে কী বোঝায়?",
+      "expected": [
+       "yoga"
+      ],
+      "got": [
+       "lunar-month"
+      ]
+     },
+     {
+      "question": "What information does a panjika contain? Explain it",
+      "expected": [
+       "five-elements"
+      ],
+      "got": []
+     },
+     {
+      "question": "চান্দ্র মাস কীভাবে গোনা হয়?",
+      "expected": [
+       "lunar-month"
+      ],
+      "got": [
+       "nirayana-calendar"
+      ]
+     },
+     {
+      "question": "অমান্ত মাস কী?",
+      "expected": [
+       "amanta"
+      ],
+      "got": [
+       "day-from-sunrise"
+      ]
+     },
+     {
+      "question": "What is the new-moon-ending month system called?",
+      "expected": [
+       "amanta"
+      ],
+      "got": [
+       "lunar-month"
+      ]
+     },
+     {
+      "question": "Why do sidereal and tropical positions differ?",
+      "expected": [
+       "ayanamsa"
+      ],
+      "got": []
+     },
+     {
+      "question": "ayanangsho ki?",
+      "expected": [
+       "ayanamsa"
+      ],
+      "got": [
+       "national-calendar"
+      ]
+     },
+     {
+      "question": "নিরয়ণ বলতে কী বোঝায়?",
+      "expected": [
+       "nirayana"
+      ],
+      "got": [
+       "karana-kinds"
+      ]
+     },
+     {
+      "question": "What is the Kali era?",
+      "expected": [
+       "nirayana-calendar"
+      ],
+      "got": [
+       "ahargana"
+      ]
+     },
+     {
+      "question": "Why does a tithi after midnight belong to the previous day?",
+      "expected": [
+       "day-from-sunrise"
+      ],
+      "got": []
+     },
+     {
+      "question": "অহোরাত্র কথাটার মানে কী?",
+      "expected": [
+       "ahoratra"
+      ],
+      "got": [
+       "nirayana-calendar"
+      ]
+     },
+     {
+      "question": "Does a tithi end at the same moment in London and Kolkata?",
+      "expected": [
+       "same-instant"
+      ],
+      "got": []
+     },
+     {
+      "question": "তিথি কি সব দেশে একই সময়ে শেষ হয়? ব্যাখ্যা করো",
+      "expected": [
+       "same-instant"
+      ],
+      "got": [
+       "ahoratra"
+      ]
+     },
+     {
+      "question": "What is hot yoga?",
+      "expected": [],
+      "got": [
+       "yoga"
+      ]
+     },
+     {
+      "question": "উপকরণ কী?",
+      "expected": [],
+      "got": [
+       "karana-kinds"
+      ]
+     },
+     {
+      "question": "Why is the sunrise so beautiful?",
+      "expected": [],
+      "got": [
+       "sunrise"
+      ]
+     }
+    ]
+   },
+   "hybrid": {
+    "exact": 43,
+    "found": 27,
+    "wrong": 2,
+    "false_answers": 0,
+    "questions": 47,
+    "answerable": 31,
+    "median_ms": 0.42,
+    "max_ms": 15.61,
+    "misses": [
+     {
+      "question": "What is the new-moon-ending month system called?",
+      "expected": [
+       "amanta"
+      ],
+      "got": []
+     },
+     {
+      "question": "Why do sidereal and tropical positions differ?",
+      "expected": [
+       "ayanamsa"
+      ],
+      "got": []
+     },
+     {
+      "question": "Why does a tithi after midnight belong to the previous day?",
+      "expected": [
+       "day-from-sunrise"
+      ],
+      "got": [
+       "tithi"
+      ]
+     },
+     {
+      "question": "Does a tithi end at the same moment in London and Kolkata?",
+      "expected": [
+       "same-instant"
+      ],
+      "got": [
+       "tithi"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

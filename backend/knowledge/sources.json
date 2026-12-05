@@ -1,0 +1,20 @@
+[
+  {
+    "id": "imd-rashtriya-panchang-explanation",
+    "title": "IMD · Rashtriya Panchanga",
+    "work": "Rashtriya Panchang, Explanation, Saka Era 1948 (2026–2027)",
+    "author": null,
+    "publisher": "Positional Astronomy Centre, India Meteorological Department",
+    "published": null,
+    "language": "en",
+    "tradition": "Rashtriya Panchang",
+    "region": "India",
+    "url": "https://packolkata.imd.gov.in/panchang/en/explanation",
+    "licence": "© Government of India, All Rights Reserved. No reuse licence shown.",
+    "use": "reference-only",
+    "status": "checked",
+    "accessed": "2026-12-05",
+    "characters": ["stella"],
+    "enabled": true
+  }
+]

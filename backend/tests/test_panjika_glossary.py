@@ -1,5 +1,4 @@
 """Glossary retrieval, character scope and citations, in isolation and through the chat endpoint."""
-from dataclasses import replace
 
 import httpx
 import pytest
@@ -37,7 +36,7 @@ def ask(monkeypatch):
 
 def test_record_ids_and_provenance_are_explicit():
     # These ids are permanent. Editing wording, aliases or sources must not change them.
-    assert list(PASSAGES) == [TITHI, NAKSHATRA, KARANA, YOGA]
+    assert list(PASSAGES)[:4] == [TITHI, NAKSHATRA, KARANA, YOGA] and len(PASSAGES) == 20
     for passage in PASSAGES.values():
         assert passage.characters == {"stella"}
         assert passage.concept and passage.en and passage.bn
@@ -128,7 +127,8 @@ def test_two_terms_share_one_citation(ask):
 
 
 def test_citation_comes_from_the_retrieved_record(monkeypatch, ask):
-    other = replace(PASSAGES[KARANA], source_title="Synthetic source", source_url="https://example.test/karana")
+    other = PASSAGES[KARANA].model_copy(update={
+        "source_title": "Synthetic source", "source_url": "https://example.test/karana"})
     monkeypatch.setitem(glossary.PASSAGES, KARANA, other)
     link = "[Synthetic source](https://example.test/karana)"
     assert ask("What is a karana?").text == other.en + "\n\n" + link
