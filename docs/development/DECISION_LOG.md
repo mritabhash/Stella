@@ -11,3 +11,17 @@ Decision: store accounts in one SQLite file using Python's standard library, wit
 Alternatives: PostgreSQL adds a service that about 100 registered users do not need. Signed stateless tokens cannot be revoked without storing them anyway. Cookies would need cross-site request protection and suit a mobile app less well. Email sign-up would collect an address and need a mail service, so recovery uses a one-hour code issued by the operator.
 
 Consequences: no new dependencies. Signing in takes about one second on the development machine, and at most two password checks run at once. History is off by default. Deleted data is overwritten in the database, but earlier backups still contain it. There is no migration of profiles already saved in browsers.
+
+## Knowledge library and search (provisional, K01-LIB-001)
+
+Problem: glossary records lived in Python code, with no licence, review state, revision or way to withdraw a source.
+
+Decision: keep records in versioned JSON files, validated and loaded into memory when the service starts. Match the concept a question names, using word lists in English, Bengali and Romanised Bengali. Do not add embeddings or a vector database.
+
+Reason: on 47 held-out questions, concept matching returned exactly the expected passages for 43. The cached multilingual MiniLM model managed 24 and answered three unrelated questions. Using it as a fallback changed no result. It would also need a separate service, because the application environment has no PyTorch.
+
+Alternatives: SQLite full-text search splits Bengali words at vowel signs. Only one embedding model was tested, so another might do better.
+
+Revisit when the library holds long passages or many sources, where word lists stop being practical. Rerun scripts/evaluate_retrieval.py with new held-out questions first.
+
+Consequences: each new concept needs its own word lists. Changes take effect after a restart.

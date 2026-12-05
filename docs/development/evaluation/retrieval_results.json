@@ -1,5 +1,5 @@
 {
- "note": "scripts/evaluate_retrieval.py --embed --held-out, run on 2026-12-05 on the CPU. The held-out questions were first run here and nothing was changed afterwards.",
+ "note": "scripts/evaluate_retrieval.py --embed --held-out, run on 2026-12-05 on the CPU. First run of the held-out questions, at 7b9660d. A rerun at dcc924e gave the same results apart from timings.",
  "collections": {
   "panjika-glossary": 2
  },

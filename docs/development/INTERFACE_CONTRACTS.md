@@ -34,7 +34,7 @@ Vite proxies `/api/account` and adds the local service credential. Signed-in cal
 
 A signed-in user can send 20 messages a minute. A stopped reply is saved with `incomplete: true`. Each saved answer includes its `consultation` state, so a conversation can be resumed. Requests without these fields or an Authorization header behave as before.
 
-Response headers: `X-Stella-Activity` and `X-Stella-Consultation` are unchanged. `X-Stella-Passages` lists the glossary record ids behind a definition.
+Response headers: `X-Stella-Activity` and `X-Stella-Consultation` are unchanged. `X-Stella-Passages` lists the knowledge passage ids behind a definition. `resolve_citation(id, character)` in backend/panjika_glossary.py returns the record, or None if that character may not read it.
 
 Validation errors contain type, location and message, without the submitted value. JSON bodies over 3.5 MB return 413.
 

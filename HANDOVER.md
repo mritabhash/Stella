@@ -8,7 +8,7 @@ On codex/astra-active the verifier now checks normalized decimal scripts and ful
 
 ## P2-RAG-001 checkpoint: ready for review
 
-Branch codex/claude-active, implementation commit 4381238. It is not pushed or merged. Verify from that worktree with `npm run test:engine`; the expected result is 114 passed.
+Branch codex/claude-active, implementation commit 4381242. It is not pushed or merged. Verify from that worktree with `npm run test:engine`; the expected result is 114 passed.
 
 Stella's four Panjika definitions (Tithi, Nakshatra, Karana, Yoga) are records with permanent ids, character permissions and their own source metadata. `retrieve` and `resolve_citation` in backend/panjika_glossary.py both require a character and return nothing for Rhea or an unknown one. The displayed citation comes from the retrieved records. To trace an answer, read its X-Stella-Passages response header and pass each id to `resolve_citation`.
 
@@ -33,3 +33,15 @@ P2-RAG-002 has since been implemented. See the next section.
 - Review: docs/development/verification/ASTRA_REVIEW_QUEUE.md, items AR-001 to AR-003 in order
 
 Next action: Astra reviews AR-002 before anyone receives an invitation, then builds the sign-in and consent screens (B01-UI-001). The next backend task is B01-MEM-001.
+
+## K01-LIB-001 checkpoint: awaiting independent verification
+
+- Agent: Claude Opus 5.5
+- Branch: claude/knowledge-retrieval, stacked on claude/authentication. Not pushed or merged.
+- Commits: 7b9660d (library), dcc924e (routing fix)
+- Verify: `npm run test:engine`; expected 242 passed
+- Completed: passages and sources are versioned JSON records in backend/knowledge, with 20 Stella passages instead of 4. Chat answers these definitions without calling the language model.
+- To add, correct or withdraw a record: SOURCE_REGISTER.md. Decision: DECISION_LOG.md. Results: EVALUATION_REPORT.md. Limitations: KNOWN_ISSUES.md.
+- Review: docs/development/verification/ASTRA_REVIEW_QUEUE.md, item AR-004
+
+Next action: a native Bengali speaker and a Panchang expert review the 20 passages. Interpretive rules need a source whose licence permits their use.

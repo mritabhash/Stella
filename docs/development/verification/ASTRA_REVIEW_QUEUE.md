@@ -1,10 +1,10 @@
 # Astra review queue
 
-Nothing here has been independently reviewed. Claude wrote the code and the tests. The commits are stacked, so review and merge them in this order. Full backend suite at 3e0692b: 167 passed.
+Nothing here has been independently reviewed. Claude wrote the code and the tests. The commits are stacked, so review and merge them in this order. Full backend suite: 167 passed at 3e0692b and 242 at dcc924e.
 
 ## AR-001: Glossary retrieval
 
-- Task, branch, commit: P2-RAG-001, codex/claude-active, 4381238
+- Task, branch, commit: P2-RAG-001, codex/claude-active, 4381242
 - Priority: medium
 - Subsystem and files: knowledge retrieval; backend/panjika_glossary.py, backend/conversation.py, backend/planner.py
 - Implemented: four character-scoped passages, with citations rendered from the retrieved record
@@ -42,3 +42,17 @@ Nothing here has been independently reviewed. Claude wrote the code and the test
 - Limitations: cities outside the four presets must be written in English after "in", "for" or "at", with a capital letter
 - Verify: compare several results with an independent Panchang; try misleading place names
 - Next action: review with AR-002
+
+## AR-004: Knowledge library
+
+- Task, branch, commit: K01-LIB-001, claude/knowledge-retrieval, 7b9660d and dcc924e
+- Priority: medium
+- Subsystem and files: knowledge retrieval; backend/knowledge/, backend/panjika_glossary.py, backend/conversation.py (`definition_response`), scripts/evaluate_retrieval.py
+- Implemented: versioned sources and passages, 16 new passages, search in three languages, retrieval evaluation
+- Decision: see "Knowledge library and search" in DECISION_LOG.md
+- Reason for review: it decides what each character may read, and 16 factual summaries are new
+- Assumptions: the IMD explanation page is an acceptable reference for general Panchang terms
+- Tests: 242 backend tests passed; each of 19 deliberately broken guards failed a test
+- Limitations: listed under the knowledge library in KNOWN_ISSUES.md
+- Verify: compare every new passage with the cited page; write fresh questions without looking at the word lists; check that definitions answered before the planner never displace a calculation
+- Next action: factual review of the passages, then merge after AR-003

@@ -4,8 +4,17 @@ Swiss Ephemeris files and their recorded digests are under backend/ephe. The Pan
 
 ## Panjika glossary passages
 
-backend/panjika_glossary.py holds four records, each with English and Bengali text and permitted for Stella only: panjika-glossary:tithi, panjika-glossary:nakshatra, panjika-glossary:karana and panjika-glossary:yoga. The ids are permanent. Do not change or reuse them when wording, aliases or sources change.
+backend/knowledge/panjika-glossary.json holds 20 passages in English and Bengali, permitted for Stella only. backend/knowledge/sources.json holds their source. Passage ids are permanent. Do not change or reuse them.
 
-All four cite the explanation page of the India Meteorological Department's Rashtriya Panchang, https://packolkata.imd.gov.in/panchang/en/explanation. The explanations are application-authored summaries, not quotations. On December 5, 2026 the page was fetched and an automated reading found support for all four definitions: 12° per tithi, 27 nirayana divisions per nakshatra cycle, 6° per karana, and the Sun and Moon longitude sum in 27 parts for yoga. No subject expert or native Bengali speaker has reviewed the records.
+All 20 cite the explanation page of the India Meteorological Department's Rashtriya Panchang, https://packolkata.imd.gov.in/panchang/en/explanation. They are application-authored summaries, not quotations. Claude fetched the page on December 5, 2026 and compared the summaries with it. No subject expert or native Bengali speaker has reviewed them, so `expert_review` and `bengali_review` are null in every record.
 
 The page footer reads “© Government of India | All Rights Reserved” and shows no reuse licence. Linking to it does not establish a right to redistribute its text, so do not copy its wording into the collection.
+
+## Changing the library
+
+- Correct a passage: edit its text, raise its `revision` and the collection `version`, and update `checked`. Clear any review date that no longer applies.
+- Withdraw a passage: set its `enabled` to false. To withdraw a source and everything that cites it, set `enabled` to false on the source.
+- Add a source: record its licence and `use`. Keep `status` as `candidate` until someone has read it; candidates are never served. Quotations load only from `public-domain` or `licensed` sources.
+- Add a collection: create another JSON file in backend/knowledge. A character must be listed by both the collection and the source.
+
+Run the tests and restart the chat service afterwards. An invalid collection is logged and left out whole. An invalid sources.json stops the service from starting.

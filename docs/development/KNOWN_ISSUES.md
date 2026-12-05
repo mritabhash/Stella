@@ -13,3 +13,11 @@ Accounts (B01-AUTH-001, not independently reviewed):
 - If a browser stores the bearer token, a script injection bug could expose it. Decide where to keep it when the sign-in screen is built.
 
 Daily Panjika: cities outside Kolkata, Dhaka, London and Sydney must be written in English after "in", "for" or "at", with a capital letter. "Now" asks for a date, because the daily result describes sunrise rather than the current moment.
+
+Knowledge library (K01-LIB-001, not independently reviewed):
+
+- All 20 passages cite one page. No subject expert or native Bengali speaker has reviewed them.
+- Questions that describe a concept without naming it can miss, such as “Why do sidereal and tropical positions differ?”. A question about a tithi after midnight gets the general tithi definition.
+- A definition question that names a city is treated as a calculation and asks for a date.
+- Sources record a region and a tradition, but retrieval does not filter by them. Add this before a second tradition is loaded.
+- নক্ষত্র also means star in ordinary Bengali and always returns the Panjika meaning.
