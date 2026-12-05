@@ -21,6 +21,7 @@ from . import accounts, speech, store
 from .body_limit import BodyLimit
 from .app import TOKEN, DayRequest, day
 from .chart_chat import birth_reply, place_choices
+from .dates import DATE_REASONS, normalise as read_dates, question as date_question
 from .consultation import BirthProfile, ConsultationState, consult, matching_place
 from .places import clean, familiar_cities, is_country, stands_alone
 from .chat_quality import REPLY_TOKENS, fit_history, repetition_start, system_instruction
@@ -111,7 +112,12 @@ def daily_reply(message, language, events=None):
         names = "\n".join(f"- {option[0]}" for option in places[0][:5])
         return (("কোন জায়গাটি বোঝাতে চেয়েছেন? অঞ্চল বা দেশের নাম-সহ প্রশ্নটি আবার লিখুন।" if bn else
                  "Which place do you mean? Please ask again with its region or country.") + "\n\n" + names)
-    dates = re.findall(r"\b\d{4}-\d{2}-\d{2}\b", message)
+    # Dates may be written in Bengali or English, with Bengali or ASCII numerals.
+    normal, unsettled = read_dates(message)
+    unsettled = [item for item in unsettled if item.reason in DATE_REASONS]
+    if unsettled:
+        return date_question(unsettled, bn)
+    dates = re.findall(r"\b\d{4}-\d{2}-\d{2}\b", normal)
     today = re.search(r"\btoday\b|আজ", message, re.I)
     if len(places) != 1 or not places[0] or len(dates) + bool(today) != 1:
         return ("কোন দিনের, কোন শহরের পঞ্জিকা দেখতে চান? তারিখটি YYYY-MM-DD আকারে দিন। শহর হিসেবে কলকাতা, ঢাকা, লন্ডন বা সিডনি বেছে নিতে পারেন। অন্য শহরের নাম ইংরেজিতে লিখুন, যেমন in Tokyo, Japan।" if bn else

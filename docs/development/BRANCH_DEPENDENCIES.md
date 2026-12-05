@@ -19,7 +19,8 @@ Checked 2026-12-05 with `git merge-base --is-ancestor` after `git fetch`. Nothin
 | 12 | `claude/photo-resize` | bc6656b | 11 | 1 | AR-013 | — |
 | 13 | `claude/font-licences` | 9984492 | 12 | 2 | AR-014 | Inter link, addressed in 16 |
 | 14 | `claude/erasure-record` | c8e4b03 | 13 | 1 | AR-015 | — |
-| 15 | `claude/p0-licence-corrections` | see `git log` | 14 | — | AR-016 | — |
+| 15 | `claude/p0-licence-corrections` | b55af86 | 14 | 1 | AR-016 | — |
+| 16 | `claude/p1-bengali-numerals` | see `git log` | 15 | — | AR-017 | — |
 
 Other worktrees: `main` in build-her-use-your-image-gen, `codex/astra-active` and `codex/luna-active` (Astra and Luna), and `codex/ar006-review` in `stella-review`, which holds Astra's uncommitted review reports. Those are not Claude's to change.
 

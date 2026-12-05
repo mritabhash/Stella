@@ -7,12 +7,12 @@ from pydantic import ValidationError
 
 from .app import BirthRequest, natal
 from .places import clean, familiar_cities, search
+from .dates import DATE_REASONS, normalise as read_dates, question as date_question
 
 CHART = re.compile(r"birth\s*chart|natal|ascendant|janma\s*(?:kundali|chok)|jonmo\s*chok|জন্মছক|জন্মকুণ্ডলী|লগ্ন", re.I)
 DASHA = re.compile(r"dasha|dosha period|দশা", re.I)
 DATE = re.compile(r"(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)")
 CLOCK = re.compile(r"(?<!\d)(\d{1,2}):(\d{2})(?:\s*(am|pm)\b)?", re.I)
-DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 PROMPTS = ("For this birth calculation, please provide ", "এই জন্মগণনার জন্য দিন ")
 
 
@@ -46,10 +46,17 @@ def birth_reply(turns, language, places, token, events=None):
     first = turns[start].content
     if not (CHART.search(first) or DASHA.search(first)):
         return None
-    inputs = [t.content.translate(DIGITS) for t in turns[start:] if t.role=="user"]
+    read = [read_dates(t.content) for t in turns[start:] if t.role=="user"]
+    inputs = [text for text, _ in read]
     latest = inputs[-1]
     message = " ".join(inputs)
     bn = language != "en" or bool(re.search("[অ-হ]", message))
+    # Ask about a date or time in the latest message that could be read more than one way.
+    # Earlier ones were asked about already; the answer supplies the field instead.
+    unsettled = read[-1][1]
+    if unsettled:
+        field = (("জন্মতারিখ", "birth date") if unsettled[0].reason in DATE_REASONS else ("জন্মসময়", "birth time"))[int(not bn)]
+        return PROMPTS[int(bn)] + field + ". " + date_question(unsettled, bn)
     query = None
     for index, text in enumerate(inputs):
         marked = place_query(text)

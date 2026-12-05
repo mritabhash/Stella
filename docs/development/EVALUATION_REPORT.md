@@ -151,3 +151,11 @@ Shrinking took about 1.2 seconds a photo, 2.5 for the noise picture. Through the
 Astra's loss drill was repeated as tests. With the record deleted, emptied, replaced by another installation's record or by an older copy of its own, the accounts answer 503 and the files are left untouched; nothing is recreated. Restores refuse a backup of other accounts or one newer than the record, before anything is replaced; the operator command exits with 2 and the database bytes are unchanged. A current copy put back is accepted. The disaster procedure withdraws every password.
 
 64 account tests passed, 387 backend tests in all, and 19 JavaScript tests. Ten guards were broken one at a time; each made a test fail. Three did not at first, because an earlier check caught the same case. Those tests were changed so that each check alone stands between the case and success.
+
+## December 5 Bengali numerals (P1-NUM-001)
+
+Before: `কলকাতার পঞ্জিকা ২০২৬-১২-০৫` answered "১৯০০–২১০০ সালের একটি বৈধ তারিখ দিন।", because the date parser accepted only ASCII digits. After: the same question, and the same date written as ৫ ডিসেম্বর ২০২৬, ৫ই ডিসেম্বর, ২০২৬, ২০২৬ সালের ৫ ডিসেম্বর and December 5, 2026, each give the identical answer: Kolkata, sunrise 06:02:20, Krishna Dvadashi, Chitra, Saubhagya, Kaulava. This matches Astra's Drik comparison for that day.
+
+A birth chart from জন্মছক কলকাতা ১৯৯৯ সালের ২রা ডিসেম্বর দুপুর ২টা ৩০ মিনিটে is identical to one from 1999-12-02 14:30. সন্ধ্যা ৬টা ৪০ মিনিটে corrects a saved 18:15 to 18:40. ০৫/১২/২০২৬, ২টা ৩০ মিনিটে with no part of the day, ১৫ বৈশাখ ১৪৩৩ and ৩১ ফেব্রুয়ারি ২০২৬ are each asked about, and nothing is calculated or saved until they are answered.
+
+58 new tests (46 for the reader, 12 through the chat endpoint with the model switched off); 445 backend tests and 22 JavaScript tests passed. Eight guards were broken one at a time, and each made a test fail.

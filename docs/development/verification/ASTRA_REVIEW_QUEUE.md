@@ -197,3 +197,15 @@ Astra has begun reviewing. Her first findings are fixed under AR-006 and her wri
 - Limitations: onnxruntime-web's licence text is not yet kept (its repository answered 404), so the default build warns; artwork remains in both builds pending D4; the legal reading of D1b needs a lawyer
 - Verify: compare THIRD_PARTY_NOTICES.txt from `npm run build` with the bundle; check the D1b reading against pyswisseph's sources
 - Next action: the developer decides D1 to D5 and whether the Pages site should keep serving the palm model and artwork
+
+## AR-017: Bengali numerals, written dates and times
+
+- Task, branch: P1-NUM-001, claude/p1-bengali-numerals, stacked on claude/p0-licence-corrections
+- Priority: high. It decides which date and time a calculation uses. Addresses your finding that Bengali-numeral ISO dates failed (PANCHANG_COMPARISON, still uncommitted in stella-review)
+- Files: backend/dates.py (new), backend/conversation.py (`daily_reply`), backend/chart_chat.py (`birth_reply`), backend/consultation.py (`consult`), backend/planner.py (a time in words counts as a time correction), backend/tests/test_dates.py and test_bengali_numerals.py (new)
+- Behaviour: dates such as ২০২৬-১২-০৫, ৫ই ডিসেম্বর ২০২৬, ১৯৯৯ সালের ১৩ অক্টোবর, ১৩-১০-১৯৯৯ and December 5, 2026, and times such as সকাল ৭টা ৩০ মিনিট, রাত ১১টা, সাড়ে ৭টা and সন্ধ্যা ৬:৪৫, are read in a parsing copy only. Saved text, names and the model's input are unchanged. Asked about instead of guessed: 05/12/2026 (either order), ৭টা with no সকাল or রাত, Bengali calendar dates (বৈশাখ ...), and impossible dates or times
+- Decisions: রাত ১–৪টা is read as 01:00–04:00 and রাত ৫–১১টা as evening; দুপুর ১১–১২টা as late morning and noon, দুপুর ১–১০টা as afternoon. These are conventions of everyday Bengali, not sourced rules; a native speaker should confirm them
+- Tests: 58 new; 445 backend and 22 JavaScript passed. Each of 8 deliberately broken guards failed a test. Kolkata 2026-12-05 written as ৫ ডিসেম্বর ২০২৬ gives Krishna Dvadashi, Chitra, Saubhagya, Kaulava, as in your Drik comparison
+- Limitations: two-digit years, Banglish times (sokal 7ta), Bengali calendar conversion and Muhurta date ranges are not handled. English "7 pm" without minutes is unchanged from before
+- Verify: try more spellings and regional forms; check the night and noon conventions with a native speaker
+- Next action: review with AR-003

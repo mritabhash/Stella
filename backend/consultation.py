@@ -10,7 +10,8 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .app import BirthRequest, natal
 from .places import QUALIFIERS
-from .chart_chat import CLOCK, DIGITS
+from .chart_chat import CLOCK
+from .dates import TIME_REASONS, normalise as read_dates, question as date_question
 from .planner import explicit_plan
 
 
@@ -72,7 +73,8 @@ def corrected_clock(question):
 
 def consult(question, profile, state, language, token, places, *, now=None, plan=None):
     """Return an evidenced reply and new local state, or None to pass to another route."""
-    q=question.translate(DIGITS).strip()
+    q,unsettled=read_dates(question)
+    q=q.strip()
     bn=language.startswith("bn") or bool(re.search("[\u0980-\u09ff]",q))
     same=state and state.profile_id==profile.id and state.profile_revision==profile.revision()
     plan=plan or explicit_plan(q,bool(same))
@@ -104,6 +106,9 @@ def consult(question, profile, state, language, token, places, *, now=None, plan
     clock=context.birth_time_override or (profile.time if profile.time_precision == "exact" else None)
     old=clock
     if correction:
+        unclear=[item for item in unsettled if item.reason in TIME_REASONS]
+        if unclear:
+            return date_question(unclear,bn),context
         clock=corrected_clock(q)
         if clock:
             context.birth_time_override=clock

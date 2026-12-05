@@ -3,6 +3,7 @@ import re
 from typing import Literal
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from .dates import BENGALI_TIME
 
 Task = Literal["chart","dasha","panjika","compatibility","muhurta","festival","prediction","ordinary"]
 Action = Literal["new","next_year","boundary","correct_time","correct_other","clarify"]
@@ -58,8 +59,10 @@ def explicit_plan(question, active=False):
     tasks=[task for task,pattern in terms.items() if re.search(pattern,q)]
     person="multiple" if re.search(MULTI,q) else "other" if re.search(OTHER,q) else "unspecified"
     correction = active and (re.search(CORRECT,q) or re.fullmatch(CLOCK+r"(?:\s*[ap]m)?",q))
-    if correction and (re.search(CLOCK,q) or not tasks):
-        action="correct_time" if re.search(CLOCK,q) else "correct_other"
+    # A time may be written as 18:40 or in words, such as সন্ধ্যা ৬টা ৪০ মিনিট.
+    clock=re.search(CLOCK,q) or BENGALI_TIME.search(q)
+    if correction and (clock or not tasks):
+        action="correct_time" if clock else "correct_other"
     elif re.search(NEXT,q) and (tasks or re.fullmatch(r"(?:what about |and |আর |what about her |what about him |then |তাহলে )?(?:"+NEXT+r")[?!.।\s]*",q)):
         action="next_year"
     elif (active or tasks) and re.search(BOUNDARY,q) and (re.search(r"chang|end|last|remain|period|দশা|শেষ|বদল|shesh|bodl|কতদিন|koto din",q)):
