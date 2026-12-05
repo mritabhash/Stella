@@ -1,0 +1,438 @@
+"""Accounts, ownership and consent, exercised through the real service with synthetic users."""
+import asyncio
+import base64
+import json
+import sqlite3
+from concurrent.futures import ThreadPoolExecutor
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+
+from backend import accounts, conversation, store
+from backend.app import TOKEN
+
+client = TestClient(conversation.app)
+PASSWORD = "correct horse battery"
+BIRTH = dict(name="Fixture", date="1999-12-02", time="18:15", place="Kolkata")
+CHATS = "/characters/stella/conversations"
+
+
+@pytest.fixture(autouse=True)
+def private_database(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "DB_PATH", tmp_path / "accounts.sqlite")
+    monkeypatch.setattr(accounts, "REQUIRE_LOGIN", False)
+    monkeypatch.setattr(accounts, "SCRYPT", (2**4, 8, 1))  # Real costs are covered separately.
+    accounts._chat_times.clear()
+
+
+@pytest.fixture
+def clock(monkeypatch):
+    class Clock:
+        value = 1_800_000_000
+    monkeypatch.setattr(accounts, "now", lambda: Clock.value)
+    return Clock
+
+
+def call(method, path, token=None, service=TOKEN, **kwargs):
+    headers = {"x-stella-token": service, **({"Authorization": f"Bearer {token}"} if token else {})}
+    return client.request(method, "/api/account" + path, headers=headers, **kwargs)
+
+
+def register(username):
+    response = call("POST", "/register", json=dict(invite=accounts.issue_code(), username=username, password=PASSWORD))
+    assert response.status_code == 201
+    return response.json()["token"]
+
+
+def login(username, password=PASSWORD):
+    return call("POST", "/login", json=dict(username=username, password=password))
+
+
+def chat(question, token=None, character="stella", **fields):
+    headers = {"x-stella-token": TOKEN, **({"Authorization": f"Bearer {token}"} if token else {})}
+    return client.post(f"/api/characters/{character}/chat", headers=headers,
+                       json={"messages": [{"role": "user", "content": question}], **fields})
+
+
+def new_chat(token, character="stella"):
+    call("PATCH", "", token, json=dict(save_history=True))
+    return call("POST", f"/characters/{character}/conversations", token, json=dict(title="Synthetic")).json()["id"]
+
+
+# Registration, sign-in and sessions
+
+def test_an_invitation_works_once():
+    invite = accounts.issue_code()
+    body = dict(invite=invite, username="Mitra", password=PASSWORD)
+    assert call("POST", "/register", json={**body, "invite": "guess"}).status_code == 403
+    assert call("POST", "/register", json=body).status_code == 201
+    assert call("POST", "/register", json={**body, "username": "second"}).status_code == 403
+    assert login("MITRA").status_code == 200
+
+
+def test_concurrent_registrations_cannot_share_an_invitation():
+    invite = accounts.issue_code()
+    with ThreadPoolExecutor(4) as pool:
+        codes = list(pool.map(lambda i: call("POST", "/register", json=dict(
+            invite=invite, username=f"racer{i}", password=PASSWORD)).status_code, range(4)))
+    assert sorted(codes) == [201, 403, 403, 403]
+
+
+def test_a_taken_username_does_not_consume_the_invitation():
+    register("mitra")
+    body = dict(invite=accounts.issue_code(), username="mitra", password=PASSWORD)
+    assert call("POST", "/register", json=body).status_code == 409
+    assert call("POST", "/register", json={**body, "username": "rao"}).status_code == 201
+
+
+def test_invitations_and_resets_are_not_interchangeable_and_expire(clock):
+    register("mitra")
+    reset, invite = accounts.issue_code("mitra"), accounts.issue_code()
+    assert call("POST", "/register", json=dict(invite=reset, username="rao", password=PASSWORD)).status_code == 403
+    assert call("POST", "/reset", json=dict(code=invite, password=PASSWORD)).status_code == 403
+    clock.value += accounts.RESET_LIFETIME
+    assert call("POST", "/reset", json=dict(code=reset, password=PASSWORD)).status_code == 403
+    clock.value += accounts.INVITE_LIFETIME
+    assert call("POST", "/register", json=dict(invite=invite, username="rao", password=PASSWORD)).status_code == 403
+
+
+def test_configured_password_cost_and_later_changes(monkeypatch):
+    monkeypatch.undo()
+    assert accounts.SCRYPT == (2**15, 8, 3)
+    stored = accounts.hash_password(PASSWORD)
+    monkeypatch.setattr(accounts, "SCRYPT", (2**4, 8, 1))
+    assert accounts.password_matches(PASSWORD, stored) and not accounts.password_matches(PASSWORD + "x", stored)
+    assert accounts.hash_password(PASSWORD) != accounts.hash_password(PASSWORD)
+
+
+def test_secrets_are_stored_only_as_hashes():
+    token, code = register("mitra"), accounts.issue_code("mitra")
+    raw = store.DB_PATH.read_bytes()
+    assert b"mitra" in raw
+    for secret in (token, code, PASSWORD):
+        assert secret.encode() not in raw
+
+
+def test_every_account_route_needs_the_service_credential_and_a_session():
+    token = register("mitra")
+    public = {"/api/account/register", "/api/account/login", "/api/account/reset"}
+    checked = 0
+    for route in accounts.router.routes:
+        path = route.path.removeprefix("/api/account").format(
+            character="stella", profile_id="x", conversation_id="x", message_id="1") if "{" in route.path else route.path.removeprefix("/api/account")
+        for method in route.methods:
+            assert call(method, path, token, service="wrong").status_code == 401, route.path
+            if route.path not in public:
+                assert call(method, path).status_code == 401, route.path
+                assert call(method, path, "forged").status_code == 401, route.path
+                checked += 1
+    assert checked >= 15
+
+
+def test_session_expiry_renewal_and_absolute_lifetime(clock):
+    old = register("mitra")
+    clock.value += accounts.SESSION_IDLE - 1
+    renewed = call("POST", "/renew", old).json()["token"]
+    assert call("GET", "", old).status_code == 401 and call("GET", "", renewed).status_code == 200
+    start = clock.value - accounts.SESSION_IDLE + 1
+    for _ in range(4):
+        clock.value += accounts.SESSION_IDLE - 1
+        response = call("POST", "/renew", renewed)
+        if response.status_code == 401:
+            break
+        renewed = response.json()["token"]
+        assert response.json()["expires_at"] <= start + accounts.SESSION_LIFETIME
+    clock.value = start + accounts.SESSION_LIFETIME
+    assert call("GET", "", renewed).status_code == 401
+
+
+def test_logout_ends_one_session_or_all():
+    first, second, third = register("mitra"), login("mitra").json()["token"], login("mitra").json()["token"]
+    assert call("POST", "/logout", first).status_code == 204
+    assert call("GET", "", first).status_code == 401 and call("GET", "", second).status_code == 200
+    call("POST", "/logout?everywhere=true", second)
+    assert call("GET", "", third).status_code == 401
+
+
+def test_repeated_failures_are_limited_per_username(clock):
+    register("mitra")
+    register("rao")
+    assert {login("mitra", "wrong password").status_code for _ in range(accounts.ATTEMPT_LIMIT)} == {401}
+    assert login("mitra").status_code == 429
+    assert login("rao").status_code == 200
+    # An unknown username behaves identically, so responses do not reveal who has an account.
+    assert [login("nobody", "wrong password").status_code for _ in range(accounts.ATTEMPT_LIMIT + 1)] == [401] * accounts.ATTEMPT_LIMIT + [429]
+    clock.value += accounts.ATTEMPT_WINDOW
+    assert login("mitra").status_code == 200
+
+
+def test_password_reset_revokes_sessions_and_the_old_password():
+    token, code = register("mitra"), accounts.issue_code("mitra")
+    for _ in range(accounts.ATTEMPT_LIMIT):
+        login("mitra", "wrong password")
+    fresh = call("POST", "/reset", json=dict(code=code, password="a different secret"))
+    assert fresh.status_code == 200 and call("GET", "", fresh.json()["token"]).status_code == 200
+    assert call("GET", "", token).status_code == 401
+    assert login("mitra").status_code == 401 and login("mitra", "a different secret").status_code == 200
+    assert call("POST", "/reset", json=dict(code=code, password=PASSWORD)).status_code == 403
+
+
+def test_validation_errors_do_not_echo_submitted_values():
+    response = call("POST", "/register", json=dict(invite="x", username="mitra", password="hunter2"))
+    assert response.status_code == 422 and "hunter2" not in response.text
+    assert response.json()["detail"][0]["loc"] == ["body", "password"]
+
+
+# Ownership
+
+def test_users_cannot_reach_each_others_records():
+    owner, other = register("owner"), register("other")
+    profile = call("POST", "/profiles", owner, json=BIRTH).json()["id"]
+    thread = new_chat(owner)
+    call("PATCH", "", other, json=dict(save_history=True))
+    assert chat("What is a tithi?", owner, conversation_id=thread).status_code == 200
+    message = call("GET", f"{CHATS}/{thread}", owner).json()["messages"][0]["id"]
+
+    assert call("GET", "/profiles", other).json() == [] and call("GET", CHATS, other).json() == []
+    attempts = [call("PUT", f"/profiles/{profile}", other, json={**BIRTH, "name": "Overwritten"}), call("DELETE", f"/profiles/{profile}", other),
+                call("GET", f"{CHATS}/{thread}", other), call("DELETE", f"{CHATS}/{thread}", other),
+                call("DELETE", f"{CHATS}/{thread}/messages/{message}", other),
+                chat("What Dasha am I in?", other, profile_id=profile),
+                chat("Compare our charts", other, comparison_profile_id=profile),
+                chat("What is a tithi?", other, conversation_id=thread)]
+    assert [r.status_code for r in attempts] == [404] * len(attempts)
+    # A stranger's id is indistinguishable from one that never existed.
+    assert attempts[0].json() == call("PUT", "/profiles/missing", other, json=BIRTH).json()
+    exported = call("GET", "/export", other).json()
+    assert exported["profiles"] == [] and exported["conversations"] == []
+    # A refused write must also leave the owner's data untouched.
+    assert [p["name"] for p in call("GET", "/profiles", owner).json()] == ["Fixture"]
+    assert len(call("GET", f"{CHATS}/{thread}", owner).json()["messages"]) == 2
+
+
+def test_a_message_cannot_be_deleted_through_another_conversation():
+    token = register("mitra")
+    first, second = new_chat(token), new_chat(token)
+    chat("What is a tithi?", token, conversation_id=first)
+    chat("What is a karana?", token, conversation_id=second)
+    message = call("GET", f"{CHATS}/{first}", token).json()["messages"][0]["id"]
+    assert call("DELETE", f"{CHATS}/{second}/messages/{message}", token).status_code == 404
+    for thread in (first, second):
+        assert len(call("GET", f"{CHATS}/{thread}", token).json()["messages"]) == 2
+
+
+def test_characters_do_not_share_conversations():
+    token = register("mitra")
+    rhea, stella = new_chat(token, "rhea"), new_chat(token)
+    assert [c["id"] for c in call("GET", CHATS, token).json()] == [stella]
+    assert call("GET", f"{CHATS}/{rhea}", token).status_code == 404
+    assert call("DELETE", f"/characters/rhea/conversations/{stella}", token).status_code == 404
+    assert chat("What is a tithi?", token, conversation_id=rhea).status_code == 404
+    assert chat("What is a tithi?", token, "rhea", conversation_id=rhea).status_code == 403
+    assert call("GET", "/characters/unknown/conversations", token).status_code == 422
+
+
+# Profiles in chat
+
+def test_chat_calculates_from_a_saved_profile_and_discards_state_after_a_correction():
+    token = register("mitra")
+    profile = call("POST", "/profiles", token, json=BIRTH).json()
+    first = chat("What Dasha am I in?", token, profile_id=profile["id"])
+    inline = chat("What Dasha am I in?", profile={**BIRTH, "id": profile["id"]})
+    assert first.status_code == 200 and "18:15" in first.text and first.text == inline.text
+
+    state = json.loads(base64.urlsafe_b64decode(first.headers["x-stella-consultation"]))
+    followup = chat("When does it change?", token, profile_id=profile["id"], consultation=state)
+    assert "Next Antardasha boundary" in followup.text
+    assert call("PUT", f"/profiles/{profile['id']}", token, json={**BIRTH, "time": "06:40"}).status_code == 200
+    corrected = chat("What Dasha am I in?", token, profile_id=profile["id"], consultation=state)
+    assert "06:40" in corrected.text and "18:15" not in corrected.text
+    renewed = json.loads(base64.urlsafe_b64decode(corrected.headers["x-stella-consultation"]))
+    assert renewed["profile_revision"] != state["profile_revision"]
+
+
+def test_saved_ids_need_a_valid_session_and_never_fall_back_to_anonymous():
+    token = register("mitra")
+    profile = call("POST", "/profiles", token, json=BIRTH).json()["id"]
+    assert chat("What Dasha am I in?", profile_id=profile).status_code == 401
+    assert chat("What is a tithi?", "forged").status_code == 401
+    assert chat("What is a tithi?", token, profile_id=profile, profile={**BIRTH, "id": "x"}).status_code == 422
+    call("DELETE", f"/profiles/{profile}", token)
+    assert chat("What Dasha am I in?", token, profile_id=profile).status_code == 404
+
+
+def test_profile_validation_and_limit(monkeypatch):
+    token = register("mitra")
+    assert call("POST", "/profiles", token, json={**BIRTH, "id": "chosen"}).status_code == 422
+    assert call("POST", "/profiles", token, json={**BIRTH, "user_id": "someone"}).status_code == 422
+    monkeypatch.setattr(accounts, "MAX_PROFILES", 1)
+    assert [call("POST", "/profiles", token, json=BIRTH).status_code for _ in range(2)] == [201, 409]
+
+
+def test_login_can_be_required_for_every_chat_service_route(monkeypatch):
+    token = register("mitra")
+    assert chat("What is a tithi?").status_code == 200
+    monkeypatch.setattr(accounts, "REQUIRE_LOGIN", True)
+    headers = {"x-stella-token": TOKEN}
+    assert chat("What is a tithi?").status_code == 401
+    assert client.get("/api/characters/stella/places?q=Kolkata", headers=headers).status_code == 401
+    assert client.post("/api/characters/stella/transcribe", headers=headers, content=b"x").status_code == 401
+    assert chat("What is a tithi?", token).status_code == 200
+
+
+# Consent and history
+
+def test_history_is_off_until_the_user_turns_it_on():
+    token = register("mitra")
+    assert call("GET", "", token).json()["save_history"] is False
+    assert call("POST", CHATS, token, json=dict(title="x")).status_code == 409
+    assert chat("What is a tithi?", token).status_code == 200
+    assert store.query("SELECT count(*) FROM messages")[0][0] == 0
+
+
+def test_a_saved_turn_keeps_its_continuation_state_and_order():
+    token = register("mitra")
+    thread = new_chat(token)
+    profile = call("POST", "/profiles", token, json=BIRTH).json()["id"]
+    reply = chat("What Dasha am I in?", token, profile_id=profile, conversation_id=thread)
+    question, answer = call("GET", f"{CHATS}/{thread}", token).json()["messages"]
+    assert (question["role"], question["content"]) == ("user", "What Dasha am I in?")
+    assert answer["content"] == reply.text and not answer["incomplete"]
+    assert answer["consultation"]["profile_id"] == profile
+    resumed = chat("When does it change?", token, profile_id=profile, conversation_id=thread, consultation=answer["consultation"])
+    assert "Next Antardasha boundary" in resumed.text
+    # Editing the second question removes it and its answer.
+    second = call("GET", f"{CHATS}/{thread}", token).json()["messages"][2]["id"]
+    assert call("DELETE", f"{CHATS}/{thread}/messages/{second}", token).status_code == 204
+    assert len(call("GET", f"{CHATS}/{thread}", token).json()["messages"]) == 2
+
+
+def test_withdrawing_consent_stops_saving_and_keeps_deletion_available():
+    token = register("mitra")
+    thread = new_chat(token)
+    chat("What is a tithi?", token, conversation_id=thread)
+    call("PATCH", "", token, json=dict(save_history=False))
+    assert chat("What is a karana?", token, conversation_id=thread).status_code == 409
+    assert len(call("GET", f"{CHATS}/{thread}", token).json()["messages"]) == 2
+    assert call("DELETE", f"{CHATS}/{thread}", token).status_code == 204
+
+
+@pytest.mark.parametrize("change", ["interrupt", "delete", "withdraw"])
+def test_changes_during_a_streamed_reply(change):
+    token = register("mitra")
+    thread = new_chat(token)
+    user = accounts.authenticate(f"Bearer {token}")
+
+    async def reply():
+        yield "First part. "
+        yield "Second part."
+
+    async def run():
+        stream = accounts.recorded(reply(), user["id"], thread, "Question", '{"topic": "dasha"}')
+        assert await anext(stream) == "First part. "
+        if change == "interrupt":
+            return await stream.aclose()
+        if change == "delete":
+            call("DELETE", f"{CHATS}/{thread}", token)
+        else:
+            call("PATCH", "", token, json=dict(save_history=False))
+        assert [chunk async for chunk in stream] == ["Second part."]
+
+    asyncio.run(run())
+    saved = store.query("SELECT * FROM messages ORDER BY id")
+    if change == "interrupt":
+        assert [m["content"] for m in saved] == ["Question", "First part. "]
+        assert saved[1]["incomplete"] == 1 and saved[1]["consultation"] is None
+    else:
+        assert saved == []
+
+
+def test_a_failed_model_call_saves_nothing(monkeypatch):
+    async def unavailable(self, request, **kwargs):
+        raise httpx.ConnectError("model disabled in tests")
+    monkeypatch.setattr(httpx.AsyncClient, "send", unavailable)
+    token = register("mitra")
+    thread = new_chat(token)
+    assert chat("Tell me something kind.", token, conversation_id=thread).status_code == 503
+    assert call("GET", f"{CHATS}/{thread}", token).json()["messages"] == []
+
+
+def test_a_storage_failure_does_not_break_the_reply_or_log_content(monkeypatch, caplog):
+    token = register("mitra")
+    thread = new_chat(token)
+
+    def fail(*args):
+        raise sqlite3.OperationalError("disk full: private text")
+    monkeypatch.setattr(accounts, "record_turn", fail)
+    response = chat("What is a tithi?", token, conversation_id=thread)
+    assert response.status_code == 200 and "12°" in response.text
+    assert "OperationalError" in caplog.text and "private text" not in caplog.text
+
+
+# Export, deletion and operations
+
+def test_export_then_delete_account_removes_every_trace():
+    token, other = register("mitra"), register("other")
+    secret = dict(BIRTH, name="Distinctive Name")
+    profile = call("POST", "/profiles", token, json=secret).json()["id"]
+    call("POST", "/profiles", other, json=BIRTH)
+    thread = new_chat(token)
+    chat("What Dasha am I in?", token, profile_id=profile, conversation_id=thread)
+    exported = call("GET", "/export", token)
+    assert exported.headers["cache-control"] == "no-store"
+    assert exported.json()["profiles"][0]["name"] == "Distinctive Name"
+    assert len(exported.json()["conversations"][0]["messages"]) == 2 and "scrypt" not in exported.text
+
+    assert call("POST", "/delete", token, json=dict(password="wrong password")).status_code == 401
+    assert call("POST", "/delete", token, json=dict(password=PASSWORD)).status_code == 204
+    assert call("GET", "", token).status_code == 401 and login("mitra").status_code == 401
+    assert b"Distinctive Name" not in store.DB_PATH.read_bytes()
+    assert len(call("GET", "/profiles", other).json()) == 1
+
+
+def test_chat_requests_are_limited_per_user(monkeypatch):
+    monkeypatch.setattr(accounts, "CHAT_LIMIT", 2)
+    token, other = register("mitra"), register("other")
+    assert [chat("What is a tithi?", token).status_code for _ in range(3)] == [200, 200, 429]
+    assert chat("What is a tithi?", other).status_code == 200
+
+
+def test_oversized_bodies_are_refused_with_or_without_a_declared_length():
+    headers = {"x-stella-token": TOKEN, "content-type": "application/json"}
+    url, big = "/api/characters/stella/chat", b" " * 3_600_000
+    assert client.post(url, headers=headers, content=big).status_code == 413
+    assert client.post(url, headers=headers, content=(big[:600_000] for _ in range(6))).status_code == 413
+
+
+def test_backup_and_restore(tmp_path):
+    token = register("mitra")
+    call("POST", "/profiles", token, json=BIRTH)
+    copy = tmp_path / "copy.sqlite"
+    store.backup(copy)
+    with pytest.raises(FileExistsError):
+        store.backup(copy)
+    register("later")
+    store.restore(copy)
+    assert call("GET", "", token).status_code == 401  # Old sessions must not come back.
+    assert login("later").status_code == 401
+    assert len(call("GET", "/profiles", login("mitra").json()["token"]).json()) == 1
+
+    (tmp_path / "bad.sqlite").write_bytes(b"not a database" * 100)
+    with pytest.raises((ValueError, sqlite3.DatabaseError)):
+        store.restore(tmp_path / "bad.sqlite")
+    assert login("mitra").status_code == 200
+
+
+def test_a_failed_migration_leaves_the_previous_schema(monkeypatch):
+    register("mitra")
+    monkeypatch.setattr(store, "MIGRATIONS", (*store.MIGRATIONS, ("CREATE TABLE extra (id)", "NOT SQL")))
+    with pytest.raises(sqlite3.OperationalError):
+        store.query("SELECT 1")
+
+
+def test_a_newer_database_is_refused(monkeypatch):
+    register("mitra")
+    monkeypatch.setattr(store, "MIGRATIONS", ())
+    with pytest.raises(RuntimeError):
+        store.query("SELECT 1")

@@ -13,9 +13,12 @@ from zoneinfo import ZoneInfo
 
 import httpx
 from fastapi import FastAPI, Header, HTTPException, Request
-from fastapi.responses import StreamingResponse
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
+from . import accounts
+from .body_limit import BodyLimit
 from .app import TOKEN, DayRequest, day
 from .chart_chat import birth_reply
 from .consultation import BirthProfile, ConsultationState, consult
@@ -25,6 +28,16 @@ from .panjika_glossary import glossary_reply
 from .planner import resolve_plan, explicit_plan, named_subject, requested_relation
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+app.include_router(accounts.router)
+app.add_middleware(BodyLimit)
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(_, error):
+    # FastAPI's default response echoes submitted values, which can include passwords and birth details.
+    return JSONResponse({"detail": [{key: item[key] for key in ("type", "loc", "msg")} for item in error.errors()]}, 422)
+
+
 PLACES = {
     "Kolkata": ("kolkata|কলকাতা", 22.5726, 88.3639, "Asia/Kolkata"),
     "Dhaka": ("dhaka|ঢাকা", 23.8103, 90.4125, "Asia/Dhaka"),
@@ -46,6 +59,10 @@ class Chat(BaseModel):
     image: str | None = Field(default=None,max_length=2800000)
     messages: list[Turn] = Field(min_length=1, max_length=8)
     language: Literal["en", "bn-IN", "bn-BD"] = "en"
+    # References to the signed-in user's own records. These require a bearer session.
+    profile_id: str | None = Field(default=None, min_length=1, max_length=100)
+    comparison_profile_id: str | None = Field(default=None, min_length=1, max_length=100)
+    conversation_id: str | None = Field(default=None, min_length=1, max_length=100)
 
 
 def daily_reply(message, language, events=None):
@@ -72,11 +89,33 @@ def daily_reply(message, language, events=None):
 
 
 @app.post("/api/characters/{character}/chat")
-async def chat(character: str, body: Chat, x_stella_token: str = Header(default="")):
+async def chat(character: str, body: Chat, x_stella_token: str = Header(default=""), authorization: str = Header(default="")):
+    """Resolve the signed-in user's records, answer, and save the turn when asked to."""
     if not secrets.compare_digest(x_stella_token, TOKEN):
         raise HTTPException(401)
     if character != "stella":
         raise HTTPException(403)
+    if not (accounts.REQUIRE_LOGIN or authorization or body.profile_id or body.comparison_profile_id or body.conversation_id):
+        return await answer(character, body, x_stella_token)
+    user = accounts.authenticate(authorization)
+    if body.profile and body.profile_id or body.comparison_profile and body.comparison_profile_id:
+        raise HTTPException(422, "Send a profile or its saved id, not both.")
+    if body.conversation_id:
+        accounts.require_writable(user, character, body.conversation_id)
+    saved = {field: accounts.saved_profile(user["id"], profile_id) for field, profile_id in
+             (("profile", body.profile_id), ("comparison_profile", body.comparison_profile_id)) if profile_id}
+    accounts.limit_chat(user["id"])
+    response = await answer(character, body.model_copy(update=saved), x_stella_token)
+    if body.conversation_id:
+        state = response.headers.get("X-Stella-Consultation")
+        response.body_iterator = accounts.recorded(
+            response.body_iterator, user["id"], body.conversation_id, body.messages[-1].content,
+            base64.urlsafe_b64decode(state).decode() if state else None)
+    return response
+
+
+async def answer(character, body, x_stella_token):
+    """Route one authorised request to the engines, the glossary or the language model."""
     if body.messages[-1].role != "user":
         raise HTTPException(422)
     question = body.messages[-1].content
@@ -231,9 +270,11 @@ async def chat(character: str, body: Chat, x_stella_token: str = Header(default=
 speech_lock = asyncio.Lock()
 
 @app.post("/api/characters/stella/transcribe")
-async def transcribe(request: Request, x_stella_token: str = Header(default="")):
+async def transcribe(request: Request, x_stella_token: str = Header(default=""), authorization: str = Header(default="")):
     if not secrets.compare_digest(x_stella_token,TOKEN):
         raise HTTPException(401)
+    if accounts.REQUIRE_LOGIN:
+        accounts.authenticate(authorization)
     audio=bytearray()
     async for chunk in request.stream():
         if len(audio)+len(chunk)>8388608:
@@ -261,9 +302,11 @@ async def transcribe(request: Request, x_stella_token: str = Header(default=""))
 
 
 @app.get("/api/characters/stella/places")
-def birthplace_search(q: str, x_stella_token: str = Header(default="")):
+def birthplace_search(q: str, x_stella_token: str = Header(default=""), authorization: str = Header(default="")):
     if not secrets.compare_digest(x_stella_token,TOKEN):
         raise HTTPException(401)
+    if accounts.REQUIRE_LOGIN:
+        accounts.authenticate(authorization)
     if not 2 <= len(q.strip()) <= 150:
         raise HTTPException(422, "Enter 2–150 characters.")
     from .places import search
