@@ -24,7 +24,9 @@ BENGALI = "সন্ধ্যাটা শান্ত ছিল আর নদ�
 
 
 def turns(text, count=7):
-    return [{"role": ("user", "assistant")[i % 2], "content": f"{i} {text}"} for i in range(count)]
+    # Numbered sentences, because repeated replies are removed before trimming.
+    return [{"role": ("user", "assistant")[i % 2],
+             "content": f"{i} " + " ".join(f"{n}. {s}" for n, s in enumerate(text.split("। ")))} for i in range(count)]
 
 
 @pytest.mark.parametrize("text, real", [
@@ -48,7 +50,8 @@ def test_a_long_bengali_conversation_keeps_its_latest_turns():
     kept = fit_history(messages, "instruction")
     assert kept == messages[-len(kept):] and 1 <= len(kept) < 7 and kept[0]["role"] == "user"
     assert sum(estimated_tokens(m["content"]) for m in kept) + REPLY_TOKENS < CONTEXT_TOKENS
-    assert len(fit_history(messages, "instruction", image=True)) < len(kept)
+    shorter = turns(BENGALI * 8)
+    assert len(fit_history(shorter, "instruction", image=True)) < len(fit_history(shorter, "instruction"))
 
 
 def test_the_latest_message_is_never_dropped():

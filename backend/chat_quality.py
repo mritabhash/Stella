@@ -40,7 +40,8 @@ def estimated_tokens(text):
     """A deliberately high estimate for Qwen. Bengali needs about 1.1 tokens a character and up to 1.6 for Bengali numerals; English about 0.2."""
     letters = sum(c.isascii() and (c.isalpha() or c == " ") for c in text)
     other = sum(c.isascii() for c in text) - letters
-    return 8 + letters / 3 + other + .55 * (len(text.encode()) - letters - other)
+    numerals = sum(c.isdigit() and not c.isascii() for c in text)
+    return 8 + letters / 3 + other + .55 * (len(text.encode()) - letters - other) + numerals / 2
 
 
 def fit_history(messages, instruction, image=False):
