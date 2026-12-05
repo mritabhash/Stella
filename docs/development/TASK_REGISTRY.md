@@ -10,7 +10,7 @@
 | K01 | Scoped source retrieval and documented rules | F04 | In progress | Four glossary passages implemented under P2-RAG-001, pending review. Interpretive rules and report reproduction not started | Expert review required |
 | P01 | Regional calendar, Muhurta, travel, ceremonies | K01 | Not started | Independent per-tradition fixtures | Source coverage pending |
 | M01 | Vision, voice and event completion | F04 | In progress | Real-device interruption and specialist event tests | Partial local smoke coverage |
-| B01 | Accounts, storage, operations and capacity | F02 | Not started | Two-account isolation, restoration and 1/3/5/10 concurrent sessions | Loopback development only |
+| B01 | Accounts, storage, operations and capacity | F02 | In progress: accounts, storage and restore implemented and tested under B01-AUTH-001; memory, uploads, monitoring and capacity not started | Two-account isolation, restoration and 1/3/5/10 concurrent sessions | Loopback development only |
 | E01 | Held-out benchmarks and optional training | F04 | Baseline and regression runs recorded | 24 live multilingual prompts and a human review rubric | Native speaker review pending |
 | R01 | Commercial and beta release | B01, K01, E01 | Blocked | Licensing clearance and signed-off beta checks | Rights and capacity unresolved |
 
@@ -20,7 +20,10 @@
 |---|---|---|---|
 | P1-VERIFY-001 | Astra | Grounding verifier | Conflicting dates, positions and invented citations are withheld in multilingual fixtures |
 | P2-RAG-001 | Claude; ready for review at 4381238 on codex/claude-active | Retrieval and source metadata for four glossary passages | Tithi, Nakshatra, Karana and Yoga resolve by citation for Stella and are inaccessible to Rhea or an unknown character. The wording is application-authored. The cited IMD page grants no reuse licence |
-| P2-RAG-002 | Unassigned; start after P2-RAG-001 is reviewed | Undated and unsupported-city Panjika questions | “What is the yoga now in Kolkata?” and “What is the tithi in Tokyo?” ask for calculation inputs instead of reaching the language model or a definition. Yoga exercise questions still reach ordinary chat |
+| P2-RAG-002 | Claude; awaiting independent verification at 3e0692b on claude/authentication | Daily Panjika for any unambiguous city, and calendar yoga questions | Tokyo and London, Ontario use their own coordinates; namesakes ask for a region; exercise questions stay in ordinary chat |
+| B01-AUTH-001 | Claude; awaiting independent verification at b0b09ff on claude/authentication | Accounts, sessions, saved profiles, opt-in history, backup and restore | Two-account and two-character isolation, consent, expiry, deletion and restore tests pass. See verification/ASTRA_REVIEW_QUEUE.md |
+| B01-UI-001 | Astra | Sign-in, history consent and account screens | Uses the contract in INTERFACE_CONTRACTS.md; the browser stops being the only store for profiles |
+| B01-MEM-001 | Unassigned; start after B01-AUTH-001 is reviewed | Long-term memory notes | User-approved notes can be listed, corrected, deleted and disabled, and never cross users or characters |
 | P1-LANG-001 | Luna | Evaluation fixtures | New held-out Bengali and Banglish cases, independent human scores tracked separately |
 | P1-PLACE-001 | Local implementation complete | Direct conversational birthplace | Tokyo, Cambridge disambiguation and invalid qualifier tests pass |
 | INTL-001 | Unassigned | Independent international astrologers | Separate language, methods, tool permissions, voice and memory per character |

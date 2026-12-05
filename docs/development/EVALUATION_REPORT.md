@@ -18,3 +18,11 @@ Commit 4381238 on codex/claude-active passed 114 backend tests, 55 of them in ba
 Probing the earlier draft found that substring matching answered অতিথি (guest) with Tithi, যোগাযোগ (communication) with Yoga and অনুকরণ (imitation) with Karana. It also gave definitions for “What is yoga exercise?” and “What is the tithi now in Kolkata?”. These are now regression fixtures. Seven deliberate faults in authorization, citation rendering and routing each caused at least one test to fail.
 
 No live browser or live model run was made from this branch. The results cover the listed phrasings and do not establish general retrieval accuracy or Bengali fluency.
+
+## December 5 accounts and city lookup (B01-AUTH-001, P2-RAG-002)
+
+At 3e0692b on claude/authentication, 167 backend tests passed. The 11 JavaScript tests and the production build passed at b0b09ff, and no frontend file changed after that.
+
+Fifteen deliberate faults in ownership, session, consent and deletion checks were tried against the account tests. Two first went unnoticed: a profile update that ignored the owner, and a message deletion that ignored the conversation. The tests were strengthened, and all 15 now cause a failure.
+
+One live run used this worktree's chat service and Vite proxy with a temporary database. Registration, sign-in (1.01 seconds), a saved-profile Dasha answer, its saved history and a backup while running all succeeded. It did not use a browser or the language model. Concurrent load was not measured.

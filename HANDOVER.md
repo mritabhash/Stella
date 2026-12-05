@@ -15,9 +15,21 @@ Stella's four Panjika definitions (Tithi, Nakshatra, Karana, Yoga) are records w
 An independent reviewer should check two shared interfaces: the added X-Stella-Passages header, and backend/planner.py, which no longer reads অতিথি as তিথি and now routes Karana to the Panjika calculation. A bare “What is yoga?” now gets a clarifying question.
 
 Open issues:
-- “What is the yoga now in Kolkata?” reaches the language model unless the question says Panjika.
-- A city outside Kolkata, Dhaka, London and Sydney is not recognised, so “What is the tithi in Tokyo?” returns the definition.
 - নক্ষত্র also means star in ordinary Bengali and always returns the Panjika meaning.
 - The Bengali clarification and definitions need native-speaker review.
 
-After review and integration, the next task is P2-RAG-002 in TASK_REGISTRY.md, which covers the first two issues.
+P2-RAG-002 has since been implemented. See the next section.
+
+## B01-AUTH-001 and P2-RAG-002 checkpoint: awaiting independent verification
+
+- Agent: Claude Opus 5.5
+- Branch: claude/authentication, stacked on codex/claude-active. Not pushed or merged.
+- Commits: b0b09ff (accounts), 3e0692b (cities and calendar yoga)
+- Verify: `npm run test:engine`; expected 167 passed
+- Completed: invited accounts, revocable sessions, saved birth profiles, opt-in history, export, deletion, request limits, operator commands, backup and restore. The daily Panjika now works for any unambiguous city.
+- Interfaces: docs/development/INTERFACE_CONTRACTS.md
+- Database: schema version 1 in .runtime/stella-accounts.sqlite, created on first use
+- Decisions: DECISION_LOG.md. Limitations: KNOWN_ISSUES.md. Results: EVALUATION_REPORT.md.
+- Review: docs/development/verification/ASTRA_REVIEW_QUEUE.md, items AR-001 to AR-003 in order
+
+Next action: Astra reviews AR-002 before anyone receives an invitation, then builds the sign-in and consent screens (B01-UI-001). The next backend task is B01-MEM-001.
