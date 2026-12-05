@@ -72,3 +72,36 @@ def test_a_message_the_model_refuses_is_not_reported_as_an_outage(monkeypatch, s
     assert response.status_code == expected
     # The route trims the history before sending it.
     assert 2 <= len(sent[-1]["messages"]) < 7 and sent[-1]["messages"][-1]["content"].startswith("6 ")
+
+
+def test_the_picture_allowance_covers_the_largest_measured_picture():
+    # Measured with scripts/measure_image_tokens.py: the model's own count for pictures as the service sends them.
+    from pathlib import Path
+    from backend.chat_quality import IMAGE_TOKENS
+    measured = json.loads((Path(__file__).parents[2] / "docs/development/evaluation/image_tokens.json").read_text())
+    assert max(p["tokens"] for p in measured["pictures"]) <= IMAGE_TOKENS
+    assert max(max(p["model_saw"]) for p in measured["pictures"]) == 1024
+
+
+# The service refuses pictures above 12 million pixels, so these stay just under it.
+@pytest.mark.parametrize("width, height", [(3464, 3464), (4000, 3000), (800, 3000)])
+def test_a_large_picture_is_shrunk_to_the_measured_size_before_the_model_sees_it(monkeypatch, width, height):
+    # The allowance holds only while no side of a picture sent to the model exceeds 1024 pixels.
+    import base64
+    import io
+    from PIL import Image
+    sent = []
+
+    async def capture(self, request, **kwargs):
+        sent.append(json.loads(request.content))
+        raise httpx.ConnectError("model disabled in tests")
+    monkeypatch.setattr(httpx.AsyncClient, "send", capture)
+    buffer = io.BytesIO()
+    Image.new("RGB", (width, height), (90, 120, 200)).save(buffer, format="PNG")
+    picture = "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode()
+    TestClient(app).post("/api/characters/stella/chat", headers={"x-stella-token": TOKEN}, json={
+        "messages": [{"role": "user", "content": "What is this?"}], "language": "en", "image": picture})
+    [content] = [m["content"] for m in sent[0]["messages"] if isinstance(m["content"], list)]
+    data = base64.b64decode(content[1]["image_url"]["url"].split(",", 1)[1])
+    with Image.open(io.BytesIO(data)) as seen:
+        assert max(seen.size) == 1024 and abs(seen.width / seen.height - width / height) < .01

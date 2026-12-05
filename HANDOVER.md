@@ -121,3 +121,14 @@ Next action: keep the speech model loaded and queue recordings instead of refusi
 - Review: AR-011
 
 Next action: restart the chat service so it uses the new worker.
+
+## B01-IMG-001 checkpoint: picture allowance measured, awaiting review
+
+- Agent: Claude Opus 5.5
+- Branch: claude/image-allowance, stacked on claude/voice-queue
+- Verify: `.venv\Scripts\python.exe -m pytest backend/tests scripts/agents -q`; expected 376 passed
+- Completed: the room a picture takes was measured. The existing allowance is enough, and a picture after a long Bengali conversation is answered.
+- Found: most phone photos are refused by the app's 2 MB limit. See KNOWN_ISSUES.md.
+- Review: AR-012
+
+Next action: decide whether the app should shrink photos before sending them.

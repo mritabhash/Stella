@@ -110,3 +110,20 @@ The speech model now stays loaded in one worker process, and recordings that arr
 - Transcription itself takes about 4.2 seconds for a 6-second clip on the CPU. Loading the model took only about 2.6 seconds of the old 6.6, so the waiting time now comes from the queue. Using 8 CPU threads made no difference.
 - The GPU could not be tried, because faster-whisper needs NVIDIA's cuBLAS 12 library, which is not installed.
 - Each transcript still heard 13 of the 14 spoken words.
+
+## December 5 room a picture takes (B01-IMG-001)
+
+scripts/measure_image_tokens.py sent drawn pictures, prepared as the chat service prepares them, to Qwen3-VL-4B and compared the model's own prompt-token count with and without each one. Results are in evaluation/image_tokens.json.
+
+| Picture as sent | As the model sees it | Tokens |
+|---|---|---|
+| 4000 × 4000, or 1024 × 1024 | 1024 × 1024 | 1,026 |
+| 4032 × 3024 phone photo, either way up | 1024 × 768 | 770 |
+| 1920 × 1080, either way up | 1024 × 576 | 578 |
+| 3000 × 800 panorama, either way up | 1024 × 273 | 290 |
+| 640 × 480 | 640 × 480 | 302 |
+| 300 × 300 | 300 × 300 | 83 |
+
+The service shrinks every picture to fit 1024 × 1024, so no picture takes more than 1,026 tokens. The allowance of 1,100 used when trimming long conversations is therefore enough. A test now checks it against this file, and another checks that large pictures are shrunk before the model sees them.
+
+A 1024 × 1024 picture was then sent through the chat endpoint to the real model after six earlier messages of 600 and 2,390 characters, in Bengali, English and Bengali numerals. All six were answered. In the longest Bengali conversations only the question itself fit beside the picture; in English three of seven messages did. The quality of the replies was not reviewed. One Bengali reply did not describe the picture, and others called a red square "ice".

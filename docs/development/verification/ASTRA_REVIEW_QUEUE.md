@@ -144,3 +144,13 @@ Astra has begun reviewing. The two defects reported so far are fixed under AR-00
 - Tests: 372 Python tests passed. Each of 5 deliberately broken guards failed a test. The real worker was also run by hand with the synthesised clip
 - Verify: two browser tabs recording at once should both get transcripts; rerun the measurement with `--workloads voice media`
 - Next action: decide whether to install cuBLAS for transcription on the GPU, and whether the app should say a recording is waiting
+
+## AR-012: Room a picture takes
+
+- Task, branch: B01-IMG-001, claude/image-allowance, stacked on claude/voice-queue
+- Priority: low. No behaviour changed
+- Files: scripts/measure_image_tokens.py (new), evaluation/image_tokens.json, two tests in backend/tests/test_chat_quality.py
+- Found: the largest picture takes 1,026 tokens, under the 1,100 allowed. Most phone photos never reach Stella because the app refuses files over 2 MB, and a 4032 × 3024 photo is over the service's 12-million-pixel limit
+- Tests: 376 Python tests passed. Setting the allowance to 900 failed two tests
+- Verify: rerun the script under a GPU reservation; send a real phone photo in the app
+- Next action: decide whether the app should shrink photos before sending them
