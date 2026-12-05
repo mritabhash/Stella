@@ -1,0 +1,166 @@
+"""Glossary retrieval, character scope and citations, in isolation and through the chat endpoint."""
+from dataclasses import replace
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+
+from backend import panjika_glossary as glossary
+from backend.app import TOKEN
+from backend.conversation import app
+from backend.panjika_glossary import CLARIFY_BN, CLARIFY_EN, PASSAGES, glossary_reply, resolve_citation, retrieve
+
+LINK = "[IMD · Rashtriya Panchanga](https://packolkata.imd.gov.in/panchang/en/explanation)"
+TITHI, NAKSHATRA, KARANA, YOGA = ("panjika-glossary:" + c for c in ("tithi", "nakshatra", "karana", "yoga"))
+PROFILE = dict(id="fixture", name="Fixture", date="1999-12-02", time="18:15", place="Kolkata")
+client = TestClient(app)
+
+
+def ids(question, character="stella"):
+    return [p.id for p in retrieve(question, character)]
+
+
+@pytest.fixture
+def ask(monkeypatch):
+    """Post to the real endpoint. A request that reaches the language model gets a 503."""
+    async def unavailable(self, request, **kwargs):
+        raise httpx.ConnectError("model disabled in tests")
+    monkeypatch.setattr(httpx.AsyncClient, "send", unavailable)
+
+    def post(question, character="stella", language="en", **extra):
+        return client.post(f"/api/characters/{character}/chat", headers={"x-stella-token": TOKEN},
+                           json={"messages": [{"role": "user", "content": question}], "language": language, **extra})
+    return post
+
+
+# Records and authorization
+
+def test_record_ids_and_provenance_are_explicit():
+    # These ids are permanent. Editing wording, aliases or sources must not change them.
+    assert list(PASSAGES) == [TITHI, NAKSHATRA, KARANA, YOGA]
+    for passage in PASSAGES.values():
+        assert passage.characters == {"stella"}
+        assert passage.concept and passage.en and passage.bn
+        assert passage.source_title and passage.source_url.startswith("https://")
+        assert passage.authorship == "application-authored summary"
+
+
+def test_stella_resolves_a_citation_to_the_retrieved_record():
+    [passage] = retrieve("define karana", "stella")
+    assert passage.concept == "karana" and resolve_citation(KARANA, "stella") is passage
+
+
+@pytest.mark.parametrize("character", ["rhea", "unknown", "", "Stella", None])
+def test_other_characters_cannot_retrieve_or_resolve(character):
+    for passage in PASSAGES.values():
+        assert resolve_citation(passage.id, character) is None
+        assert retrieve(f"What is Panjika {passage.concept}?", character) == []
+    assert glossary_reply("What is a nakshatra?", "en", character) is None
+    assert glossary_reply("নক্ষত্র মানে কী?", "bn-IN", character) is None
+    # Even the clarification would reveal that a Stella passage exists.
+    assert glossary_reply("What is yoga?", "en", character) is None
+
+
+def test_character_must_be_stated():
+    with pytest.raises(TypeError):
+        glossary_reply("What is a tithi?", "en")
+
+
+def test_unknown_ids_and_words_return_nothing():
+    assert resolve_citation("panjika-glossary:rahu", "stella") is None
+    assert ids("rahu kalam") == [] and glossary_reply("What is a planet?", "en", "stella") is None
+
+
+# Retrieval precision
+
+@pytest.mark.parametrize("question", [
+    "What is yogurt?", "What is a yogi?", "What is yoga exercise?", "What is hatha yoga?", "What is a yoga mat?",
+    "অতিথি মানে কী?", "যোগাযোগ মানে কী?", "যোগ্যতা মানে কী?", "মনোযোগ মানে কী?", "যোগব্যায়াম কী?",
+    "অনুকরণ মানে কী?", "নামকরণ মানে কী?", "করণীয় কী?", "করণ কারক কী?", "কারণ কী?",
+])
+def test_unrelated_words_do_not_match(question, ask):
+    assert ids(question) == []
+    response = ask(question)
+    # Reaching the (disabled) model proves neither the glossary nor the calendar captured it.
+    assert response.status_code == 503 and "x-stella-passages" not in response.headers
+
+
+@pytest.mark.parametrize("question, expected", [
+    ("তিথির মানে কী?", [TITHI]), ("নক্ষত্রের মানে কী?", [NAKSHATRA]), ("জন্মনক্ষত্র কী?", [NAKSHATRA]),
+    ("করণ কী?", [KARANA]), ("পঞ্জিকার যোগ কী?", [YOGA]), ("What is Panjika yoga?", [YOGA]),
+    ("Define tithi and yoga", [TITHI, YOGA]), ("Tithi mane ki? সহজ বাংলায় বলো।", [TITHI]),
+    ("What does tithi mean?", [TITHI]), ("What are tithi and nakshatra?", [TITHI, NAKSHATRA]),
+])
+def test_supported_phrasings_retrieve_the_named_terms(question, expected, ask):
+    assert ids(question) == expected
+    assert ask(question).headers["x-stella-passages"] == ",".join(expected)
+
+
+@pytest.mark.parametrize("question, reply", [
+    ("What is yoga?", CLARIFY_EN), ("yoga mane ki", CLARIFY_EN), ("যোগ মানে কী?", CLARIFY_BN)])
+def test_bare_yoga_is_clarified_without_a_citation(question, reply, ask):
+    response = ask(question)
+    assert response.status_code == 200 and response.text == reply
+    assert "x-stella-passages" not in response.headers
+
+
+# Answers through the chat endpoint
+
+def test_english_definition_traces_back_to_its_record(ask):
+    response = ask("What is a tithi?")
+    assert response.status_code == 200
+    assert response.text == ("Tithi measures the Moon’s progress relative to the Sun. "
+                             "Each 12° of gain completes one tithi.\n\n" + LINK)
+    passage = resolve_citation(response.headers["x-stella-passages"], "stella")
+    assert passage.id == TITHI and passage.en in response.text
+    assert "panjika-glossary" not in response.text
+
+
+def test_bengali_definition(ask):
+    response = ask("করণ মানে কী?", language="bn-IN")
+    assert response.text == PASSAGES[KARANA].bn + "\n\n" + LINK
+
+
+def test_two_terms_share_one_citation(ask):
+    response = ask("What is tithi and karana?")
+    assert PASSAGES[TITHI].en in response.text and PASSAGES[KARANA].en in response.text
+    assert response.text.count(LINK) == 1 and response.text.endswith(LINK)
+
+
+def test_citation_comes_from_the_retrieved_record(monkeypatch, ask):
+    other = replace(PASSAGES[KARANA], source_title="Synthetic source", source_url="https://example.test/karana")
+    monkeypatch.setitem(glossary.PASSAGES, KARANA, other)
+    link = "[Synthetic source](https://example.test/karana)"
+    assert ask("What is a karana?").text == other.en + "\n\n" + link
+    assert ask("What is tithi and karana?").text.endswith(LINK + "\n\n" + link)
+
+
+def test_endpoint_refuses_other_characters(ask):
+    for character in ("rhea", "unknown"):
+        response = ask("What is a tithi?", character)
+        assert response.status_code == 403 and "12°" not in response.text
+
+
+# Calculations take precedence
+
+@pytest.mark.parametrize("question", ["What is the tithi for Kolkata 2026-12-03?", "What is today's tithi in Kolkata?"])
+def test_dated_request_uses_the_engine(question, ask):
+    response = ask(question)
+    assert response.headers["x-stella-activity"] == "panjika.result.ready"
+    assert "Swiss Ephemeris" in response.text and "x-stella-passages" not in response.headers
+
+
+@pytest.mark.parametrize("question", [
+    "What is the tithi now in Kolkata?", "What is the tithi in Kolkata?", "What is the tithi on Friday?",
+    "What is the current karana?", "What is the nakshatra of Rahul?", "What is my nakshatra?",
+    "এখন তিথি কী?", "গতকাল তিথি কী?", "কলকাতার তিথি কী?", "এখন করণ কী?",
+])
+def test_underspecified_calculation_asks_for_inputs(question, ask):
+    response = ask(question)
+    assert "YYYY-MM-DD" in response.text and "x-stella-passages" not in response.headers
+
+
+def test_definition_does_not_displace_a_chart_request(ask):
+    question = "What is a nakshatra? Make a birth chart"
+    assert ask(question).text.startswith("For this birth calculation")
+    assert "Fixture" in ask(question, profile=PROFILE).text

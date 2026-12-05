@@ -174,9 +174,15 @@ async def chat(character: str, body: Chat, x_stella_token: str = Header(default=
         except (ValueError,OSError,Image.DecompressionBombError):
             raise HTTPException(422,"Invalid or oversized image")
     events = {}
-    definition = glossary_reply(question, body.language) if not image else None
+    # Definitions yield to any other requested task and to a named city's calendar.
+    calculation = (plan and set(plan.tasks) - {"panjika", "ordinary"}) or any(
+        re.search(place[0], question, re.I) for place in PLACES.values())
+    definition = glossary_reply(question, body.language, character) if not image and not calculation else None
     if definition:
-        return StreamingResponse(iter([definition]), media_type="text/plain")
+        text, passages = definition
+        # Record ids stay out of the chat text; resolve_citation maps them back to the records.
+        headers = {"X-Stella-Passages": ",".join(p.id for p in passages)} if passages else {}
+        return StreamingResponse(iter([text]), media_type="text/plain", headers=headers)
     result = birth_reply(body.messages, body.language, PLACES, x_stella_token, events) if not image else None
     if result is not None:
         return StreamingResponse(iter([result+("\n\n"+partial if partial else "")]), media_type="text/plain",headers=events)

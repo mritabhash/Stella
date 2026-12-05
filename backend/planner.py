@@ -19,7 +19,7 @@ class Plan(BaseModel):
 terms = {
     "dasha":r"da(?:sh|s+|s+h)a|dahsa|dosha (?:period|chol)|দশা|planetary (?:period|cycle)|ruling (?:period|planet)|which planet (?:rules|governs)",
     "chart":r"birth\s*chart|\bcharts?\b|natal|kund[al]+i|jonmo\s*(?:chok|chhok)|জন্মছক|লগ্ন|ascendant|rising sign",
-    "panjika":r"pa[nm]ji(?:ka|qa)|ponjika|panchang|পঞ্জিকা|পঞ্জীকা|তিথি|tithi|nakshatra|নক্ষত্র",
+    "panjika":r"pa[nm]ji(?:ka|qa)|ponjika|panchang|পঞ্জিকা|পঞ্জীকা|(?<!অ)তিথি|tithi|nakshatra|নক্ষত্র|\bkarana\b|(?<![\u0980-\u09ff])করণ(?![\u0980-\u09ff]|\s*কারক)",
     "compatibility":r"compatib|match (?:our|their) charts|কুণ্ডলী মিল|কুষ্ঠি মেল|কুষ্ঠি মিল|kundli mil",
     "muhurta":r"muhur?t|auspicious (?:day|date|time)|wedding date|wedding day|বিয়ের তারিখ|বিয়ের তারিখ|শুভক্ষণ|shubho (?:din|shomoy)",
     "festival":r"festival date|when (?:is|does).*?puja|পুজো কবে|পূজা কবে|pujo kobe",
