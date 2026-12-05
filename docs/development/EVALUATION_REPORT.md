@@ -44,3 +44,7 @@ scripts/evaluate_retrieval.py compared three searches over the 20 passages. The 
 Without a threshold or that check, embeddings ranked the expected passage first for 15 of the 31 answerable held-out questions and in the top three for 24.
 
 Concept matching scored 42 of 42 on the development questions, but it was tuned on them. The held-out questions were first run at 7b9660d, and the word lists and matcher were not changed afterwards. dcc924e then stopped some questions that want a calculated value from getting a definition, such as “What is Rahul's nakshatra?”. That fault came from a separate probe, and a rerun gave the same retrieval results. Claude wrote the passages, the matcher and both question sets, so real users will probably phrase things in ways these results do not cover. The evaluation measures retrieval only, not the quality of the Bengali text. No live browser or live model run was made.
+
+## December 5 automatic tests (OPS-CI-001)
+
+The commands in .github/workflows/tests.yml were run in order in two fresh clones with new Python and Node installations of the packages. At 99e9b45, 244 Python tests (242 backend, 2 coordination) and 11 JavaScript tests passed and the build completed. At main 4b41def, 61 Python and 11 JavaScript tests passed and the build completed. A deliberate permission fault and a missing import made the backend tests, frontend tests and build steps fail. These were local runs on the development machine; GitHub has not run the workflow yet.

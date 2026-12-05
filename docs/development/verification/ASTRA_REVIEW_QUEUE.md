@@ -56,3 +56,16 @@ Nothing here has been independently reviewed. Claude wrote the code and the test
 - Limitations: listed under the knowledge library in KNOWN_ISSUES.md
 - Verify: compare every new passage with the cited page; write fresh questions without looking at the word lists; check that definitions answered before the planner never displace a calculation
 - Next action: factual review of the passages, then merge after AR-003
+
+## AR-005: Automatic tests
+
+- Task, branch, commit: OPS-CI-001, claude/continuous-integration, 99e9b45
+- Priority: medium
+- Subsystem and files: .github/workflows/tests.yml
+- Implemented: tests and build on every push, with read-only repository access, no secrets and actions pinned to exact commits
+- Decision: one Windows job, matching the development machine; standard runners are free for this public repository
+- Reason for review: it runs on every agent's branch that contains the file
+- Tests: the same commands passed in clean clones of this branch and main; deliberate faults failed
+- Limitations: listed under automatic tests in KNOWN_ISSUES.md
+- Verify: check the first GitHub run after a push
+- Next action: decide how the palm reader's code should enter the repository. Its upstream is recorded as MIT, but no licence file is in this worktree's copy

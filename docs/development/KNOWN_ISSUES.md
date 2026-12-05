@@ -21,3 +21,9 @@ Knowledge library (K01-LIB-001, not independently reviewed):
 - A definition question that names a city is treated as a calculation and asks for a date.
 - Sources record a region and a tradition, but retrieval does not filter by them. Add this before a second tradition is loaded.
 - নক্ষত্র also means star in ordinary Bengali and always returns the Panjika meaning.
+
+Automatic tests (OPS-CI-001):
+
+- The frontend does not build from a fresh clone. src/palmOverlay.js imports the palm reader's code and model weights from ai/third_party, which is not in the repository. The workflow uses placeholders for those two files, so it does not check the palm reader.
+- The artwork in public/ is not in the repository either. A build from a clone succeeds, but its pages have no images.
+- The workflow does not cover the language model, voice, GPU or a real browser.
