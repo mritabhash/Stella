@@ -75,12 +75,25 @@ DATE = re.compile("|".join(f"(?P<f{i}>{EDGE_BEFORE}{pattern}{EDGE_AFTER})" for i
 CALENDAR_MONTH = re.compile(rf"{DIGIT}{{1,2}}\S*\s*(?:{either(BENGALI_CALENDAR_MONTHS)})|(?:{either(BENGALI_CALENDAR_MONTHS)})\s*{DIGIT}")
 
 # Parts of the day in Bengali, and how each turns an hour on a 12-hour clock into 24-hour time.
+# Parts of the day, as the developer defined them on 2026-12-05: প্রভাত and ভোর dawn, সকাল morning,
+# দুপুর late morning, বিকেল afternoon, সন্ধ্যা evening, রাত night.
 PERIOD_NAMES = {
-    "ভোর": "morning", "সকাল": "morning", "সকালে": "morning", "ভোরে": "morning",
-    "দুপুর": "noon", "দুপুরে": "noon",
+    "প্রভাত": "dawn", "প্রভাতে": "dawn", "ভোর": "dawn", "ভোরে": "dawn",
+    "সকাল": "morning", "সকালে": "morning",
+    "দুপুর": "late morning", "দুপুরে": "late morning",
     "বিকেল": "afternoon", "বিকাল": "afternoon", "বিকেলে": "afternoon", "বিকালে": "afternoon",
-    "সন্ধ্যা": "evening", "সন্ধ্যায়": "evening", "সন্ধ্যায়": "evening", "সন্ধে": "evening", "সন্ধেবেলা": "evening",
+    "সন্ধ্যা": "evening", "সন্ধ্যায়": "evening", "সন্ধে": "evening", "সন্ধেবেলা": "evening",
     "রাত": "night", "রাতে": "night", "রাত্রি": "night", "রাত্রে": "night",
+}
+# The hours each part of the day can name, read on a 12-hour clock, and the 24-hour hour each one is.
+# Any other hour with that part of the day (দুপুর ৭টা, সকাল ১২টা) is asked about, not guessed.
+HOURS = {
+    "dawn": {h: h for h in (3, 4, 5, 6)},
+    "morning": {h: h for h in range(4, 12)},
+    "late morning": {9: 9, 10: 10, 11: 11, 12: 12, 1: 13, 2: 14, 3: 15},
+    "afternoon": {h: h + 12 for h in range(1, 7)},
+    "evening": {h: h + 12 for h in range(5, 10)},
+    "night": {7: 19, 8: 20, 9: 21, 10: 22, 11: 23, 12: 0, 1: 1, 2: 2, 3: 3, 4: 4},
 }
 PERIODS = {spelling: part for name, part in PERIOD_NAMES.items() for spelling in spellings(name)}
 PERIOD = "(?P<period>" + either(PERIODS) + ")"
@@ -131,19 +144,8 @@ def _date(match):
 
 
 def _hour(hour, period):
-    """24-hour value of an hour on a 12-hour clock in a named part of the day, or None if unclear."""
-    if not 1 <= hour <= 12:
-        return None
-    if period == "morning":
-        return 0 if hour == 12 else hour
-    if period == "noon":
-        return hour if hour >= 11 else hour + 12
-    if period in ("afternoon", "evening"):
-        return hour if hour == 12 else hour + 12
-    if period == "night":
-        # রাত ১১টা is 23:00, রাত ১২টা midnight, রাত ২টা 02:00.
-        return 0 if hour == 12 else hour if hour <= 4 else hour + 12
-    return None
+    """24-hour value of an hour on a 12-hour clock in a named part of the day, or None if it does not fit."""
+    return HOURS.get(period, {}).get(hour)
 
 
 def _bengali_time(match):
@@ -172,9 +174,11 @@ def _bengali_time(match):
 def _clock(match):
     hour, minute = int(digits(match["hour"])), int(digits(match["minute"]))
     period = PERIODS.get(match["period"] or "")
-    if period and 1 <= hour <= 12:
+    if period and hour <= 12:
         hour = _hour(hour, period)
-    if hour > 23 or minute > 59:
+    elif period and hour > 12 and _hour(hour - 12, period) != hour:
+        hour = None  # সকাল ১৮:০০ contradicts itself.
+    if hour is None or hour > 23 or minute > 59:
         return Unsettled(match.group(0), "no such time")
     return f"{hour:02d}:{minute:02d}"
 
